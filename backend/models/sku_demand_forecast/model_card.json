@@ -1,0 +1,52 @@
+{
+  "model_name": "PULSE SKU daily unit-demand forecast",
+  "model_version": "user-dataset-1.0.0",
+  "model_family": "lightgbm",
+  "artifact": "pulse_sku_demand_user_dataset_v1.joblib",
+  "artifact_sha256": "23e2ef6ae62281936a9f9b4d62cb289815753d64d31d694e9e4f8e45f047bc2b",
+  "dataset_file": "daily_sku_sales.csv",
+  "dataset_sha256": "779975fc2c992a3a68332c5bcc49edab5cf1416d4ba959210e5f2a5c24b3b571",
+  "dataset_synthetic": true,
+  "features": [
+    "lag_1",
+    "lag_7",
+    "lag_14",
+    "lag_28",
+    "mean_7",
+    "mean_28",
+    "promo_known",
+    "merchant_id",
+    "sku",
+    "category",
+    "dow"
+  ],
+  "split_policy": "Validation-selected on prior chronological period; final later 28-day temporal test was untouched. After evaluation, inference artifact was refit on all observed history.",
+  "training_through": "2026-11-29",
+  "training_rows": 60660,
+  "fit_policy": "REFIT_AFTER_UNTOUCHED_TEMPORAL_EVALUATION",
+  "temporal_test": {
+    "model": {
+      "mae_units_per_sku_day": 2.4833,
+      "rmse_units_per_sku_day": 3.2664,
+      "wape": 0.4716
+    },
+    "seasonal_naive_7d": {
+      "mae_units_per_sku_day": 3.3379,
+      "rmse_units_per_sku_day": 4.4844,
+      "wape": 0.6339
+    },
+    "moving_average_7d": {
+      "mae_units_per_sku_day": 2.6456,
+      "rmse_units_per_sku_day": 3.4914,
+      "wape": 0.5025
+    }
+  },
+  "seasonal_naive": {
+    "mae_units_per_sku_day": 3.3379,
+    "rmse_units_per_sku_day": 4.4844,
+    "wape": 0.6339
+  },
+  "demo_runtime_eligible": true,
+  "production_eligible": false,
+  "note": "Synthetic SKU demand demonstration only. Verify stock, inbound, supplier lead time and promotions before real replenishment decisions."
+}
