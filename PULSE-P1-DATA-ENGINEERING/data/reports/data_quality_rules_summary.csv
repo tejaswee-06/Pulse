@@ -1,0 +1,43 @@
+rule_id,entity,category,severity,description,action,analytics_affected,count
+MER-001,merchant,schema,ERROR,Merchant has unsupported currency or invalid timezone.,Merchant flagged; its records still processed with default tz Asia/Kolkata.,True,0
+CUS-ID-001,customer,identity,WARNING,Exact duplicate customer record.,Duplicate copy dropped; first copy kept.,False,0
+CUS-ID-002,customer,identity,ERROR,Same customer_id appears with conflicting content.,First copy kept for referential integrity; customer marked DQ ERROR and made campaign-ineligible.,True,12
+CUS-REF-001,customer,relationship,ERROR,Customer references a missing/unknown merchant.,Customer quarantined; its transactions fail TXN-REF-003.,True,0
+CUS-CON-001,customer,consent,WARNING,Consent status missing (NULL).,Normalised to UNKNOWN; customer NOT campaign-eligible (EXCL_CONSENT_UNKNOWN).,True,313
+CUS-CON-002,customer,consent,ERROR,Consent status has an invalid value.,Treated as UNKNOWN; customer NOT campaign-eligible (EXCL_DQ_CUSTOMER_RECORD).,True,6
+CUS-CON-003,customer,consent,ERROR,Opt-out status has an invalid value.,Opt-out set INVALID; customer NOT campaign-eligible (EXCL_DQ_CUSTOMER_RECORD).,True,3
+CUS-CON-004,customer,consent,WARNING,Customer master consent/opt-out disagrees with the latest consent event.,Most restrictive state applied (opt-out / denial wins).,True,0
+CUS-ST-001,customer,schema,ERROR,customer_status has an invalid value.,Customer marked DQ ERROR; NOT campaign-eligible (EXCL_DQ_CUSTOMER_RECORD).,True,0
+CUS-TS-001,customer,time,WARNING,customer_created_at missing or invalid.,account_age_days set null.,False,0
+EVT-REF-001,consent_event,relationship,ERROR,Consent event references unknown customer or merchant mismatch.,Event quarantined; not applied.,False,0
+EVT-TS-001,consent_event,time,ERROR,Consent event timestamp missing or invalid.,Event quarantined; not applied.,False,0
+TXN-ID-001,transaction,identity,WARNING,Exact duplicate transaction record (replayed delivery).,Duplicate copy excluded; first copy kept.,False,36
+TXN-ID-002,transaction,identity,ERROR,Same transaction_id with conflicting content.,All copies quarantined (cannot tell which is correct).,True,24
+TXN-REF-001,transaction,relationship,ERROR,merchant_id missing.,Record quarantined.,True,6
+TXN-REF-002,transaction,relationship,ERROR,merchant_id not in merchant master.,Record quarantined.,True,6
+TXN-REF-003,transaction,relationship,ERROR,customer_id not in customer master.,Record quarantined.,True,9
+TXN-REF-004,transaction,relationship,ERROR,Cross-merchant leakage: customer belongs to a different merchant than the transaction.,Record quarantined (tenant isolation).,True,9
+TXN-TS-001,transaction,time,ERROR,transaction_timestamp missing.,Record quarantined.,True,18
+TXN-TS-002,transaction,time,ERROR,transaction_timestamp not a valid ISO-8601 timestamp.,Record quarantined.,True,12
+TXN-TS-003,transaction,time,ERROR,transaction_timestamp is after the dataset as-of time (future).,Record quarantined.,True,9
+TXN-TS-004,transaction,time,WARNING,Timestamp offset differs from merchant timezone (e.g. UTC 'Z').,Same instant converted to merchant-local time; record kept.,False,45
+TXN-TS-005,transaction,time,WARNING,Timestamp has no timezone offset (naive).,Interpreted as merchant-local time; record kept.,False,24
+TXN-TS-006,transaction,time,WARNING,ingestion_timestamp missing or invalid.,Record kept; lateness unknown; excluded from freshness calculation.,False,0
+TXN-TS-007,transaction,time,WARNING,ingestion_timestamp earlier than transaction_timestamp.,Record kept; ingestion timestamp treated as unreliable.,False,9
+TXN-TS-008,transaction,time,INFO,Late-arriving record (ingested > late_arrival_hours after the event).,Record kept and counted in its event-time window.,False,214
+TXN-AMT-001,transaction,amount,ERROR,amount_paise missing or not an integer.,Record quarantined.,True,9
+TXN-AMT-002,transaction,amount,ERROR,amount_paise negative.,Record quarantined.,True,12
+TXN-AMT-003,transaction,amount,ERROR,amount_paise zero.,Record quarantined.,True,9
+TXN-CUR-001,transaction,currency,ERROR,Unsupported currency.,Record quarantined.,True,9
+TXN-ST-001,transaction,status,ERROR,transaction_status / payment_status not a recognised value.,Record quarantined.,True,12
+TXN-ST-002,transaction,status,INFO,Non-canonical status spelling normalised (e.g. 'success').,Normalised to canonical value; record kept.,False,501
+TXN-ST-003,transaction,status,ERROR,"Inconsistent (transaction_type, transaction_status, payment_status) combination.",Record quarantined.,True,9
+TXN-ST-004,transaction,status,ERROR,transaction_type not recognised.,Record quarantined.,True,0
+TXN-PAY-001,transaction,status,INFO,Failed payment attempt.,Kept as a FAILED attempt; never counted as a purchase.,False,598
+TXN-RF-001,transaction,refund,ERROR,Refund reference missing or points to a non-existent transaction.,Refund quarantined; not applied to any purchase.,True,6
+TXN-RF-002,transaction,refund,ERROR,Refund references a non-qualifying original (failed/excluded/not a purchase) or a different merchant/customer.,Refund quarantined; not applied.,True,0
+TXN-RF-003,transaction,refund,ERROR,Refund timestamp earlier than the original purchase.,Refund quarantined; not applied.,True,6
+TXN-RF-004,transaction,refund,ERROR,Cumulative refunds would exceed the original purchase amount.,The refund that breaches the limit is quarantined; earlier refunds stay applied.,True,6
+TXN-RV-001,transaction,reversal,ERROR,"Reversal reference missing, non-existent, non-qualifying or cross-merchant/customer.",Reversal quarantined; not applied.,True,0
+TXN-RV-002,transaction,reversal,ERROR,Reversal timestamp earlier than the original purchase.,Reversal quarantined; not applied.,True,0
+TXN-RV-003,transaction,reversal,ERROR,"Reversal amount differs from the original amount, or purchase already reversed/refunded.",Reversal quarantined; not applied.,True,0
