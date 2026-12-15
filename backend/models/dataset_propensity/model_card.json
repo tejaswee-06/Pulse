@@ -1,0 +1,150 @@
+{
+  "model_name": "PULSE organic 28-day purchase propensity",
+  "model_version": "user-dataset-1.0.0",
+  "selected_family": "xgboost",
+  "artifact": "pulse_customer_propensity_user_dataset_v1.joblib",
+  "artifact_sha256": "0a4e758ba8f778d9b31f4bf0010189dcc718b1966514f1c3b016217d9c49d839",
+  "dataset_file": "customer_behavior_snapshots.csv",
+  "dataset_sha256": "ce76e5117b3b0d128064d35fd78d40c383594cda6a8401b1763964b3ff7b8f18",
+  "dataset_synthetic": true,
+  "feature_columns": [
+    "orders_28d",
+    "spend_28d_paise",
+    "orders_previous_28d",
+    "orders_90d",
+    "spend_90d_paise",
+    "net_spend_90d_paise",
+    "days_since_last_purchase",
+    "median_purchase_gap_days",
+    "recency_vs_usual_gap",
+    "average_order_value_90d_paise",
+    "frequency_change_28d",
+    "frequency_change_pct",
+    "spend_change_28d_paise",
+    "purchase_velocity_30d",
+    "account_age_days",
+    "preferred_category_share_90d",
+    "unique_categories_90d",
+    "refund_ratio_90d",
+    "failed_payment_attempts_30d",
+    "weekend_purchase_share_90d",
+    "preferred_category_90d",
+    "acquisition_channel",
+    "customer_status"
+  ],
+  "target": "At least one organic qualifying purchase in the next 28 days; not campaign uplift.",
+  "split_policy": "TRAIN_MERCHANT + TRAIN for fitting; TRAIN_MERCHANT + VALIDATION for family selection and calibration; TRAIN_MERCHANT + TEST untouched for temporal reporting; HELD_OUT_MERCHANT + TEST for a separate merchant generalisation check.",
+  "temporal_metrics": {
+    "rows": 15494,
+    "positive_rate": 0.2348,
+    "roc_auc": 0.8702,
+    "pr_auc": 0.6769,
+    "precision_at_20pct": 0.6496,
+    "recall_at_20pct": 0.5533,
+    "f1_at_20pct": 0.5976,
+    "accuracy_at_0_5": 0.8255,
+    "precision_at_0_5": 0.6742,
+    "recall_at_0_5": 0.4973,
+    "f1_at_0_5": 0.5724,
+    "brier": 0.1179,
+    "raw": {
+      "rows": 15494,
+      "positive_rate": 0.2348,
+      "roc_auc": 0.8702,
+      "pr_auc": 0.6769,
+      "precision_at_20pct": 0.6496,
+      "recall_at_20pct": 0.5533,
+      "f1_at_20pct": 0.5976,
+      "accuracy_at_0_5": 0.8255,
+      "precision_at_0_5": 0.6744,
+      "recall_at_0_5": 0.4964,
+      "f1_at_0_5": 0.5719,
+      "brier": 0.1179
+    },
+    "ece": 0.0104,
+    "calibration": [
+      {
+        "bin": "0.0-0.1",
+        "n": 6814,
+        "mean_predicted": 0.0329,
+        "observed_rate": 0.0274
+      },
+      {
+        "bin": "0.1-0.2",
+        "n": 2002,
+        "mean_predicted": 0.1425,
+        "observed_rate": 0.1533
+      },
+      {
+        "bin": "0.2-0.3",
+        "n": 1462,
+        "mean_predicted": 0.2526,
+        "observed_rate": 0.2326
+      },
+      {
+        "bin": "0.3-0.4",
+        "n": 1448,
+        "mean_predicted": 0.3493,
+        "observed_rate": 0.3425
+      },
+      {
+        "bin": "0.4-0.5",
+        "n": 1085,
+        "mean_predicted": 0.4498,
+        "observed_rate": 0.4599
+      },
+      {
+        "bin": "0.5-0.6",
+        "n": 1022,
+        "mean_predicted": 0.5481,
+        "observed_rate": 0.5284
+      },
+      {
+        "bin": "0.6-0.7",
+        "n": 640,
+        "mean_predicted": 0.647,
+        "observed_rate": 0.6562
+      },
+      {
+        "bin": "0.7-0.8",
+        "n": 503,
+        "mean_predicted": 0.7404,
+        "observed_rate": 0.7793
+      },
+      {
+        "bin": "0.8-0.9",
+        "n": 388,
+        "mean_predicted": 0.8539,
+        "observed_rate": 0.8634
+      },
+      {
+        "bin": "0.9-1.0",
+        "n": 130,
+        "mean_predicted": 0.9175,
+        "observed_rate": 0.9385
+      }
+    ],
+    "calibration_method": "PLATT_SIGMOID_FIT_ON_VALIDATION"
+  },
+  "deterministic_baseline": {
+    "rows": 15494,
+    "positive_rate": 0.2348,
+    "roc_auc": 0.8535,
+    "pr_auc": 0.6144,
+    "precision_at_20pct": 0.6031,
+    "recall_at_20pct": 0.5137,
+    "f1_at_20pct": 0.5548
+  },
+  "ship_gate": {
+    "minimum_auc_gain": 0.02,
+    "maximum_ece": 0.05,
+    "auc_gain": 0.0167,
+    "auc_pass": false,
+    "calibration_pass": true,
+    "passed": false
+  },
+  "demo_runtime_eligible": false,
+  "production_eligible": false,
+  "decision": "REJECTED_KEEP_DETERMINISTIC_RANKING",
+  "note": "This dataset is explicitly synthetic. This artifact is never production eligible, never evidence of real merchant performance, and never used for causal campaign uplift."
+}
