@@ -1,0 +1,81 @@
+# PULSE P1 — synthetic generator configuration
+# Every value here is a SYNTHETIC ASSUMPTION unless marked "masterplan".
+# Change values here (or via CLI flags) — never in source code.
+
+generator_version: "1.0.0"
+
+# masterplan (Appendix G.3): proposed seed label for the v6 scenario pack.
+seed_label: "PULSE_V6_DEMO_20261128"
+# Integer seed actually fed to numpy. Derived from the label's date for readability.
+seed: 20261128
+
+# Prompt requirement: 180 days (masterplan baseline was 90 days).
+history_start_date: "2026-06-01"   # first day of history (merchant-local date)
+history_days: 180                  # 2026-06-01 .. 2026-11-27 inclusive
+
+timezone: "Asia/Kolkata"           # masterplan: merchant-local tz-aware timestamps
+currency: "INR"                    # masterplan: integer paise
+
+customers_per_merchant: 1400       # masterplan: ~1,400 per merchant starting fixture
+
+# Which scenarios to generate (ids from scenario_config.yaml)
+scenarios: ["A", "B", "C"]
+
+customers:
+  pre_existing_share: 0.62         # share registered before history start
+  pre_existing_max_age_days: 540   # how far back pre-existing customers were created
+  never_purchased_share: 0.03      # registered (e.g. QR opt-in) but never bought
+  deactivated_share: 0.01          # customer_status = DEACTIVATED
+
+consent:
+  initial_granted: 0.88
+  initial_denied: 0.04
+  initial_unknown: 0.08            # raw consent_status is NULL
+  opt_out_during_history: 0.05     # share of GRANTED customers who opt out mid-history
+
+payments:
+  failure_rate: 0.035              # share of purchase attempts that fail
+  retry_after_failure: 0.60        # failed attempt followed by a successful retry
+  refund_rate: 0.018               # share of successful purchases refunded
+  partial_refund_share: 0.45       # of refunds, share that are partial
+  max_refund_delay_days: 7
+  reversal_rate: 0.006             # share of successful purchases reversed (full)
+  max_reversal_delay_days: 2
+  payment_method_mix: {UPI: 0.82, CARD: 0.10, WALLET: 0.08}
+  status_variant_share: 0.03       # raw rows using non-canonical status spellings
+
+ingestion:
+  normal_delay_seconds_max: 900
+  late_arrival_rate: 0.012
+  late_delay_hours_min: 30
+  late_delay_hours_max: 200
+
+# Controlled data-quality faults, injected per merchant AFTER clean generation.
+# Every injected fault is recorded in data/metadata/scenario_truth/injected_faults.csv
+faults:
+  enabled: true
+  per_merchant:
+    duplicate_exact: 12
+    duplicate_conflict: 4
+    missing_timestamp: 6
+    invalid_timestamp: 4
+    future_timestamp: 3
+    utc_offset_timestamp: 15
+    naive_timestamp: 8
+    ingestion_before_transaction: 3
+    negative_amount: 4
+    zero_amount: 3
+    non_integer_amount: 3
+    unsupported_currency: 3
+    invalid_status: 4
+    status_conflict: 3
+    missing_merchant_id: 2
+    unknown_merchant_id: 2
+    unknown_customer_id: 3
+    cross_merchant_customer: 3
+    orphan_refund: 2
+    refund_exceeds_original: 2
+    refund_before_original: 2
+    customer_duplicate_conflict: 2
+    customer_invalid_consent: 2
+    customer_invalid_opt_out: 1
