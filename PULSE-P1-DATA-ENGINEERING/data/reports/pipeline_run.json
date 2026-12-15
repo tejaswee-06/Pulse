@@ -1,0 +1,16 @@
+{
+  "dataset_id": "PULSE-P1-20261128-a2de11bc9d2c",
+  "seed": 20261128,
+  "analysis_date": "2026-11-27",
+  "finished_at": "2026-11-28T01:31:29+05:30",
+  "stage_seconds": {
+    "generate": 1.52,
+    "preprocess": 5.31,
+    "features": 0.71,
+    "segment": 0.17,
+    "merchant-metrics": 0.65,
+    "evidence": 3.58,
+    "export": 0.53
+  },
+  "data_dir": "/home/claude/PULSE-P1-DATA-ENGINEERING/data"
+}
