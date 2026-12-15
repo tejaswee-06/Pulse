@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: <PULSE>/PULSE-P1-DATA-ENGINEERING
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 84 items
+
+tests/test_cleaning.py ....                                              [  4%]
+tests/test_eligibility.py ..                                             [  7%]
+tests/test_evidence.py ....                                              [ 11%]
+tests/test_exports.py .....                                              [ 17%]
+tests/test_generator.py ............                                     [ 32%]
+tests/test_ingestion.py ....                                             [ 36%]
+tests/test_pipeline.py .....                                             [ 42%]
+tests/test_repeat_purchase.py .......                                    [ 51%]
+tests/test_rfm.py ....                                                   [ 55%]
+tests/test_schemas.py ............                                       [ 70%]
+tests/test_segmentation.py .....                                         [ 76%]
+tests/test_validation.py ....................                            [100%]
+
+============================= 84 passed in 24.81s ==============================
