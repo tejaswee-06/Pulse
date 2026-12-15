@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-11-28T01:31:18+05:30",
+  "raw_inputs": {
+    "merchants": {
+      "path": "merchants.csv",
+      "rows": 3,
+      "sha256": "bf33ddcd0cd2ea55048298fefef80e7ea7e871a1141fdce7049e9c931876ab3e"
+    },
+    "customers": {
+      "path": "customers.csv",
+      "rows": 4206,
+      "sha256": "d8635a4a504758af5934f8c990a5c5a204379c86929c0524ceac7581593c3e05"
+    },
+    "transactions": {
+      "path": "transactions.csv",
+      "rows": 17106,
+      "sha256": "9603f7590d7b848f36e96db5e1ab3fd2229bd77dd83a57f23583cd1c089a3a95"
+    },
+    "consent_events": {
+      "path": "consent_events.csv",
+      "rows": 4083,
+      "sha256": "87e5ecb186095283b28788c709208556eab313fd5061d207ac8e922bee303906"
+    }
+  },
+  "outputs": {
+    "transactions_clean": {
+      "rows": 16899,
+      "content_sha256": "b75add1d1a0bbcfaf7759a5eeda2908d85b4c48e244981615f1c26ec3bfaf8d6"
+    },
+    "quarantine_transactions": {
+      "rows": 207,
+      "content_sha256": "ee2f912dad5b5b7f451e3f8645ae2eabd0c3881c35ea0dda43bbbc77297a659e"
+    },
+    "purchase_ledger": {
+      "rows": 15910,
+      "content_sha256": "fe960a80dc340f2c21ac19ff2214212e9ec2aaab0e34f1ed1bc7d9196bb70f8b"
+    },
+    "customers_clean": {
+      "rows": 4200,
+      "content_sha256": "5d58c010753c0f3f72750b4f1bcd8da4bca7adc6f9f876125b2727471435d247"
+    },
+    "quarantine_customers": {
+      "rows": 6,
+      "content_sha256": "87303fa8ff4fadf88a1525bc13d4a2f8fe0dfb963ecd8206fe33d3beffe1b383"
+    },
+    "consent_events_clean": {
+      "rows": 4083,
+      "content_sha256": "b31458ce2e17b6009914d55dc240789a625e23a1fa3dff160ba30025cb0d54c6"
+    },
+    "quarantine_consent_events": {
+      "rows": 0,
+      "content_sha256": "906b67080f8eb6ca0a0a4ae675d5f322e08028e728ba94406dcb78f3f2f04366"
+    },
+    "merchants_clean": {
+      "rows": 3,
+      "content_sha256": "b973fcd46ac71231d3935f935a2477f74c1eaa58648f18828deab95c6f40765a"
+    }
+  }
+}
