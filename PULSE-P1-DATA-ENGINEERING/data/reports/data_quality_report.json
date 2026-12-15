@@ -1,0 +1,841 @@
+{
+  "report_type": "DataQualityReport",
+  "schema_version": "p1.schema.1.0.0",
+  "rule_version": "p1.rules.1.0.0",
+  "dataset_id": "PULSE-P1-20261128-a2de11bc9d2c",
+  "generated_at": "2026-11-28T01:31:22+05:30",
+  "as_of_timestamp": "2026-11-28T02:00:00+05:30",
+  "totals": {
+    "records_processed": 25398,
+    "valid_records": 25170,
+    "invalid_records": 192,
+    "excluded_records": 228,
+    "issue_count": 1932,
+    "error_issue_count": 192,
+    "warning_issue_count": 427,
+    "info_issue_count": 1313,
+    "failed_validation_count": 192,
+    "rules_evaluated": 42,
+    "rules_triggered": 28
+  },
+  "by_entity": {
+    "merchant": {
+      "records_processed": 3,
+      "valid": 3,
+      "valid_with_warning": 0,
+      "excluded": 0,
+      "invalid_error_records": 0,
+      "warning_records": 0
+    },
+    "customer": {
+      "records_processed": 4206,
+      "valid": 3874,
+      "valid_with_warning": 311,
+      "excluded": 21,
+      "invalid_error_records": 21,
+      "warning_records": 313
+    },
+    "consent_event": {
+      "records_processed": 4083,
+      "valid": 4083,
+      "valid_with_warning": 0,
+      "excluded": 0,
+      "invalid_error_records": 0,
+      "warning_records": 0
+    },
+    "transaction": {
+      "records_processed": 17106,
+      "valid": 16821,
+      "valid_with_warning": 78,
+      "excluded": 207,
+      "invalid_error_records": 171,
+      "warning_records": 114
+    }
+  },
+  "by_merchant": {
+    "MERCHANT_001": {
+      "dq_status": "PASS_WITH_WARNINGS",
+      "transactions": {
+        "records_processed": 5609,
+        "valid": 5517,
+        "valid_with_warning": 26,
+        "excluded": 66,
+        "invalid_error_records": 54,
+        "warning_records": 38
+      },
+      "customers": {
+        "records_processed": 1402,
+        "valid": 1279,
+        "valid_with_warning": 116,
+        "excluded": 7,
+        "invalid_error_records": 7,
+        "warning_records": 116
+      },
+      "error_record_share": 0.00963,
+      "issue_counts": {
+        "ERROR": 61,
+        "WARNING": 154,
+        "INFO": 394
+      },
+      "rules_triggered": {
+        "CUS-CON-001": 116,
+        "CUS-CON-002": 2,
+        "CUS-CON-003": 1,
+        "CUS-ID-002": 4,
+        "TXN-AMT-001": 3,
+        "TXN-AMT-002": 4,
+        "TXN-AMT-003": 3,
+        "TXN-CUR-001": 3,
+        "TXN-ID-001": 12,
+        "TXN-ID-002": 8,
+        "TXN-PAY-001": 186,
+        "TXN-REF-003": 3,
+        "TXN-REF-004": 4,
+        "TXN-RF-001": 2,
+        "TXN-RF-003": 2,
+        "TXN-RF-004": 2,
+        "TXN-ST-001": 4,
+        "TXN-ST-002": 153,
+        "TXN-ST-003": 3,
+        "TXN-TS-001": 6,
+        "TXN-TS-002": 4,
+        "TXN-TS-003": 3,
+        "TXN-TS-004": 15,
+        "TXN-TS-005": 8,
+        "TXN-TS-007": 3,
+        "TXN-TS-008": 55
+      },
+      "excluded_successful_purchase_rows": 56,
+      "excluded_successful_purchase_value_paise_if_parseable": 1866150,
+      "late_arriving_records": 55
+    },
+    "MERCHANT_002": {
+      "dq_status": "PASS_WITH_WARNINGS",
+      "transactions": {
+        "records_processed": 5873,
+        "valid": 5782,
+        "valid_with_warning": 26,
+        "excluded": 65,
+        "invalid_error_records": 53,
+        "warning_records": 38
+      },
+      "customers": {
+        "records_processed": 1402,
+        "valid": 1307,
+        "valid_with_warning": 88,
+        "excluded": 7,
+        "invalid_error_records": 7,
+        "warning_records": 88
+      },
+      "error_record_share": 0.00902,
+      "issue_counts": {
+        "ERROR": 60,
+        "WARNING": 126,
+        "INFO": 467
+      },
+      "rules_triggered": {
+        "CUS-CON-001": 88,
+        "CUS-CON-002": 2,
+        "CUS-CON-003": 1,
+        "CUS-ID-002": 4,
+        "TXN-AMT-001": 3,
+        "TXN-AMT-002": 4,
+        "TXN-AMT-003": 3,
+        "TXN-CUR-001": 3,
+        "TXN-ID-001": 12,
+        "TXN-ID-002": 8,
+        "TXN-PAY-001": 207,
+        "TXN-REF-003": 3,
+        "TXN-REF-004": 3,
+        "TXN-RF-001": 2,
+        "TXN-RF-003": 2,
+        "TXN-RF-004": 2,
+        "TXN-ST-001": 4,
+        "TXN-ST-002": 174,
+        "TXN-ST-003": 3,
+        "TXN-TS-001": 6,
+        "TXN-TS-002": 4,
+        "TXN-TS-003": 3,
+        "TXN-TS-004": 15,
+        "TXN-TS-005": 8,
+        "TXN-TS-007": 3,
+        "TXN-TS-008": 86
+      },
+      "excluded_successful_purchase_rows": 55,
+      "excluded_successful_purchase_value_paise_if_parseable": 1040500,
+      "late_arriving_records": 86
+    },
+    "MERCHANT_003": {
+      "dq_status": "PASS_WITH_WARNINGS",
+      "transactions": {
+        "records_processed": 5612,
+        "valid": 5522,
+        "valid_with_warning": 26,
+        "excluded": 64,
+        "invalid_error_records": 52,
+        "warning_records": 38
+      },
+      "customers": {
+        "records_processed": 1402,
+        "valid": 1288,
+        "valid_with_warning": 107,
+        "excluded": 7,
+        "invalid_error_records": 7,
+        "warning_records": 109
+      },
+      "error_record_share": 0.00927,
+      "issue_counts": {
+        "ERROR": 59,
+        "WARNING": 147,
+        "INFO": 450
+      },
+      "rules_triggered": {
+        "CUS-CON-001": 109,
+        "CUS-CON-002": 2,
+        "CUS-CON-003": 1,
+        "CUS-ID-002": 4,
+        "TXN-AMT-001": 3,
+        "TXN-AMT-002": 4,
+        "TXN-AMT-003": 3,
+        "TXN-CUR-001": 3,
+        "TXN-ID-001": 12,
+        "TXN-ID-002": 8,
+        "TXN-PAY-001": 205,
+        "TXN-REF-003": 3,
+        "TXN-REF-004": 2,
+        "TXN-RF-001": 2,
+        "TXN-RF-003": 2,
+        "TXN-RF-004": 2,
+        "TXN-ST-001": 4,
+        "TXN-ST-002": 172,
+        "TXN-ST-003": 3,
+        "TXN-TS-001": 6,
+        "TXN-TS-002": 4,
+        "TXN-TS-003": 3,
+        "TXN-TS-004": 15,
+        "TXN-TS-005": 8,
+        "TXN-TS-007": 3,
+        "TXN-TS-008": 73
+      },
+      "excluded_successful_purchase_rows": 54,
+      "excluded_successful_purchase_value_paise_if_parseable": 2330750,
+      "late_arriving_records": 73
+    }
+  },
+  "by_rule": [
+    {
+      "rule_id": "MER-001",
+      "entity": "merchant",
+      "category": "schema",
+      "severity": "ERROR",
+      "description": "Merchant has unsupported currency or invalid timezone.",
+      "action": "Merchant flagged; its records still processed with default tz Asia/Kolkata.",
+      "analytics_affected": true,
+      "count": 0,
+      "by_merchant": {}
+    },
+    {
+      "rule_id": "CUS-ID-001",
+      "entity": "customer",
+      "category": "identity",
+      "severity": "WARNING",
+      "description": "Exact duplicate customer record.",
+      "action": "Duplicate copy dropped; first copy kept.",
+      "analytics_affected": false,
+      "count": 0,
+      "by_merchant": {}
+    },
+    {
+      "rule_id": "CUS-ID-002",
+      "entity": "customer",
+      "category": "identity",
+      "severity": "ERROR",
+      "description": "Same customer_id appears with conflicting content.",
+      "action": "First copy kept for referential integrity; customer marked DQ ERROR and made campaign-ineligible.",
+      "analytics_affected": true,
+      "count": 12,
+      "by_merchant": {
+        "MERCHANT_001": 4,
+        "MERCHANT_002": 4,
+        "MERCHANT_003": 4
+      }
+    },
+    {
+      "rule_id": "CUS-REF-001",
+      "entity": "customer",
+      "category": "relationship",
+      "severity": "ERROR",
+      "description": "Customer references a missing/unknown merchant.",
+      "action": "Customer quarantined; its transactions fail TXN-REF-003.",
+      "analytics_affected": true,
+      "count": 0,
+      "by_merchant": {}
+    },
+    {
+      "rule_id": "CUS-CON-001",
+      "entity": "customer",
+      "category": "consent",
+      "severity": "WARNING",
+      "description": "Consent status missing (NULL).",
+      "action": "Normalised to UNKNOWN; customer NOT campaign-eligible (EXCL_CONSENT_UNKNOWN).",
+      "analytics_affected": true,
+      "count": 313,
+      "by_merchant": {
+        "MERCHANT_001": 116,
+        "MERCHANT_002": 88,
+        "MERCHANT_003": 109
+      }
+    },
+    {
+      "rule_id": "CUS-CON-002",
+      "entity": "customer",
+      "category": "consent",
+      "severity": "ERROR",
+      "description": "Consent status has an invalid value.",
+      "action": "Treated as UNKNOWN; customer NOT campaign-eligible (EXCL_DQ_CUSTOMER_RECORD).",
+      "analytics_affected": true,
+      "count": 6,
+      "by_merchant": {
+        "MERCHANT_001": 2,
+        "MERCHANT_002": 2,
+        "MERCHANT_003": 2
+      }
+    },
+    {
+      "rule_id": "CUS-CON-003",
+      "entity": "customer",
+      "category": "consent",
+      "severity": "ERROR",
+      "description": "Opt-out status has an invalid value.",
+      "action": "Opt-out set INVALID; customer NOT campaign-eligible (EXCL_DQ_CUSTOMER_RECORD).",
+      "analytics_affected": true,
+      "count": 3,
+      "by_merchant": {
+        "MERCHANT_001": 1,
+        "MERCHANT_002": 1,
+        "MERCHANT_003": 1
+      }
+    },
+    {
+      "rule_id": "CUS-CON-004",
+      "entity": "customer",
+      "category": "consent",
+      "severity": "WARNING",
+      "description": "Customer master consent/opt-out disagrees with the latest consent event.",
+      "action": "Most restrictive state applied (opt-out / denial wins).",
+      "analytics_affected": true,
+      "count": 0,
+      "by_merchant": {}
+    },
+    {
+      "rule_id": "CUS-ST-001",
+      "entity": "customer",
+      "category": "schema",
+      "severity": "ERROR",
+      "description": "customer_status has an invalid value.",
+      "action": "Customer marked DQ ERROR; NOT campaign-eligible (EXCL_DQ_CUSTOMER_RECORD).",
+      "analytics_affected": true,
+      "count": 0,
+      "by_merchant": {}
+    },
+    {
+      "rule_id": "CUS-TS-001",
+      "entity": "customer",
+      "category": "time",
+      "severity": "WARNING",
+      "description": "customer_created_at missing or invalid.",
+      "action": "account_age_days set null.",
+      "analytics_affected": false,
+      "count": 0,
+      "by_merchant": {}
+    },
+    {
+      "rule_id": "EVT-REF-001",
+      "entity": "consent_event",
+      "category": "relationship",
+      "severity": "ERROR",
+      "description": "Consent event references unknown customer or merchant mismatch.",
+      "action": "Event quarantined; not applied.",
+      "analytics_affected": false,
+      "count": 0,
+      "by_merchant": {}
+    },
+    {
+      "rule_id": "EVT-TS-001",
+      "entity": "consent_event",
+      "category": "time",
+      "severity": "ERROR",
+      "description": "Consent event timestamp missing or invalid.",
+      "action": "Event quarantined; not applied.",
+      "analytics_affected": false,
+      "count": 0,
+      "by_merchant": {}
+    },
+    {
+      "rule_id": "TXN-ID-001",
+      "entity": "transaction",
+      "category": "identity",
+      "severity": "WARNING",
+      "description": "Exact duplicate transaction record (replayed delivery).",
+      "action": "Duplicate copy excluded; first copy kept.",
+      "analytics_affected": false,
+      "count": 36,
+      "by_merchant": {
+        "MERCHANT_001": 12,
+        "MERCHANT_002": 12,
+        "MERCHANT_003": 12
+      }
+    },
+    {
+      "rule_id": "TXN-ID-002",
+      "entity": "transaction",
+      "category": "identity",
+      "severity": "ERROR",
+      "description": "Same transaction_id with conflicting content.",
+      "action": "All copies quarantined (cannot tell which is correct).",
+      "analytics_affected": true,
+      "count": 24,
+      "by_merchant": {
+        "MERCHANT_001": 8,
+        "MERCHANT_002": 8,
+        "MERCHANT_003": 8
+      }
+    },
+    {
+      "rule_id": "TXN-REF-001",
+      "entity": "transaction",
+      "category": "relationship",
+      "severity": "ERROR",
+      "description": "merchant_id missing.",
+      "action": "Record quarantined.",
+      "analytics_affected": true,
+      "count": 6,
+      "by_merchant": {
+        "<missing>": 6
+      }
+    },
+    {
+      "rule_id": "TXN-REF-002",
+      "entity": "transaction",
+      "category": "relationship",
+      "severity": "ERROR",
+      "description": "merchant_id not in merchant master.",
+      "action": "Record quarantined.",
+      "analytics_affected": true,
+      "count": 6,
+      "by_merchant": {
+        "MERCHANT_999": 6
+      }
+    },
+    {
+      "rule_id": "TXN-REF-003",
+      "entity": "transaction",
+      "category": "relationship",
+      "severity": "ERROR",
+      "description": "customer_id not in customer master.",
+      "action": "Record quarantined.",
+      "analytics_affected": true,
+      "count": 9,
+      "by_merchant": {
+        "MERCHANT_001": 3,
+        "MERCHANT_002": 3,
+        "MERCHANT_003": 3
+      }
+    },
+    {
+      "rule_id": "TXN-REF-004",
+      "entity": "transaction",
+      "category": "relationship",
+      "severity": "ERROR",
+      "description": "Cross-merchant leakage: customer belongs to a different merchant than the transaction.",
+      "action": "Record quarantined (tenant isolation).",
+      "analytics_affected": true,
+      "count": 9,
+      "by_merchant": {
+        "MERCHANT_001": 4,
+        "MERCHANT_002": 3,
+        "MERCHANT_003": 2
+      }
+    },
+    {
+      "rule_id": "TXN-TS-001",
+      "entity": "transaction",
+      "category": "time",
+      "severity": "ERROR",
+      "description": "transaction_timestamp missing.",
+      "action": "Record quarantined.",
+      "analytics_affected": true,
+      "count": 18,
+      "by_merchant": {
+        "MERCHANT_001": 6,
+        "MERCHANT_002": 6,
+        "MERCHANT_003": 6
+      }
+    },
+    {
+      "rule_id": "TXN-TS-002",
+      "entity": "transaction",
+      "category": "time",
+      "severity": "ERROR",
+      "description": "transaction_timestamp not a valid ISO-8601 timestamp.",
+      "action": "Record quarantined.",
+      "analytics_affected": true,
+      "count": 12,
+      "by_merchant": {
+        "MERCHANT_001": 4,
+        "MERCHANT_002": 4,
+        "MERCHANT_003": 4
+      }
+    },
+    {
+      "rule_id": "TXN-TS-003",
+      "entity": "transaction",
+      "category": "time",
+      "severity": "ERROR",
+      "description": "transaction_timestamp is after the dataset as-of time (future).",
+      "action": "Record quarantined.",
+      "analytics_affected": true,
+      "count": 9,
+      "by_merchant": {
+        "MERCHANT_001": 3,
+        "MERCHANT_002": 3,
+        "MERCHANT_003": 3
+      }
+    },
+    {
+      "rule_id": "TXN-TS-004",
+      "entity": "transaction",
+      "category": "time",
+      "severity": "WARNING",
+      "description": "Timestamp offset differs from merchant timezone (e.g. UTC 'Z').",
+      "action": "Same instant converted to merchant-local time; record kept.",
+      "analytics_affected": false,
+      "count": 45,
+      "by_merchant": {
+        "MERCHANT_001": 15,
+        "MERCHANT_002": 15,
+        "MERCHANT_003": 15
+      }
+    },
+    {
+      "rule_id": "TXN-TS-005",
+      "entity": "transaction",
+      "category": "time",
+      "severity": "WARNING",
+      "description": "Timestamp has no timezone offset (naive).",
+      "action": "Interpreted as merchant-local time; record kept.",
+      "analytics_affected": false,
+      "count": 24,
+      "by_merchant": {
+        "MERCHANT_001": 8,
+        "MERCHANT_002": 8,
+        "MERCHANT_003": 8
+      }
+    },
+    {
+      "rule_id": "TXN-TS-006",
+      "entity": "transaction",
+      "category": "time",
+      "severity": "WARNING",
+      "description": "ingestion_timestamp missing or invalid.",
+      "action": "Record kept; lateness unknown; excluded from freshness calculation.",
+      "analytics_affected": false,
+      "count": 0,
+      "by_merchant": {}
+    },
+    {
+      "rule_id": "TXN-TS-007",
+      "entity": "transaction",
+      "category": "time",
+      "severity": "WARNING",
+      "description": "ingestion_timestamp earlier than transaction_timestamp.",
+      "action": "Record kept; ingestion timestamp treated as unreliable.",
+      "analytics_affected": false,
+      "count": 9,
+      "by_merchant": {
+        "MERCHANT_001": 3,
+        "MERCHANT_002": 3,
+        "MERCHANT_003": 3
+      }
+    },
+    {
+      "rule_id": "TXN-TS-008",
+      "entity": "transaction",
+      "category": "time",
+      "severity": "INFO",
+      "description": "Late-arriving record (ingested > late_arrival_hours after the event).",
+      "action": "Record kept and counted in its event-time window.",
+      "analytics_affected": false,
+      "count": 214,
+      "by_merchant": {
+        "MERCHANT_001": 55,
+        "MERCHANT_002": 86,
+        "MERCHANT_003": 73
+      }
+    },
+    {
+      "rule_id": "TXN-AMT-001",
+      "entity": "transaction",
+      "category": "amount",
+      "severity": "ERROR",
+      "description": "amount_paise missing or not an integer.",
+      "action": "Record quarantined.",
+      "analytics_affected": true,
+      "count": 9,
+      "by_merchant": {
+        "MERCHANT_001": 3,
+        "MERCHANT_002": 3,
+        "MERCHANT_003": 3
+      }
+    },
+    {
+      "rule_id": "TXN-AMT-002",
+      "entity": "transaction",
+      "category": "amount",
+      "severity": "ERROR",
+      "description": "amount_paise negative.",
+      "action": "Record quarantined.",
+      "analytics_affected": true,
+      "count": 12,
+      "by_merchant": {
+        "MERCHANT_001": 4,
+        "MERCHANT_002": 4,
+        "MERCHANT_003": 4
+      }
+    },
+    {
+      "rule_id": "TXN-AMT-003",
+      "entity": "transaction",
+      "category": "amount",
+      "severity": "ERROR",
+      "description": "amount_paise zero.",
+      "action": "Record quarantined.",
+      "analytics_affected": true,
+      "count": 9,
+      "by_merchant": {
+        "MERCHANT_001": 3,
+        "MERCHANT_002": 3,
+        "MERCHANT_003": 3
+      }
+    },
+    {
+      "rule_id": "TXN-CUR-001",
+      "entity": "transaction",
+      "category": "currency",
+      "severity": "ERROR",
+      "description": "Unsupported currency.",
+      "action": "Record quarantined.",
+      "analytics_affected": true,
+      "count": 9,
+      "by_merchant": {
+        "MERCHANT_001": 3,
+        "MERCHANT_002": 3,
+        "MERCHANT_003": 3
+      }
+    },
+    {
+      "rule_id": "TXN-ST-001",
+      "entity": "transaction",
+      "category": "status",
+      "severity": "ERROR",
+      "description": "transaction_status / payment_status not a recognised value.",
+      "action": "Record quarantined.",
+      "analytics_affected": true,
+      "count": 12,
+      "by_merchant": {
+        "MERCHANT_001": 4,
+        "MERCHANT_002": 4,
+        "MERCHANT_003": 4
+      }
+    },
+    {
+      "rule_id": "TXN-ST-002",
+      "entity": "transaction",
+      "category": "status",
+      "severity": "INFO",
+      "description": "Non-canonical status spelling normalised (e.g. 'success').",
+      "action": "Normalised to canonical value; record kept.",
+      "analytics_affected": false,
+      "count": 501,
+      "by_merchant": {
+        "<missing>": 1,
+        "MERCHANT_001": 153,
+        "MERCHANT_002": 174,
+        "MERCHANT_003": 172,
+        "MERCHANT_999": 1
+      }
+    },
+    {
+      "rule_id": "TXN-ST-003",
+      "entity": "transaction",
+      "category": "status",
+      "severity": "ERROR",
+      "description": "Inconsistent (transaction_type, transaction_status, payment_status) combination.",
+      "action": "Record quarantined.",
+      "analytics_affected": true,
+      "count": 9,
+      "by_merchant": {
+        "MERCHANT_001": 3,
+        "MERCHANT_002": 3,
+        "MERCHANT_003": 3
+      }
+    },
+    {
+      "rule_id": "TXN-ST-004",
+      "entity": "transaction",
+      "category": "status",
+      "severity": "ERROR",
+      "description": "transaction_type not recognised.",
+      "action": "Record quarantined.",
+      "analytics_affected": true,
+      "count": 0,
+      "by_merchant": {}
+    },
+    {
+      "rule_id": "TXN-PAY-001",
+      "entity": "transaction",
+      "category": "status",
+      "severity": "INFO",
+      "description": "Failed payment attempt.",
+      "action": "Kept as a FAILED attempt; never counted as a purchase.",
+      "analytics_affected": false,
+      "count": 598,
+      "by_merchant": {
+        "MERCHANT_001": 186,
+        "MERCHANT_002": 207,
+        "MERCHANT_003": 205
+      }
+    },
+    {
+      "rule_id": "TXN-RF-001",
+      "entity": "transaction",
+      "category": "refund",
+      "severity": "ERROR",
+      "description": "Refund reference missing or points to a non-existent transaction.",
+      "action": "Refund quarantined; not applied to any purchase.",
+      "analytics_affected": true,
+      "count": 6,
+      "by_merchant": {
+        "MERCHANT_001": 2,
+        "MERCHANT_002": 2,
+        "MERCHANT_003": 2
+      }
+    },
+    {
+      "rule_id": "TXN-RF-002",
+      "entity": "transaction",
+      "category": "refund",
+      "severity": "ERROR",
+      "description": "Refund references a non-qualifying original (failed/excluded/not a purchase) or a different merchant/customer.",
+      "action": "Refund quarantined; not applied.",
+      "analytics_affected": true,
+      "count": 0,
+      "by_merchant": {}
+    },
+    {
+      "rule_id": "TXN-RF-003",
+      "entity": "transaction",
+      "category": "refund",
+      "severity": "ERROR",
+      "description": "Refund timestamp earlier than the original purchase.",
+      "action": "Refund quarantined; not applied.",
+      "analytics_affected": true,
+      "count": 6,
+      "by_merchant": {
+        "MERCHANT_001": 2,
+        "MERCHANT_002": 2,
+        "MERCHANT_003": 2
+      }
+    },
+    {
+      "rule_id": "TXN-RF-004",
+      "entity": "transaction",
+      "category": "refund",
+      "severity": "ERROR",
+      "description": "Cumulative refunds would exceed the original purchase amount.",
+      "action": "The refund that breaches the limit is quarantined; earlier refunds stay applied.",
+      "analytics_affected": true,
+      "count": 6,
+      "by_merchant": {
+        "MERCHANT_001": 2,
+        "MERCHANT_002": 2,
+        "MERCHANT_003": 2
+      }
+    },
+    {
+      "rule_id": "TXN-RV-001",
+      "entity": "transaction",
+      "category": "reversal",
+      "severity": "ERROR",
+      "description": "Reversal reference missing, non-existent, non-qualifying or cross-merchant/customer.",
+      "action": "Reversal quarantined; not applied.",
+      "analytics_affected": true,
+      "count": 0,
+      "by_merchant": {}
+    },
+    {
+      "rule_id": "TXN-RV-002",
+      "entity": "transaction",
+      "category": "reversal",
+      "severity": "ERROR",
+      "description": "Reversal timestamp earlier than the original purchase.",
+      "action": "Reversal quarantined; not applied.",
+      "analytics_affected": true,
+      "count": 0,
+      "by_merchant": {}
+    },
+    {
+      "rule_id": "TXN-RV-003",
+      "entity": "transaction",
+      "category": "reversal",
+      "severity": "ERROR",
+      "description": "Reversal amount differs from the original amount, or purchase already reversed/refunded.",
+      "action": "Reversal quarantined; not applied.",
+      "analytics_affected": true,
+      "count": 0,
+      "by_merchant": {}
+    }
+  ],
+  "analytics_impact": {
+    "note": "ERROR records are excluded from every metric. WARNING records are included after normalisation. INFO records are included (failed payments are attempts, never purchases).",
+    "transactions_used_in_analytics": 16899,
+    "successful_purchases_in_ledger": 15910,
+    "qualifying_purchases": 15656,
+    "transactions_excluded": 207,
+    "excluded_share_of_transaction_rows": 0.0121,
+    "customers_flagged_dq_error": 15,
+    "issues_without_valid_merchant": 14,
+    "merchant_status_thresholds": {
+      "pass_max_error_share": 0.005,
+      "warn_max_error_share": 0.02
+    }
+  },
+  "files": {
+    "issues": "reports/dq_issues.csv",
+    "quarantine_transactions": "processed/quarantine_transactions.csv",
+    "quarantine_customers": "processed/quarantine_customers.csv",
+    "quarantine_consent_events": "processed/quarantine_consent_events.csv"
+  },
+  "raw_inputs": {
+    "merchants": {
+      "path": "merchants.csv",
+      "rows": 3,
+      "sha256": "bf33ddcd0cd2ea55048298fefef80e7ea7e871a1141fdce7049e9c931876ab3e"
+    },
+    "customers": {
+      "path": "customers.csv",
+      "rows": 4206,
+      "sha256": "d8635a4a504758af5934f8c990a5c5a204379c86929c0524ceac7581593c3e05"
+    },
+    "transactions": {
+      "path": "transactions.csv",
+      "rows": 17106,
+      "sha256": "9603f7590d7b848f36e96db5e1ab3fd2229bd77dd83a57f23583cd1c089a3a95"
+    },
+    "consent_events": {
+      "path": "consent_events.csv",
+      "rows": 4083,
+      "sha256": "87e5ecb186095283b28788c709208556eab313fd5061d207ac8e922bee303906"
+    }
+  }
+}
