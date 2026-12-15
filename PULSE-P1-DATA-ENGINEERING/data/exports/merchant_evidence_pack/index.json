@@ -1,0 +1,32 @@
+{
+  "pack_type": "MerchantEvidencePackIndex",
+  "packs": [
+    {
+      "merchant_id": "MERCHANT_001",
+      "file": "merchant_evidence_pack_MERCHANT_001.json",
+      "current_repeat_purchase_rate": 0.4624,
+      "previous_repeat_purchase_rate": 0.5487,
+      "absolute_change_pp": -8.63,
+      "signal_all_criteria_met": true,
+      "dq_status": "PASS_WITH_WARNINGS"
+    },
+    {
+      "merchant_id": "MERCHANT_002",
+      "file": "merchant_evidence_pack_MERCHANT_002.json",
+      "current_repeat_purchase_rate": 0.5087,
+      "previous_repeat_purchase_rate": 0.6046,
+      "absolute_change_pp": -9.59,
+      "signal_all_criteria_met": true,
+      "dq_status": "PASS_WITH_WARNINGS"
+    },
+    {
+      "merchant_id": "MERCHANT_003",
+      "file": "merchant_evidence_pack_MERCHANT_003.json",
+      "current_repeat_purchase_rate": 0.5625,
+      "previous_repeat_purchase_rate": 0.5749,
+      "absolute_change_pp": -1.24,
+      "signal_all_criteria_met": false,
+      "dq_status": "PASS_WITH_WARNINGS"
+    }
+  ]
+}
