@@ -1,0 +1,59 @@
+# PULSE P1 — analytics, validation and segmentation rules.
+# All thresholds are configurable. Values marked "masterplan" come from Version 6;
+# everything else is a documented P1 assumption that needs team review.
+
+versions:
+  schema_version: "p1.schema.1.0.0"
+  feature_version: "p1.features.1.0.0"
+  rule_version: "p1.rules.1.0.0"
+  segment_rule_version: "p1.segments.1.0.0"
+  eligibility_rule_version: "p1.eligibility.1.0.0"
+  metric_version: "p1.metrics.1.0.0"
+  export_version: "p1.exports.1.0.0"
+
+# Analysis date defaults to the last day of the generated history.
+# Override with --analysis-date YYYY-MM-DD.
+analysis_date: null
+
+validation:
+  supported_currencies: ["INR"]
+  late_arrival_hours: 24          # ingestion - transaction > 24h => late (INFO)
+  max_future_skew_minutes: 5      # transaction later than as-of + skew => future (ERROR)
+
+windows:
+  # masterplan: "prior comparable four-week period" => 28 days is the primary signal window
+  primary_signal_days: 28
+  comparison_days: [28, 30, 60, 90]
+  monthly_period_days: 30         # six 30-day periods span the 180-day history
+  rfm_lookback_days: 90
+  active_window_days: 30
+
+repeat_purchase:
+  min_denominator_for_rate: 30    # below => INSUFFICIENT_DATA, rate = null (never a fake 0)
+
+signal_evidence:
+  # masterplan §5 "First MVP signal" (prototype alerting defaults to validate)
+  decline_threshold_pp: -5.0
+  min_customers_in_window: 500
+  max_data_staleness_hours: 48
+
+rfm:
+  quantiles: 5                    # 1..5 scores within merchant
+
+segments:
+  # Evaluated in order; first match wins. Thresholds are per 90-day lookback.
+  lookback_days: 90
+  regular: {max_recency_days: 30, min_frequency: 4}   # ~one purchase every 3 weeks or more often
+  lapsed: {min_recency_days: 45}
+  # everything else with >=1 purchase => OCCASIONAL; none => NO_PURCHASE_HISTORY
+  per_merchant_overrides: {}
+
+activity_trend:
+  window_days: 28
+  min_purchases_for_trend: 2      # combined purchases across both windows
+  relative_change_threshold: 0.34 # |change| below this => STABLE
+
+data_quality_status:
+  # merchant-level status from share of transaction records excluded by ERROR rules
+  pass_max_error_share: 0.005
+  warn_max_error_share: 0.02
