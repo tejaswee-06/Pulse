@@ -1,0 +1,46 @@
+PASS demo shops reset
+PASS landing page contains no app/dashboard elements
+PASS landing scenes present
+PASS Open PULSE navigated in the same tab
+PASS landing disappears on /app
+PASS dock: Home -> /app, heading shown, highlighted
+PASS dock: Customers -> /app/customers, heading shown, highlighted
+PASS dock: Campaigns -> /app/campaigns, heading shown, highlighted
+PASS dock: Monitor -> /app/monitor, heading shown, highlighted
+PASS dock: Results -> /app/results, heading shown, highlighted
+PASS dock: Payments -> /app/payments, heading shown, highlighted
+PASS dock: Insights -> /app/insights, heading shown, highlighted
+PASS dock: Settings -> /app/settings, heading shown, highlighted
+PASS no top navigation bar in the app
+PASS Back -> /app/insights
+PASS Back -> /app/payments
+PASS Forward -> /app/insights
+PASS direct URL + refresh works: /app
+PASS direct URL + refresh works: /app/customers
+PASS direct URL + refresh works: /app/campaigns
+PASS direct URL + refresh works: /app/monitor
+PASS direct URL + refresh works: /app/results
+PASS direct URL + refresh works: /app/payments
+PASS direct URL + refresh works: /app/insights
+PASS direct URL + refresh works: /app/settings
+PASS direct URL + refresh works: /app/insights/comeback
+PASS direct URL + refresh works: /app/settings/privacy
+PASS direct URL + refresh works: /app/insights/products
+PASS S2 result page verdict = Change it
+PASS idea passes its preflight (Ready to approve)
+PASS approve + launch -> campaign detail with SIMULATED receipt
+PASS payment search finds 003822 (1 rows)
+PASS customer row opens individual customer page
+PASS brand link returns to landing page
+PASS no console errors ([])
+PASS mobile /app: no horizontal overflow (390px)
+PASS mobile /app/customers: no horizontal overflow (390px)
+PASS mobile /app/campaigns: no horizontal overflow (390px)
+PASS mobile /app/monitor: no horizontal overflow (390px)
+PASS mobile /app/results: no horizontal overflow (390px)
+PASS mobile /app/payments: no horizontal overflow (390px)
+PASS mobile /app/insights: no horizontal overflow (390px)
+PASS mobile /app/settings: no horizontal overflow (390px)
+PASS mobile dock shows 4 + More (5); More tray navigates to Payments
+
+RESULT: ALL PASSED
