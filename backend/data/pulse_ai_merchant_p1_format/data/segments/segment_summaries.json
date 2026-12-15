@@ -1,0 +1,1336 @@
+{
+  "analysis_date": "2026-11-29",
+  "segments": [
+    {
+      "segment_id": "SEG_MERCHANT_001_NO_PURCHASE_HISTORY",
+      "merchant_id": "MERCHANT_001",
+      "segment_name": "No purchase history",
+      "definition": "No qualifying purchase anywhere in the history window.",
+      "segmentation_rules": {
+        "key": "NO_PURCHASE_HISTORY",
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 278,
+      "eligible_count": 232,
+      "excluded_count": 46,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 18,
+        "EXCL_CONSENT_UNKNOWN": 21,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 7
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_001_LAPSED",
+      "merchant_id": "MERCHANT_001",
+      "segment_name": "Lapsed customers",
+      "definition": "Bought before, but last qualifying purchase was >= 45 days before the analysis date.",
+      "segmentation_rules": {
+        "key": "LAPSED",
+        "min_recency_days": 45,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 887,
+      "eligible_count": 731,
+      "excluded_count": 156,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 39,
+        "EXCL_CONSENT_UNKNOWN": 68,
+        "EXCL_CUSTOMER_DEACTIVATED": 14,
+        "EXCL_DQ_CUSTOMER_RECORD": 3,
+        "EXCL_OPTED_OUT": 34
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_001_REGULAR",
+      "merchant_id": "MERCHANT_001",
+      "segment_name": "Regular customers",
+      "definition": "Last purchase within 30 days AND >= 4 qualifying purchases in the last 90 days.",
+      "segmentation_rules": {
+        "key": "REGULAR",
+        "max_recency_days": 30,
+        "min_frequency": 4,
+        "lookback_days": 90,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 313,
+      "eligible_count": 245,
+      "excluded_count": 68,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 16,
+        "EXCL_CONSENT_UNKNOWN": 31,
+        "EXCL_CUSTOMER_DEACTIVATED": 3,
+        "EXCL_OPTED_OUT": 18
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_001_OCCASIONAL",
+      "merchant_id": "MERCHANT_001",
+      "segment_name": "Occasional customers",
+      "definition": "Bought within the last 45 days but does not meet the Regular rule.",
+      "segmentation_rules": {
+        "key": "OCCASIONAL",
+        "max_recency_days": 44,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 522,
+      "eligible_count": 434,
+      "excluded_count": 88,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 19,
+        "EXCL_CONSENT_UNKNOWN": 42,
+        "EXCL_CUSTOMER_DEACTIVATED": 4,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 22
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_002_NO_PURCHASE_HISTORY",
+      "merchant_id": "MERCHANT_002",
+      "segment_name": "No purchase history",
+      "definition": "No qualifying purchase anywhere in the history window.",
+      "segmentation_rules": {
+        "key": "NO_PURCHASE_HISTORY",
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 262,
+      "eligible_count": 217,
+      "excluded_count": 45,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 12,
+        "EXCL_CONSENT_UNKNOWN": 19,
+        "EXCL_CUSTOMER_DEACTIVATED": 1,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 12
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_002_LAPSED",
+      "merchant_id": "MERCHANT_002",
+      "segment_name": "Lapsed customers",
+      "definition": "Bought before, but last qualifying purchase was >= 45 days before the analysis date.",
+      "segmentation_rules": {
+        "key": "LAPSED",
+        "min_recency_days": 45,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 774,
+      "eligible_count": 635,
+      "excluded_count": 139,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 28,
+        "EXCL_CONSENT_UNKNOWN": 68,
+        "EXCL_CUSTOMER_DEACTIVATED": 2,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 40
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_002_REGULAR",
+      "merchant_id": "MERCHANT_002",
+      "segment_name": "Regular customers",
+      "definition": "Last purchase within 30 days AND >= 4 qualifying purchases in the last 90 days.",
+      "segmentation_rules": {
+        "key": "REGULAR",
+        "max_recency_days": 30,
+        "min_frequency": 4,
+        "lookback_days": 90,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 458,
+      "eligible_count": 381,
+      "excluded_count": 77,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 21,
+        "EXCL_CONSENT_UNKNOWN": 34,
+        "EXCL_CUSTOMER_DEACTIVATED": 4,
+        "EXCL_OPTED_OUT": 18
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_002_OCCASIONAL",
+      "merchant_id": "MERCHANT_002",
+      "segment_name": "Occasional customers",
+      "definition": "Bought within the last 45 days but does not meet the Regular rule.",
+      "segmentation_rules": {
+        "key": "OCCASIONAL",
+        "max_recency_days": 44,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 506,
+      "eligible_count": 405,
+      "excluded_count": 101,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 21,
+        "EXCL_CONSENT_UNKNOWN": 58,
+        "EXCL_CUSTOMER_DEACTIVATED": 6,
+        "EXCL_DQ_CUSTOMER_RECORD": 3,
+        "EXCL_OPTED_OUT": 17
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_003_NO_PURCHASE_HISTORY",
+      "merchant_id": "MERCHANT_003",
+      "segment_name": "No purchase history",
+      "definition": "No qualifying purchase anywhere in the history window.",
+      "segmentation_rules": {
+        "key": "NO_PURCHASE_HISTORY",
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 202,
+      "eligible_count": 159,
+      "excluded_count": 43,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 8,
+        "EXCL_CONSENT_UNKNOWN": 22,
+        "EXCL_CUSTOMER_DEACTIVATED": 2,
+        "EXCL_OPTED_OUT": 11
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_003_LAPSED",
+      "merchant_id": "MERCHANT_003",
+      "segment_name": "Lapsed customers",
+      "definition": "Bought before, but last qualifying purchase was >= 45 days before the analysis date.",
+      "segmentation_rules": {
+        "key": "LAPSED",
+        "min_recency_days": 45,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 694,
+      "eligible_count": 570,
+      "excluded_count": 124,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 27,
+        "EXCL_CONSENT_UNKNOWN": 57,
+        "EXCL_CUSTOMER_DEACTIVATED": 7,
+        "EXCL_DQ_CUSTOMER_RECORD": 2,
+        "EXCL_OPTED_OUT": 34
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_003_REGULAR",
+      "merchant_id": "MERCHANT_003",
+      "segment_name": "Regular customers",
+      "definition": "Last purchase within 30 days AND >= 4 qualifying purchases in the last 90 days.",
+      "segmentation_rules": {
+        "key": "REGULAR",
+        "max_recency_days": 30,
+        "min_frequency": 4,
+        "lookback_days": 90,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 722,
+      "eligible_count": 595,
+      "excluded_count": 127,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 33,
+        "EXCL_CONSENT_UNKNOWN": 52,
+        "EXCL_CUSTOMER_DEACTIVATED": 9,
+        "EXCL_DQ_CUSTOMER_RECORD": 2,
+        "EXCL_OPTED_OUT": 33
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_003_OCCASIONAL",
+      "merchant_id": "MERCHANT_003",
+      "segment_name": "Occasional customers",
+      "definition": "Bought within the last 45 days but does not meet the Regular rule.",
+      "segmentation_rules": {
+        "key": "OCCASIONAL",
+        "max_recency_days": 44,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 382,
+      "eligible_count": 325,
+      "excluded_count": 57,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 11,
+        "EXCL_CONSENT_UNKNOWN": 30,
+        "EXCL_CUSTOMER_DEACTIVATED": 3,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 12
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_004_NO_PURCHASE_HISTORY",
+      "merchant_id": "MERCHANT_004",
+      "segment_name": "No purchase history",
+      "definition": "No qualifying purchase anywhere in the history window.",
+      "segmentation_rules": {
+        "key": "NO_PURCHASE_HISTORY",
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 420,
+      "eligible_count": 349,
+      "excluded_count": 71,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 18,
+        "EXCL_CONSENT_UNKNOWN": 35,
+        "EXCL_CUSTOMER_DEACTIVATED": 3,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 16
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_004_LAPSED",
+      "merchant_id": "MERCHANT_004",
+      "segment_name": "Lapsed customers",
+      "definition": "Bought before, but last qualifying purchase was >= 45 days before the analysis date.",
+      "segmentation_rules": {
+        "key": "LAPSED",
+        "min_recency_days": 45,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 1061,
+      "eligible_count": 888,
+      "excluded_count": 173,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 36,
+        "EXCL_CONSENT_UNKNOWN": 79,
+        "EXCL_CUSTOMER_DEACTIVATED": 11,
+        "EXCL_DQ_CUSTOMER_RECORD": 2,
+        "EXCL_OPTED_OUT": 47
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_004_REGULAR",
+      "merchant_id": "MERCHANT_004",
+      "segment_name": "Regular customers",
+      "definition": "Last purchase within 30 days AND >= 4 qualifying purchases in the last 90 days.",
+      "segmentation_rules": {
+        "key": "REGULAR",
+        "max_recency_days": 30,
+        "min_frequency": 4,
+        "lookback_days": 90,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 104,
+      "eligible_count": 88,
+      "excluded_count": 16,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 2,
+        "EXCL_CONSENT_UNKNOWN": 7,
+        "EXCL_CUSTOMER_DEACTIVATED": 1,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 5
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_004_OCCASIONAL",
+      "merchant_id": "MERCHANT_004",
+      "segment_name": "Occasional customers",
+      "definition": "Bought within the last 45 days but does not meet the Regular rule.",
+      "segmentation_rules": {
+        "key": "OCCASIONAL",
+        "max_recency_days": 44,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 415,
+      "eligible_count": 330,
+      "excluded_count": 85,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 20,
+        "EXCL_CONSENT_UNKNOWN": 44,
+        "EXCL_CUSTOMER_DEACTIVATED": 3,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 20
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_005_NO_PURCHASE_HISTORY",
+      "merchant_id": "MERCHANT_005",
+      "segment_name": "No purchase history",
+      "definition": "No qualifying purchase anywhere in the history window.",
+      "segmentation_rules": {
+        "key": "NO_PURCHASE_HISTORY",
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 703,
+      "eligible_count": 594,
+      "excluded_count": 109,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 19,
+        "EXCL_CONSENT_UNKNOWN": 50,
+        "EXCL_CUSTOMER_DEACTIVATED": 8,
+        "EXCL_DQ_CUSTOMER_RECORD": 2,
+        "EXCL_OPTED_OUT": 30
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_005_LAPSED",
+      "merchant_id": "MERCHANT_005",
+      "segment_name": "Lapsed customers",
+      "definition": "Bought before, but last qualifying purchase was >= 45 days before the analysis date.",
+      "segmentation_rules": {
+        "key": "LAPSED",
+        "min_recency_days": 45,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 1028,
+      "eligible_count": 855,
+      "excluded_count": 173,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 36,
+        "EXCL_CONSENT_UNKNOWN": 74,
+        "EXCL_CUSTOMER_DEACTIVATED": 12,
+        "EXCL_DQ_CUSTOMER_RECORD": 3,
+        "EXCL_OPTED_OUT": 54
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_005_REGULAR",
+      "merchant_id": "MERCHANT_005",
+      "segment_name": "Regular customers",
+      "definition": "Last purchase within 30 days AND >= 4 qualifying purchases in the last 90 days.",
+      "segmentation_rules": {
+        "key": "REGULAR",
+        "max_recency_days": 30,
+        "min_frequency": 4,
+        "lookback_days": 90,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 2,
+      "eligible_count": 2,
+      "excluded_count": 0,
+      "exclusion_breakdown": {},
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_005_OCCASIONAL",
+      "merchant_id": "MERCHANT_005",
+      "segment_name": "Occasional customers",
+      "definition": "Bought within the last 45 days but does not meet the Regular rule.",
+      "segmentation_rules": {
+        "key": "OCCASIONAL",
+        "max_recency_days": 44,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 267,
+      "eligible_count": 219,
+      "excluded_count": 48,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 12,
+        "EXCL_CONSENT_UNKNOWN": 21,
+        "EXCL_CUSTOMER_DEACTIVATED": 4,
+        "EXCL_OPTED_OUT": 11
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_006_NO_PURCHASE_HISTORY",
+      "merchant_id": "MERCHANT_006",
+      "segment_name": "No purchase history",
+      "definition": "No qualifying purchase anywhere in the history window.",
+      "segmentation_rules": {
+        "key": "NO_PURCHASE_HISTORY",
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 311,
+      "eligible_count": 249,
+      "excluded_count": 62,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 9,
+        "EXCL_CONSENT_UNKNOWN": 23,
+        "EXCL_CUSTOMER_DEACTIVATED": 5,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 25
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_006_LAPSED",
+      "merchant_id": "MERCHANT_006",
+      "segment_name": "Lapsed customers",
+      "definition": "Bought before, but last qualifying purchase was >= 45 days before the analysis date.",
+      "segmentation_rules": {
+        "key": "LAPSED",
+        "min_recency_days": 45,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 948,
+      "eligible_count": 779,
+      "excluded_count": 169,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 34,
+        "EXCL_CONSENT_UNKNOWN": 80,
+        "EXCL_CUSTOMER_DEACTIVATED": 12,
+        "EXCL_DQ_CUSTOMER_RECORD": 2,
+        "EXCL_OPTED_OUT": 42
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_006_REGULAR",
+      "merchant_id": "MERCHANT_006",
+      "segment_name": "Regular customers",
+      "definition": "Last purchase within 30 days AND >= 4 qualifying purchases in the last 90 days.",
+      "segmentation_rules": {
+        "key": "REGULAR",
+        "max_recency_days": 30,
+        "min_frequency": 4,
+        "lookback_days": 90,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 177,
+      "eligible_count": 154,
+      "excluded_count": 23,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 5,
+        "EXCL_CONSENT_UNKNOWN": 11,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 6
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_006_OCCASIONAL",
+      "merchant_id": "MERCHANT_006",
+      "segment_name": "Occasional customers",
+      "definition": "Bought within the last 45 days but does not meet the Regular rule.",
+      "segmentation_rules": {
+        "key": "OCCASIONAL",
+        "max_recency_days": 44,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 564,
+      "eligible_count": 458,
+      "excluded_count": 106,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 26,
+        "EXCL_CONSENT_UNKNOWN": 52,
+        "EXCL_CUSTOMER_DEACTIVATED": 7,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 23
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_007_NO_PURCHASE_HISTORY",
+      "merchant_id": "MERCHANT_007",
+      "segment_name": "No purchase history",
+      "definition": "No qualifying purchase anywhere in the history window.",
+      "segmentation_rules": {
+        "key": "NO_PURCHASE_HISTORY",
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 479,
+      "eligible_count": 404,
+      "excluded_count": 75,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 14,
+        "EXCL_CONSENT_UNKNOWN": 35,
+        "EXCL_CUSTOMER_DEACTIVATED": 5,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 25
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_007_LAPSED",
+      "merchant_id": "MERCHANT_007",
+      "segment_name": "Lapsed customers",
+      "definition": "Bought before, but last qualifying purchase was >= 45 days before the analysis date.",
+      "segmentation_rules": {
+        "key": "LAPSED",
+        "min_recency_days": 45,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 1074,
+      "eligible_count": 874,
+      "excluded_count": 200,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 47,
+        "EXCL_CONSENT_UNKNOWN": 82,
+        "EXCL_CUSTOMER_DEACTIVATED": 13,
+        "EXCL_DQ_CUSTOMER_RECORD": 3,
+        "EXCL_OPTED_OUT": 57
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_007_REGULAR",
+      "merchant_id": "MERCHANT_007",
+      "segment_name": "Regular customers",
+      "definition": "Last purchase within 30 days AND >= 4 qualifying purchases in the last 90 days.",
+      "segmentation_rules": {
+        "key": "REGULAR",
+        "max_recency_days": 30,
+        "min_frequency": 4,
+        "lookback_days": 90,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 36,
+      "eligible_count": 31,
+      "excluded_count": 5,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_UNKNOWN": 4,
+        "EXCL_OPTED_OUT": 1
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_007_OCCASIONAL",
+      "merchant_id": "MERCHANT_007",
+      "segment_name": "Occasional customers",
+      "definition": "Bought within the last 45 days but does not meet the Regular rule.",
+      "segmentation_rules": {
+        "key": "OCCASIONAL",
+        "max_recency_days": 44,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 411,
+      "eligible_count": 347,
+      "excluded_count": 64,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 10,
+        "EXCL_CONSENT_UNKNOWN": 30,
+        "EXCL_CUSTOMER_DEACTIVATED": 4,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 21
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_008_NO_PURCHASE_HISTORY",
+      "merchant_id": "MERCHANT_008",
+      "segment_name": "No purchase history",
+      "definition": "No qualifying purchase anywhere in the history window.",
+      "segmentation_rules": {
+        "key": "NO_PURCHASE_HISTORY",
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 441,
+      "eligible_count": 368,
+      "excluded_count": 73,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 10,
+        "EXCL_CONSENT_UNKNOWN": 32,
+        "EXCL_CUSTOMER_DEACTIVATED": 5,
+        "EXCL_OPTED_OUT": 26
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_008_LAPSED",
+      "merchant_id": "MERCHANT_008",
+      "segment_name": "Lapsed customers",
+      "definition": "Bought before, but last qualifying purchase was >= 45 days before the analysis date.",
+      "segmentation_rules": {
+        "key": "LAPSED",
+        "min_recency_days": 45,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 1034,
+      "eligible_count": 847,
+      "excluded_count": 187,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 45,
+        "EXCL_CONSENT_UNKNOWN": 76,
+        "EXCL_CUSTOMER_DEACTIVATED": 13,
+        "EXCL_DQ_CUSTOMER_RECORD": 4,
+        "EXCL_OPTED_OUT": 54
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_008_REGULAR",
+      "merchant_id": "MERCHANT_008",
+      "segment_name": "Regular customers",
+      "definition": "Last purchase within 30 days AND >= 4 qualifying purchases in the last 90 days.",
+      "segmentation_rules": {
+        "key": "REGULAR",
+        "max_recency_days": 30,
+        "min_frequency": 4,
+        "lookback_days": 90,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 90,
+      "eligible_count": 71,
+      "excluded_count": 19,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 4,
+        "EXCL_CONSENT_UNKNOWN": 9,
+        "EXCL_CUSTOMER_DEACTIVATED": 1,
+        "EXCL_OPTED_OUT": 5
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_008_OCCASIONAL",
+      "merchant_id": "MERCHANT_008",
+      "segment_name": "Occasional customers",
+      "definition": "Bought within the last 45 days but does not meet the Regular rule.",
+      "segmentation_rules": {
+        "key": "OCCASIONAL",
+        "max_recency_days": 44,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 435,
+      "eligible_count": 357,
+      "excluded_count": 78,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 18,
+        "EXCL_CONSENT_UNKNOWN": 34,
+        "EXCL_CUSTOMER_DEACTIVATED": 4,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 21
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_009_NO_PURCHASE_HISTORY",
+      "merchant_id": "MERCHANT_009",
+      "segment_name": "No purchase history",
+      "definition": "No qualifying purchase anywhere in the history window.",
+      "segmentation_rules": {
+        "key": "NO_PURCHASE_HISTORY",
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 622,
+      "eligible_count": 515,
+      "excluded_count": 107,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 32,
+        "EXCL_CONSENT_UNKNOWN": 45,
+        "EXCL_CUSTOMER_DEACTIVATED": 4,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 26
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_009_LAPSED",
+      "merchant_id": "MERCHANT_009",
+      "segment_name": "Lapsed customers",
+      "definition": "Bought before, but last qualifying purchase was >= 45 days before the analysis date.",
+      "segmentation_rules": {
+        "key": "LAPSED",
+        "min_recency_days": 45,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 1046,
+      "eligible_count": 851,
+      "excluded_count": 195,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 49,
+        "EXCL_CONSENT_UNKNOWN": 82,
+        "EXCL_CUSTOMER_DEACTIVATED": 12,
+        "EXCL_DQ_CUSTOMER_RECORD": 3,
+        "EXCL_OPTED_OUT": 51
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_009_REGULAR",
+      "merchant_id": "MERCHANT_009",
+      "segment_name": "Regular customers",
+      "definition": "Last purchase within 30 days AND >= 4 qualifying purchases in the last 90 days.",
+      "segmentation_rules": {
+        "key": "REGULAR",
+        "max_recency_days": 30,
+        "min_frequency": 4,
+        "lookback_days": 90,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 13,
+      "eligible_count": 9,
+      "excluded_count": 4,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 1,
+        "EXCL_CONSENT_UNKNOWN": 3
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_009_OCCASIONAL",
+      "merchant_id": "MERCHANT_009",
+      "segment_name": "Occasional customers",
+      "definition": "Bought within the last 45 days but does not meet the Regular rule.",
+      "segmentation_rules": {
+        "key": "OCCASIONAL",
+        "max_recency_days": 44,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 319,
+      "eligible_count": 268,
+      "excluded_count": 51,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 9,
+        "EXCL_CONSENT_UNKNOWN": 28,
+        "EXCL_CUSTOMER_DEACTIVATED": 6,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 9
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_010_NO_PURCHASE_HISTORY",
+      "merchant_id": "MERCHANT_010",
+      "segment_name": "No purchase history",
+      "definition": "No qualifying purchase anywhere in the history window.",
+      "segmentation_rules": {
+        "key": "NO_PURCHASE_HISTORY",
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 199,
+      "eligible_count": 172,
+      "excluded_count": 27,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 7,
+        "EXCL_CONSENT_UNKNOWN": 12,
+        "EXCL_CUSTOMER_DEACTIVATED": 2,
+        "EXCL_OPTED_OUT": 6
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_010_LAPSED",
+      "merchant_id": "MERCHANT_010",
+      "segment_name": "Lapsed customers",
+      "definition": "Bought before, but last qualifying purchase was >= 45 days before the analysis date.",
+      "segmentation_rules": {
+        "key": "LAPSED",
+        "min_recency_days": 45,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 682,
+      "eligible_count": 548,
+      "excluded_count": 134,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 31,
+        "EXCL_CONSENT_UNKNOWN": 67,
+        "EXCL_CUSTOMER_DEACTIVATED": 4,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 33
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_010_REGULAR",
+      "merchant_id": "MERCHANT_010",
+      "segment_name": "Regular customers",
+      "definition": "Last purchase within 30 days AND >= 4 qualifying purchases in the last 90 days.",
+      "segmentation_rules": {
+        "key": "REGULAR",
+        "max_recency_days": 30,
+        "min_frequency": 4,
+        "lookback_days": 90,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 733,
+      "eligible_count": 595,
+      "excluded_count": 138,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 31,
+        "EXCL_CONSENT_UNKNOWN": 68,
+        "EXCL_CUSTOMER_DEACTIVATED": 6,
+        "EXCL_DQ_CUSTOMER_RECORD": 3,
+        "EXCL_OPTED_OUT": 35
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_010_OCCASIONAL",
+      "merchant_id": "MERCHANT_010",
+      "segment_name": "Occasional customers",
+      "definition": "Bought within the last 45 days but does not meet the Regular rule.",
+      "segmentation_rules": {
+        "key": "OCCASIONAL",
+        "max_recency_days": 44,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 386,
+      "eligible_count": 315,
+      "excluded_count": 71,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 18,
+        "EXCL_CONSENT_UNKNOWN": 38,
+        "EXCL_CUSTOMER_DEACTIVATED": 1,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 13
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_011_NO_PURCHASE_HISTORY",
+      "merchant_id": "MERCHANT_011",
+      "segment_name": "No purchase history",
+      "definition": "No qualifying purchase anywhere in the history window.",
+      "segmentation_rules": {
+        "key": "NO_PURCHASE_HISTORY",
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 497,
+      "eligible_count": 413,
+      "excluded_count": 84,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 13,
+        "EXCL_CONSENT_UNKNOWN": 44,
+        "EXCL_CUSTOMER_DEACTIVATED": 5,
+        "EXCL_DQ_CUSTOMER_RECORD": 2,
+        "EXCL_OPTED_OUT": 21
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_011_LAPSED",
+      "merchant_id": "MERCHANT_011",
+      "segment_name": "Lapsed customers",
+      "definition": "Bought before, but last qualifying purchase was >= 45 days before the analysis date.",
+      "segmentation_rules": {
+        "key": "LAPSED",
+        "min_recency_days": 45,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 1101,
+      "eligible_count": 907,
+      "excluded_count": 194,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 46,
+        "EXCL_CONSENT_UNKNOWN": 95,
+        "EXCL_CUSTOMER_DEACTIVATED": 9,
+        "EXCL_OPTED_OUT": 47
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_011_REGULAR",
+      "merchant_id": "MERCHANT_011",
+      "segment_name": "Regular customers",
+      "definition": "Last purchase within 30 days AND >= 4 qualifying purchases in the last 90 days.",
+      "segmentation_rules": {
+        "key": "REGULAR",
+        "max_recency_days": 30,
+        "min_frequency": 4,
+        "lookback_days": 90,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 28,
+      "eligible_count": 23,
+      "excluded_count": 5,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 1,
+        "EXCL_CONSENT_UNKNOWN": 1,
+        "EXCL_OPTED_OUT": 3
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_011_OCCASIONAL",
+      "merchant_id": "MERCHANT_011",
+      "segment_name": "Occasional customers",
+      "definition": "Bought within the last 45 days but does not meet the Regular rule.",
+      "segmentation_rules": {
+        "key": "OCCASIONAL",
+        "max_recency_days": 44,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 374,
+      "eligible_count": 313,
+      "excluded_count": 61,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 19,
+        "EXCL_CONSENT_UNKNOWN": 29,
+        "EXCL_CUSTOMER_DEACTIVATED": 2,
+        "EXCL_DQ_CUSTOMER_RECORD": 3,
+        "EXCL_OPTED_OUT": 11
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_012_NO_PURCHASE_HISTORY",
+      "merchant_id": "MERCHANT_012",
+      "segment_name": "No purchase history",
+      "definition": "No qualifying purchase anywhere in the history window.",
+      "segmentation_rules": {
+        "key": "NO_PURCHASE_HISTORY",
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 343,
+      "eligible_count": 274,
+      "excluded_count": 69,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 12,
+        "EXCL_CONSENT_UNKNOWN": 29,
+        "EXCL_CUSTOMER_DEACTIVATED": 1,
+        "EXCL_DQ_CUSTOMER_RECORD": 1,
+        "EXCL_OPTED_OUT": 26
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_012_LAPSED",
+      "merchant_id": "MERCHANT_012",
+      "segment_name": "Lapsed customers",
+      "definition": "Bought before, but last qualifying purchase was >= 45 days before the analysis date.",
+      "segmentation_rules": {
+        "key": "LAPSED",
+        "min_recency_days": 45,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 1032,
+      "eligible_count": 827,
+      "excluded_count": 205,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 54,
+        "EXCL_CONSENT_UNKNOWN": 83,
+        "EXCL_CUSTOMER_DEACTIVATED": 18,
+        "EXCL_DQ_CUSTOMER_RECORD": 2,
+        "EXCL_OPTED_OUT": 51
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_012_REGULAR",
+      "merchant_id": "MERCHANT_012",
+      "segment_name": "Regular customers",
+      "definition": "Last purchase within 30 days AND >= 4 qualifying purchases in the last 90 days.",
+      "segmentation_rules": {
+        "key": "REGULAR",
+        "max_recency_days": 30,
+        "min_frequency": 4,
+        "lookback_days": 90,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 153,
+      "eligible_count": 126,
+      "excluded_count": 27,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 7,
+        "EXCL_CONSENT_UNKNOWN": 9,
+        "EXCL_CUSTOMER_DEACTIVATED": 3,
+        "EXCL_OPTED_OUT": 8
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    },
+    {
+      "segment_id": "SEG_MERCHANT_012_OCCASIONAL",
+      "merchant_id": "MERCHANT_012",
+      "segment_name": "Occasional customers",
+      "definition": "Bought within the last 45 days but does not meet the Regular rule.",
+      "segmentation_rules": {
+        "key": "OCCASIONAL",
+        "max_recency_days": 44,
+        "evaluation_order": [
+          "NO_PURCHASE_HISTORY",
+          "LAPSED",
+          "REGULAR",
+          "OCCASIONAL"
+        ]
+      },
+      "customer_count": 472,
+      "eligible_count": 386,
+      "excluded_count": 86,
+      "exclusion_breakdown": {
+        "EXCL_CONSENT_DENIED": 20,
+        "EXCL_CONSENT_UNKNOWN": 43,
+        "EXCL_CUSTOMER_DEACTIVATED": 4,
+        "EXCL_DQ_CUSTOMER_RECORD": 2,
+        "EXCL_OPTED_OUT": 20
+      },
+      "analysis_date": "2026-11-29",
+      "rule_version": "p1.segments.1.0.0"
+    }
+  ]
+}
