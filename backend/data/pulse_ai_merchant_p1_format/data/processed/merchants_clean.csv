@@ -1,0 +1,13 @@
+raw_row_number,merchant_id,merchant_name_or_alias,merchant_category,currency,timezone,scenario_id,created_at,is_synthetic,dq_error_rules,dq_warning_rules,dq_info_rules,dq_status
+1,MERCHANT_001,Mithai & Sweets House (synthetic),SWEETS_AND_SNACKS,INR,Asia/Kolkata,A,2023-12-01T10:00:00+05:30,True,,,,VALID
+2,MERCHANT_002,Daily Bread Bakery (synthetic),BAKERY_AND_CAFE,INR,Asia/Kolkata,B,2023-12-01T10:00:00+05:30,True,,,,VALID
+3,MERCHANT_003,Green Basket Kirana (synthetic),GROCERY_KIRANA,INR,Asia/Kolkata,C,2023-12-01T10:00:00+05:30,True,,,,VALID
+4,MERCHANT_004,Urban Thread Apparel (synthetic),APPAREL_AND_FASHION,INR,Asia/Kolkata,D,2023-12-01T10:00:00+05:30,True,,,,VALID
+5,MERCHANT_005,Gadget Corner (synthetic),ELECTRONICS,INR,Asia/Kolkata,E,2023-12-01T10:00:00+05:30,True,,,,VALID
+6,MERCHANT_006,Glow Beauty Store (synthetic),BEAUTY_AND_PERSONAL_CARE,INR,Asia/Kolkata,F,2023-12-01T10:00:00+05:30,True,,,,VALID
+7,MERCHANT_007,StepUp Footwear (synthetic),FOOTWEAR,INR,Asia/Kolkata,G,2023-12-01T10:00:00+05:30,True,,,,VALID
+8,MERCHANT_008,PageTurn Books (synthetic),BOOKS_AND_STATIONERY,INR,Asia/Kolkata,H,2023-12-01T10:00:00+05:30,True,,,,VALID
+9,MERCHANT_009,Nest Home Living (synthetic),HOME_AND_LIVING,INR,Asia/Kolkata,I,2023-12-01T10:00:00+05:30,True,,,,VALID
+10,MERCHANT_010,Corner Cup Cafe (synthetic),CAFE_AND_QUICK_SERVICE,INR,Asia/Kolkata,J,2023-12-01T10:00:00+05:30,True,,,,VALID
+11,MERCHANT_011,Little Joy Gifts (synthetic),GIFTS_AND_DECOR,INR,Asia/Kolkata,K,2023-12-01T10:00:00+05:30,True,,,,VALID
+12,MERCHANT_012,Paw Pantry (synthetic),PET_SUPPLIES,INR,Asia/Kolkata,L,2023-12-01T10:00:00+05:30,True,,,,VALID
