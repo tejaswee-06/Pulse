@@ -1,0 +1,219 @@
+{
+  "WARNING": "Synthetic ground truth for generator verification and downstream measurement checks. Must NOT be used as a model feature or joined into analytics exports.",
+  "seed": 20261128,
+  "generator_version": "1.0.0",
+  "merchants": {
+    "MERCHANT_001": {
+      "scenario_id": "A",
+      "masterplan_definition": {
+        "definition": "Injected positive offer effect (e.g. +15 pp return rate) so estimate can be compared with known truth.",
+        "lapse_signal": true,
+        "appendix_g_case": "A — Clean positive / KEEP"
+      },
+      "configured_behaviour": {
+        "archetype_mix": {
+          "regular": 0.3,
+          "occasional": 0.36,
+          "rare": 0.24,
+          "one_time": 0.1
+        },
+        "archetypes": {
+          "regular": {
+            "rate_per_30d": 1.45,
+            "churn_monthly": 0.015
+          },
+          "occasional": {
+            "rate_per_30d": 0.85,
+            "churn_monthly": 0.04
+          },
+          "rare": {
+            "rate_per_30d": 0.35,
+            "churn_monthly": 0.06
+          },
+          "one_time": {
+            "rate_per_30d": 0.0,
+            "churn_monthly": 1.0
+          }
+        },
+        "basket_mean_rupees": 340.0,
+        "lapse_shock": {
+          "enabled": true,
+          "start_day": 152,
+          "affected_share": 0.42,
+          "rate_multiplier": 0.2
+        },
+        "acquisition_trend": 0.0
+      },
+      "expected_broad_characteristics": {
+        "primary_window_repeat_rate_change_pp": "<= -5.0 (lapse signal present)"
+      },
+      "downstream_truth_for_P3": {
+        "injected_offer_effect_pp": 15.0,
+        "appendix_g_fixture": {
+          "treatment_n": 700,
+          "control_n": 700,
+          "treatment_return_rate": 0.34,
+          "control_return_rate": 0.25
+        }
+      },
+      "archetype_counts": {
+        "occasional": 505,
+        "one_time": 124,
+        "rare": 317,
+        "registered_only": 43,
+        "regular": 411
+      },
+      "lapse_shock_affected_customers": 269
+    },
+    "MERCHANT_002": {
+      "scenario_id": "B",
+      "masterplan_definition": {
+        "definition": "Similar lapse signal but true offer effect near zero; cost exceeds incremental contribution, triggering stop / did-not-pay-back.",
+        "lapse_signal": true,
+        "appendix_g_case": "B — Positive response, bad economics / STOP"
+      },
+      "configured_behaviour": {
+        "archetype_mix": {
+          "regular": 0.32,
+          "occasional": 0.34,
+          "rare": 0.24,
+          "one_time": 0.1
+        },
+        "archetypes": {
+          "regular": {
+            "rate_per_30d": 1.6,
+            "churn_monthly": 0.02
+          },
+          "occasional": {
+            "rate_per_30d": 0.9,
+            "churn_monthly": 0.05
+          },
+          "rare": {
+            "rate_per_30d": 0.35,
+            "churn_monthly": 0.07
+          },
+          "one_time": {
+            "rate_per_30d": 0.0,
+            "churn_monthly": 1.0
+          }
+        },
+        "basket_mean_rupees": 210.0,
+        "lapse_shock": {
+          "enabled": true,
+          "start_day": 152,
+          "affected_share": 0.3,
+          "rate_multiplier": 0.25
+        },
+        "acquisition_trend": -0.2
+      },
+      "expected_broad_characteristics": {
+        "primary_window_repeat_rate_change_pp": "<= -5.0 (lapse signal present)"
+      },
+      "downstream_truth_for_P3": {
+        "injected_offer_effect_pp": 0.0,
+        "appendix_g_fixture": {
+          "treatment_n": 700,
+          "control_n": 700,
+          "treatment_return_rate": 0.3,
+          "control_return_rate": 0.25
+        }
+      },
+      "archetype_counts": {
+        "occasional": 463,
+        "one_time": 138,
+        "rare": 318,
+        "registered_only": 41,
+        "regular": 440
+      },
+      "lapse_shock_affected_customers": 221
+    },
+    "MERCHANT_003": {
+      "scenario_id": "C",
+      "masterplan_definition": {
+        "definition": "Normal weekly variation with no meaningful decline; alert should be suppressed. (Appendix G: repeat rate ~34% vs ~33%.)",
+        "lapse_signal": false,
+        "appendix_g_case": "C — Normal merchant / NO ALERT"
+      },
+      "configured_behaviour": {
+        "archetype_mix": {
+          "regular": 0.28,
+          "occasional": 0.38,
+          "rare": 0.24,
+          "one_time": 0.1
+        },
+        "archetypes": {
+          "regular": {
+            "rate_per_30d": 1.35,
+            "churn_monthly": 0.015
+          },
+          "occasional": {
+            "rate_per_30d": 0.85,
+            "churn_monthly": 0.035
+          },
+          "rare": {
+            "rate_per_30d": 0.35,
+            "churn_monthly": 0.05
+          },
+          "one_time": {
+            "rate_per_30d": 0.0,
+            "churn_monthly": 1.0
+          }
+        },
+        "basket_mean_rupees": 620.0,
+        "lapse_shock": {
+          "enabled": false,
+          "start_day": 152,
+          "affected_share": 0.0,
+          "rate_multiplier": 1.0
+        },
+        "acquisition_trend": 0.1
+      },
+      "expected_broad_characteristics": {
+        "primary_window_repeat_rate_change_pp": "> -5.0 (no meaningful decline)"
+      },
+      "downstream_truth_for_P3": {
+        "injected_offer_effect_pp": null,
+        "appendix_g_fixture": {
+          "repeat_rate_current": 0.34,
+          "repeat_rate_previous": 0.33
+        }
+      },
+      "archetype_counts": {
+        "occasional": 524,
+        "one_time": 140,
+        "rare": 318,
+        "registered_only": 52,
+        "regular": 366
+      },
+      "lapse_shock_affected_customers": 0
+    }
+  },
+  "injected_fault_counts": {
+    "cross_merchant_customer": 9,
+    "customer_duplicate_conflict": 6,
+    "customer_invalid_consent": 6,
+    "customer_invalid_opt_out": 3,
+    "duplicate_conflict": 12,
+    "duplicate_exact": 36,
+    "future_timestamp": 9,
+    "ingestion_before_transaction": 9,
+    "invalid_status": 12,
+    "invalid_timestamp": 12,
+    "missing_merchant_id": 6,
+    "missing_timestamp": 18,
+    "naive_timestamp": 24,
+    "negative_amount": 12,
+    "non_integer_amount": 9,
+    "orphan_refund": 6,
+    "refund_before_original": 6,
+    "refund_exceeds_original": 6,
+    "status_conflict": 9,
+    "unknown_customer_id": 9,
+    "unknown_merchant_id": 6,
+    "unsupported_currency": 9,
+    "utc_offset_timestamp": 45,
+    "zero_amount": 9
+  },
+  "late_arrivals_generated": 215,
+  "not_in_masterplan_A_to_C": "Appendix G case D (false win / control contamination) needs assignment and exposure data owned by P3; it is not generated by P1."
+}
