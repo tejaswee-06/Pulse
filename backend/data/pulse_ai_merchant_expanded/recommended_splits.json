@@ -1,0 +1,29 @@
+{
+  "temporal": {
+    "train_cutoffs": [
+      "2026-09-06"
+    ],
+    "validation_cutoff": "2026-10-04",
+    "test_cutoff": "2026-11-01",
+    "label_horizon_days": 28
+  },
+  "merchant_holdout": {
+    "train_merchants": [
+      "MERCHANT_001",
+      "MERCHANT_002",
+      "MERCHANT_003",
+      "MERCHANT_004",
+      "MERCHANT_005",
+      "MERCHANT_006",
+      "MERCHANT_007",
+      "MERCHANT_008"
+    ],
+    "held_out_merchants": [
+      "MERCHANT_009",
+      "MERCHANT_010",
+      "MERCHANT_011",
+      "MERCHANT_012"
+    ]
+  },
+  "note": "Use temporal and merchant-heldout tests separately. Do not randomly split rows from the same customer across train/test."
+}
