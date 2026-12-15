@@ -1,0 +1,466 @@
+{
+  "propensity": {
+    "task": "Purchase in the next 28 days without a campaign (organic propensity)",
+    "label_definition": "1 if the customer has >=1 qualifying purchase in (cutoff, cutoff+28d]",
+    "dataset": {
+      "source": "P1 processed purchase_ledger.csv + customers_clean.csv (synthetic)",
+      "merchants": 3,
+      "train_cutoffs": [
+        "2026-10-02",
+        "2026-09-04",
+        "2026-08-07"
+      ],
+      "test_cutoff": "2026-10-30",
+      "train_rows": 12600,
+      "test_rows": 4200,
+      "train_positive_rate": 0.3882,
+      "test_positive_rate": 0.3786
+    },
+    "methodology": "Features from P1 compute_customer_features as of each cutoff (no future data). Train on three earlier cutoffs, test on a later one. Top-20% = the share a merchant could target.",
+    "results": {
+      "recency_baseline": {
+        "auc": 0.6403,
+        "average_precision": 0.4959,
+        "top20": {
+          "k": 840,
+          "precision": 0.556,
+          "recall": 0.2937,
+          "f1": 0.3844
+        },
+        "lapsed_only_auc": 0.6419
+      },
+      "pulse_deterministic": {
+        "auc": 0.6491,
+        "average_precision": 0.5181,
+        "top20": {
+          "k": 840,
+          "precision": 0.5845,
+          "recall": 0.3088,
+          "f1": 0.4041
+        },
+        "lapsed_only_auc": 0.6475
+      },
+      "logistic_regression": {
+        "auc": 0.6673,
+        "average_precision": 0.5427,
+        "top20": {
+          "k": 840,
+          "precision": 0.5988,
+          "recall": 0.3164,
+          "f1": 0.414
+        },
+        "lapsed_only_auc": 0.6688,
+        "brier": 0.2202,
+        "ece": 0.0599,
+        "calibration": [
+          {
+            "bin": "0.1-0.2",
+            "n": 238,
+            "mean_predicted": 0.167,
+            "observed_rate": 0.1261
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 1308,
+            "mean_predicted": 0.2273,
+            "observed_rate": 0.2554
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 542,
+            "mean_predicted": 0.3513,
+            "observed_rate": 0.3339
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 588,
+            "mean_predicted": 0.4476,
+            "observed_rate": 0.381
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 603,
+            "mean_predicted": 0.5512,
+            "observed_rate": 0.4561
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 521,
+            "mean_predicted": 0.6436,
+            "observed_rate": 0.5374
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 275,
+            "mean_predicted": 0.7442,
+            "observed_rate": 0.64
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 114,
+            "mean_predicted": 0.8337,
+            "observed_rate": 0.7281
+          },
+          {
+            "bin": "0.9-1.0",
+            "n": 11,
+            "mean_predicted": 0.929,
+            "observed_rate": 0.6364
+          }
+        ],
+        "coefficients": {
+          "recency_filled": -1.6566,
+          "never_bought": 1.2805,
+          "frequency_90d": 0.1587,
+          "purchases_last_30d": -0.1694,
+          "purchases_current_28d": 0.1426,
+          "purchases_previous_28d": -0.0376,
+          "log_monetary_90d": -0.0432,
+          "qualifying_purchase_count": 0.2885,
+          "tenure_filled": -0.0612,
+          "trend_DECLINING": 0.1028,
+          "trend_INCREASING": 0.0344,
+          "trend_STABLE": 0.0731,
+          "trend_NEW_ACTIVITY": 0.0495
+        }
+      },
+      "gradient_boosting": {
+        "auc": 0.6686,
+        "average_precision": 0.5388,
+        "top20": {
+          "k": 840,
+          "precision": 0.6048,
+          "recall": 0.3195,
+          "f1": 0.4181
+        },
+        "lapsed_only_auc": 0.6593,
+        "brier": 0.2201,
+        "ece": 0.0661,
+        "calibration": [
+          {
+            "bin": "0.1-0.2",
+            "n": 326,
+            "mean_predicted": 0.192,
+            "observed_rate": 0.1258
+          },
+          {
+            "bin": "0.2-0.3",
+            "n": 1309,
+            "mean_predicted": 0.2278,
+            "observed_rate": 0.2704
+          },
+          {
+            "bin": "0.3-0.4",
+            "n": 390,
+            "mean_predicted": 0.3437,
+            "observed_rate": 0.3154
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 517,
+            "mean_predicted": 0.4539,
+            "observed_rate": 0.3926
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 677,
+            "mean_predicted": 0.5459,
+            "observed_rate": 0.4402
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 702,
+            "mean_predicted": 0.6415,
+            "observed_rate": 0.537
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 272,
+            "mean_predicted": 0.739,
+            "observed_rate": 0.6949
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 7,
+            "mean_predicted": 0.8173,
+            "observed_rate": 0.7143
+          }
+        ]
+      }
+    },
+    "error_analysis": {
+      "pulse_top20_false_positives_by_segment": {
+        "REGULAR": 195,
+        "OCCASIONAL": 154
+      },
+      "pulse_missed_buyers_by_segment": {
+        "OCCASIONAL": 429,
+        "LAPSED": 280,
+        "NO_PURCHASE_HISTORY": 259,
+        "REGULAR": 131
+      }
+    },
+    "decision": {
+      "best_trained_model": "gradient_boosting",
+      "auc_gain_vs_deterministic": 0.0195,
+      "best_trained_ece": 0.0661,
+      "ship_trained_model": false,
+      "rule": "ship only if AUC gain >= 0.02 and ECE <= 0.05"
+    }
+  },
+  "forecasting": {
+    "task": "Daily qualifying purchases per merchant, 7-day horizon, rolling origin",
+    "split": "validation = 28 days before the final 28; test = final 28 days",
+    "merchants": {
+      "MERCHANT_001": {
+        "days": 180,
+        "chosen_on_validation": "seasonal_moving_average",
+        "validation": {
+          "naive": {
+            "method": "naive",
+            "mae": 7.571,
+            "rmse": 9.46,
+            "mase": 1.12
+          },
+          "seasonal_naive_7": {
+            "method": "seasonal_naive_7",
+            "mae": 6.929,
+            "rmse": 7.987,
+            "mase": 1.025
+          },
+          "moving_average_7": {
+            "method": "moving_average_7",
+            "mae": 6.378,
+            "rmse": 7.756,
+            "mase": 0.943
+          },
+          "moving_average_28": {
+            "method": "moving_average_28",
+            "mae": 5.346,
+            "rmse": 6.839,
+            "mase": 0.791
+          },
+          "exponential_smoothing": {
+            "method": "exponential_smoothing",
+            "mae": 5.636,
+            "rmse": 7.141,
+            "mase": 0.834
+          },
+          "seasonal_moving_average": {
+            "method": "seasonal_moving_average",
+            "mae": 4.955,
+            "rmse": 5.917,
+            "mase": 0.733
+          }
+        },
+        "test": {
+          "naive": {
+            "method": "naive",
+            "mae": 8.107,
+            "rmse": 10.585,
+            "mase": 1.193
+          },
+          "seasonal_naive_7": {
+            "method": "seasonal_naive_7",
+            "mae": 6.107,
+            "rmse": 8.087,
+            "mase": 0.899
+          },
+          "moving_average_7": {
+            "method": "moving_average_7",
+            "mae": 5.342,
+            "rmse": 6.561,
+            "mase": 0.786
+          },
+          "moving_average_28": {
+            "method": "moving_average_28",
+            "mae": 5.324,
+            "rmse": 6.336,
+            "mase": 0.784
+          },
+          "exponential_smoothing": {
+            "method": "exponential_smoothing",
+            "mae": 5.135,
+            "rmse": 6.268,
+            "mase": 0.756
+          },
+          "seasonal_moving_average": {
+            "method": "seasonal_moving_average",
+            "mae": 5.429,
+            "rmse": 6.749,
+            "mase": 0.799
+          }
+        },
+        "chosen_test_mae": 5.429,
+        "naive_test_mae": 8.107,
+        "seasonal_naive_test_mae": 6.107
+      },
+      "MERCHANT_002": {
+        "days": 180,
+        "chosen_on_validation": "moving_average_7",
+        "validation": {
+          "naive": {
+            "method": "naive",
+            "mae": 5.0,
+            "rmse": 6.448,
+            "mase": 0.892
+          },
+          "seasonal_naive_7": {
+            "method": "seasonal_naive_7",
+            "mae": 4.286,
+            "rmse": 5.258,
+            "mase": 0.764
+          },
+          "moving_average_7": {
+            "method": "moving_average_7",
+            "mae": 4.173,
+            "rmse": 5.358,
+            "mase": 0.744
+          },
+          "moving_average_28": {
+            "method": "moving_average_28",
+            "mae": 4.2,
+            "rmse": 5.152,
+            "mase": 0.749
+          },
+          "exponential_smoothing": {
+            "method": "exponential_smoothing",
+            "mae": 4.343,
+            "rmse": 5.311,
+            "mase": 0.775
+          },
+          "seasonal_moving_average": {
+            "method": "seasonal_moving_average",
+            "mae": 4.509,
+            "rmse": 5.494,
+            "mase": 0.804
+          }
+        },
+        "test": {
+          "naive": {
+            "method": "naive",
+            "mae": 9.357,
+            "rmse": 11.436,
+            "mase": 1.748
+          },
+          "seasonal_naive_7": {
+            "method": "seasonal_naive_7",
+            "mae": 6.071,
+            "rmse": 7.459,
+            "mase": 1.134
+          },
+          "moving_average_7": {
+            "method": "moving_average_7",
+            "mae": 6.031,
+            "rmse": 7.66,
+            "mase": 1.127
+          },
+          "moving_average_28": {
+            "method": "moving_average_28",
+            "mae": 6.449,
+            "rmse": 7.887,
+            "mase": 1.205
+          },
+          "exponential_smoothing": {
+            "method": "exponential_smoothing",
+            "mae": 6.019,
+            "rmse": 7.698,
+            "mase": 1.125
+          },
+          "seasonal_moving_average": {
+            "method": "seasonal_moving_average",
+            "mae": 5.679,
+            "rmse": 7.297,
+            "mase": 1.061
+          }
+        },
+        "chosen_test_mae": 6.031,
+        "naive_test_mae": 9.357,
+        "seasonal_naive_test_mae": 6.071
+      },
+      "MERCHANT_003": {
+        "days": 180,
+        "chosen_on_validation": "seasonal_naive_7",
+        "validation": {
+          "naive": {
+            "method": "naive",
+            "mae": 5.107,
+            "rmse": 5.803,
+            "mase": 0.965
+          },
+          "seasonal_naive_7": {
+            "method": "seasonal_naive_7",
+            "mae": 4.714,
+            "rmse": 6.036,
+            "mase": 0.891
+          },
+          "moving_average_7": {
+            "method": "moving_average_7",
+            "mae": 5.143,
+            "rmse": 5.948,
+            "mase": 0.972
+          },
+          "moving_average_28": {
+            "method": "moving_average_28",
+            "mae": 4.907,
+            "rmse": 5.899,
+            "mase": 0.927
+          },
+          "exponential_smoothing": {
+            "method": "exponential_smoothing",
+            "mae": 4.969,
+            "rmse": 5.87,
+            "mase": 0.939
+          },
+          "seasonal_moving_average": {
+            "method": "seasonal_moving_average",
+            "mae": 4.812,
+            "rmse": 5.847,
+            "mase": 0.91
+          }
+        },
+        "test": {
+          "naive": {
+            "method": "naive",
+            "mae": 5.857,
+            "rmse": 7.196,
+            "mase": 1.131
+          },
+          "seasonal_naive_7": {
+            "method": "seasonal_naive_7",
+            "mae": 6.75,
+            "rmse": 7.67,
+            "mase": 1.303
+          },
+          "moving_average_7": {
+            "method": "moving_average_7",
+            "mae": 4.383,
+            "rmse": 5.44,
+            "mase": 0.846
+          },
+          "moving_average_28": {
+            "method": "moving_average_28",
+            "mae": 4.554,
+            "rmse": 5.537,
+            "mase": 0.879
+          },
+          "exponential_smoothing": {
+            "method": "exponential_smoothing",
+            "mae": 4.557,
+            "rmse": 5.494,
+            "mase": 0.88
+          },
+          "seasonal_moving_average": {
+            "method": "seasonal_moving_average",
+            "mae": 4.393,
+            "rmse": 5.235,
+            "mase": 0.848
+          }
+        },
+        "chosen_test_mae": 6.75,
+        "naive_test_mae": 5.857,
+        "seasonal_naive_test_mae": 6.75
+      }
+    }
+  }
+}
