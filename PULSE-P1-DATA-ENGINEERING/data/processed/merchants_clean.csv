@@ -1,0 +1,4 @@
+raw_row_number,merchant_id,merchant_name_or_alias,merchant_category,currency,timezone,scenario_id,created_at,is_synthetic,dq_error_rules,dq_warning_rules,dq_info_rules,dq_status
+1,MERCHANT_001,Sweet Shop A (synthetic),SWEETS_AND_SNACKS,INR,Asia/Kolkata,A,2024-06-01T10:00:00+05:30,True,,,,VALID
+2,MERCHANT_002,Bakery B (synthetic),BAKERY_AND_CAFE,INR,Asia/Kolkata,B,2024-06-01T10:00:00+05:30,True,,,,VALID
+3,MERCHANT_003,Kirana Store C (synthetic),GROCERY_KIRANA,INR,Asia/Kolkata,C,2024-06-01T10:00:00+05:30,True,,,,VALID
