@@ -1,0 +1,1203 @@
+                                                                                  PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+
+
+PULSE
+
+
+PAYTM PAYMENT
+LIVE FEED
+Implementation guide for real-time transaction updates inside Pulse
+
+TEAM TWOPOINTERS / PULSE CAMPAIGN ASSURANCE
+
+
+
+  THE SCOPE WE ARE BUILDING
+  Connect a Paytm Payment Gateway checkout that is initiated through Pulse, receive Paytm payment-status webhooks
+  on the Pulse backend, verify every event, store the transaction, link it to a known customer/order, and update the Pulse
+  website near real time.
+
+
+
+  IMPORTANT LIMITATION - READ BEFORE CODING
+  This Payment Gateway flow only covers transactions processed through the Paytm PG account and checkout connected
+  to Pulse. It does not automatically stream all payments made by scanning a merchant's separate existing static counter
+  QR. Physical-shop QR collection may require Paytm Dynamic QR / POS integration or a separately approved
+  transaction-data feed.
+
+
+Prepared from Paytm's public developer documentation and the Pulse Final Masterplan v6.
+Documentation checked: 28 November 2026.
+This is an implementation blueprint, not Paytm approval, production certification, or a guarantee of account eligibility.
+
+
+
+
+                                     TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 1
+                                                                                   PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+SCOPE AND DECISION
+
+
+1. Read this first: what this integration actually does
+The goal is to make Pulse receive payment events while payments happen, so customer purchase histories and
+transaction views can update without manual CSV uploads.
+
+What will work in this guide
+     A merchant has an approved Paytm Payment Gateway (PG) account.
+     Pulse creates an order on its backend and starts a Paytm checkout for that order.
+     The customer completes payment using a payment method enabled for that merchant account.
+     Paytm sends a payment-status callback/webhook to a public Pulse backend URL.
+     Pulse verifies the notification, checks the status server-to-server, stores it once, and updates the website.
+
+What this guide does not magically provide
+     It does not read every transaction from an existing static Paytm QR just because the merchant uploads the QR
+      image or UPI ID.
+     It does not identify every UPI payer by a stable personal identity. Pulse needs an internal customer record
+      linked to the order, or another authorised identity source.
+     It does not import payments from another gateway, cash payments, or unrelated POS systems.
+     It does not make Pulse a payment aggregator or allow Pulse to hold or settle merchant funds.
+
+    THE MOST IMPORTANT PRODUCT DECISION
+    For the first technical proof, use one approved Paytm staging merchant account and a Pulse-hosted checkout flow.
+    Before a multi-merchant rollout, ask Paytm to approve the platform / sub-merchant model and how each merchant's
+    account and credentials may be connected.
+
+
+Paytm documents Payment Gateway for website/app checkout and describes staging credentials followed by production activation. [1][2]
+
+
+
+
+                                      TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 2
+                                                                                  PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+DO NOT MIX THESE TWO ROUTES
+
+
+2. Choose the correct Paytm product for the payment
+location
+ Merchant payment situation              Correct direction                              What Pulse can expect
+
+ Customer pays through a checkout        Paytm Payment Gateway + checkout + Payment     Events for transactions processed through
+ page opened by Pulse                    Status webhook                                 that PG checkout.
+
+ Customer scans the merchant's           Ask Paytm for an approved transaction feed /
+                                                                                        Only if Paytm provides and authorises the
+ existing printed static QR at the       supported merchant integration; do not
+                                                                                        required feed.
+ shop                                    assume standard PG webhooks cover it.
+
+ Cashier creates a bill and displays                                                    Order-linked payment status through the
+                                         Evaluate Paytm Dynamic QR / POS integration.
+ a fresh QR for that bill                                                               approved Dynamic QR/POS integration.
+
+ Merchant wants both online              Two payment-channel integrations behind one    Different event sources, each tagged with its
+ checkout and in-store QR                Pulse transaction interface.                   own channel and capability.
+
+
+
+
+Recommended scope for this first build
+Implement the first row end to end. Keep the other rows as future/partner-approved integration tracks. This keeps
+the prototype testable and prevents the team from claiming that an uploaded static QR creates a live feed.
+
+  A REAL-TIME FEED IS SOURCE-SPECIFIC
+  A webhook is not a general UPI inbox. Paytm sends events for the payment product and merchant account configured
+  to send those events. A separate merchant QR / POS flow must be separately connected and authorised.
+
+
+Paytm publishes separate Payment Gateway and QR / Dynamic QR product documentation. Dynamic QR is described as an in-store QR
+generated for each transaction/order. [1][10]
+
+
+
+
+                                       TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 3
+                                                                            PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+HOW THE LIVE FEED MOVES
+
+
+3. End-to-end architecture
+Step                           What happens
+
+1 CUSTOMER / CHECKOUT          Customer starts a purchase in a Pulse-linked checkout.
+
+2 PULSE BACKEND                Pulse creates an order ID and stores customer, campaign and experiment links.
+
+3 PAYTM PG                     FastAPI creates the Paytm transaction and receives a transaction token.
+
+4 PAYTM CHECKOUT               Customer completes payment on the Paytm checkout experience.
+
+5 PAYTM WEBHOOK                Paytm posts the final payment status to the public Pulse webhook URL.
+
+6 VERIFY + STORE               Pulse checks the checksum, confirms status with Paytm, deduplicates and stores the event.
+
+7 PULSE WEBSITE                The customer page, transaction feed and campaign metrics update from Pulse data.
+
+
+
+Core architecture rule
+ Never connect Paytm directly to the browser
+ The Next.js frontend talks only to the Pulse backend. The FastAPI backend holds merchant credentials, signs requests,
+ receives webhooks, verifies them, queries transaction status and writes trusted records to PostgreSQL.
+
+
+
+Components in the Pulse stack
+Component                      Responsibility
+
+Next.js / TypeScript           Merchant checkout UI, customer page, transaction activity list, live refresh.
+
+FastAPI                        Create orders, initiate Paytm requests, receive callbacks/webhooks, verify events, query status.
+
+                               Store merchant connection, orders, transaction events, customer links, campaign links and
+PostgreSQL
+                               audit history.
+
+Paytm PG                       Processes the checkout payment and sends payment status notifications.
+
+SSE or WebSocket               Push a verified transaction update from Pulse backend to the open website.
+
+Worker / background task       Query status, process refunds, retry delayed status checks, update summaries.
+
+
+
+
+                                TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 4
+                                                                              PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+BEFORE CODE
+
+
+4. Paytm merchant onboarding and access
+A Paytm PG merchant account is required. Paytm's developer guide says to create/log in to the account, generate
+staging credentials for integration, and activate the account to obtain production credentials. [1]
+
+Merchant setup checklist
+      Merchant has a Paytm account and is eligible for the Paytm Payment Gateway product.
+      Merchant completes Paytm onboarding, KYC and commercial/technical approval as required by Paytm.
+      Merchant opens the Paytm dashboard and generates STAGING / TEST API credentials.
+      Record the MID (Merchant ID), Merchant Key, websiteName and any client ID required for the selected
+       integration.
+      Confirm which payment modes are enabled for the account (for example, UPI). Do not assume all methods are
+       activated.
+      Confirm how the Payment Status webhook and Refund webhook are configured for the account.
+      Use production credentials only after Paytm activates the merchant account and the staging tests pass.
+
+What the team needs from the merchant / Paytm
+    Item                      Meaning / handling
+
+    MID                       Merchant identifier issued by Paytm. Different for staging and production.
+
+                              Secret used for request signing/checksum. Server-side only; never expose to browser, Git or
+    Merchant Key
+                              screenshots.
+
+                              Paytm-provided environment value. The initiation docs list WEBSTAGING for staging and DEFAULT
+    Website name
+                              for production.
+
+    Webhook configuration     Payment Status URL and refund notification URL configured for the merchant account.
+
+    Production activation     Paytm dashboard/account activation needed before production API credentials are available.
+
+
+
+    MULTI-MERCHANT WARNING
+    Pulse is intended for multiple merchants, but public PG docs do not by themselves establish a self-serve “connect any
+    merchant account” OAuth flow for Pulse. Do not ask merchants to paste secret keys into the browser. For a production
+    SaaS model, obtain Paytm confirmation for the approved platform/sub-merchant arrangement, credential handling,
+    merchant ownership, settlement and webhook routing.
+
+
+
+
+                                   TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 5
+                                                                                      PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+STAGING FIRST
+
+
+5. Environment and credential setup
+Keep separate configuration for local development, staging/demo and production. Never reuse a production
+Merchant Key in a demo environment.
+Environment variable template
+
+    # .env.example - names only; never commit actual values
+    PAYTM_ENV=staging
+    PAYTM_MID=YOUR_STAGING_MID
+    PAYTM_MERCHANT_KEY=STORE_IN_SECRET_MANAGER
+    PAYTM_WEBSITE_NAME=WEBSTAGING
+    PAYTM_CLIENT_ID=OPTIONAL_IF_PAYTM_REQUIRES_IT
+    PAYTM_CALLBACK_URL=https://api.example.com/api/v1/payments/paytm/callback
+    PAYTM_PAYMENT_WEBHOOK_URL=https://api.example.com/api/v1/webhooks/paytm/payment-status
+    PAYTM_REFUND_WEBHOOK_URL=https://api.example.com/api/v1/webhooks/paytm/refund-status
+    DATABASE_URL=...
+
+
+
+
+Python packages for the reference backend
+Install the integration dependencies
+
+    pip install fastapi "uvicorn[standard]" requests paytmchecksum python-multipart
+    # Add your chosen database driver / ORM separately, for example:
+    # pip install sqlalchemy psycopg[binary] alembic
+
+
+
+`python-multipart` is required when FastAPI parses form-encoded webhook payloads. Use the Paytm checksum utility version and
+installation instructions currently supported by Paytm. [8]
+
+    Setting                     Staging                                               Production
+
+    Base host                   https://securestage.paytmpayments.com                 https://secure.paytmpayments.com
+
+    Website name                WEBSTAGING                                            DEFAULT (as documented for standard initiation)
+
+    MID / key                   Test credentials                                      Activated production credentials
+
+    Webhooks                    Public HTTPS staging endpoint                         Public HTTPS production endpoint
+
+
+
+
+Credential rules
+      Store the Merchant Key in a backend secret manager or protected deployment environment variable.
+      Never return the Merchant Key, checksum inputs or signed request payload to the Next.js frontend.
+      Do not put credentials in source control, issue trackers, screenshots, chat messages or logs.
+      For multiple merchants, resolve the correct credential set by a verified internal merchant-to-MID mapping; do
+       not trust a MID value from the browser alone.
+      Restrict who can view/rotate credentials. Record rotation and access events.
+Paytm states that MID is unique to a merchant, test and production credentials are separate, and Merchant Key must be kept server-side. [1][8]
+
+
+
+
+                                          TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 6
+                                                                                     PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+BACKEND-FIRST PAYMENT CREATION
+
+
+6. Create an order and start the Paytm checkout
+Step-by-step
+1. Customer chooses the items / amount in the Pulse-linked checkout.
+2. Next.js sends the requested order to FastAPI. Do not trust a total amount calculated only in the browser.
+3. FastAPI authenticates the merchant, recalculates the bill, verifies the customer and campaign context, and creates
+     a unique internal order ID.
+4. Before calling Paytm, save the internal order with merchant_id, customer_key (if known), campaign_id,
+    experiment_assignment_id, amount and PENDING status.
+5. FastAPI creates the Paytm Initiate Transaction API request and signs the request body with the Merchant Key
+     using Paytm's checksum utility.
+6. Paytm returns a transaction token (txnToken). Store the token only as needed and return the token/order
+     reference to the frontend.
+7. Next.js invokes Paytm JS Checkout using the token. The customer completes the payment in Paytm's checkout.
+
+  WHY SAVE THE ORDER BEFORE CALLING PAYTM?
+  The standard payment-status webhook sample identifies the payment by ORDERID and MID. Pulse must already know
+  which customer, campaign and experiment assignment belong to that order. The webhook should join to this saved
+  order; do not expect the webhook itself to provide the full customer profile.
+
+
+
+Paytm initiation fields to know
+ Field                            What it is
+
+ requestType                      Payment for a one-time checkout.
+
+ mid                              Paytm merchant identifier.
+
+                                  Unique merchant-generated order reference; keep it unique and within Paytm's documented
+ orderId
+                                  format/length.
+
+ websiteName / callbackUrl        Paytm environment callback configuration; use the correct staging or production value.
+
+ txnAmount                        Amount and currency; INR for this use case.
+
+ enablePaymentMode                Use only if you need to restrict checkout to account-enabled modes/channels. Confirm UPI mode and
+ (optional)                       channel settings with Paytm.
+
+                                  Mandatory merchant-generated customer reference. Use a stable pseudonymous customer key when
+ userInfo.custId                  the customer is known; use an order-scoped guest ID only for a guest checkout, which cannot support
+                                  repeat-customer matching.
+
+ head.signature                   Checksum generated server-side over the request body.
+
+
+The Initiate Transaction API is a server-side step and returns txnToken for the checkout. Paytm documents requestType, MID, order ID,
+websiteName/callbackUrl, amount, custId and signature. [2][3]
+
+
+
+
+                                       TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 7
+                                                                                            PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+ILLUSTRATIVE SERVER-SIDE PATTERN
+
+
+7. FastAPI implementation pattern: initiate transaction
+    IMPORTANT
+    This is a reference scaffold, not a drop-in production file. Match the current Paytm SDK/API version enabled for the
+    merchant account, complete Pydantic validation, database handling, error handling and official SDK setup before
+    deployment.
+
+
+Python example - create Paytm transaction token
+
+    import json
+    import requests
+    import PaytmChecksum
+
+    PAYTM_HOST = (
+      "https://securestage.paytmpayments.com"
+      if settings.PAYTM_ENV == "staging"
+      else "https://secure.paytmpayments.com"
+    )
+
+    def initiate_paytm_checkout(order):
+      body = {
+         "requestType": "Payment",
+         "mid": settings.PAYTM_MID,
+         "websiteName": settings.PAYTM_WEBSITE_NAME,
+         "orderId": order.order_id,
+         "txnAmount": {
+            "value": f"{order.amount_paise / 100:.2f}",
+            "currency": "INR"
+         },
+         "userInfo": {"custId": order.customer_key or f"GUEST_{order.order_id}"},
+         "callbackUrl": settings.PAYTM_CALLBACK_URL
+      }
+
+      # custId is mandatory in the documented request. A guest ID is order-scoped; it does not identify a returning customer.
+      body_string = json.dumps(body, separators=(",", ":"))
+      signature = PaytmChecksum.generateSignature(
+         body_string, settings.PAYTM_MERCHANT_KEY
+      )
+      payload = {"body": body, "head": {"signature": signature}}
+
+      url = (
+        f"{PAYTM_HOST}/theia/api/v1/initiateTransaction"
+        f"?mid={settings.PAYTM_MID}&orderId={order.order_id}"
+      )
+      response = requests.post(url, json=payload, timeout=20)
+      response.raise_for_status()
+      result = response.json()
+
+      # Validate Paytm response signature/result before using txnToken.
+      # Persist the payment attempt and return only required checkout data.
+      return result
+
+
+
+The code above shows the integration shape: internal order first, signed request second, token response third. The official Paytm
+Python SDK is also documented (`pip install paytm-pg`) and includes `Payment.createTxnToken(...)` and
+`Payment.getPaymentStatus(...)`. Choose one supported approach and follow the matching current SDK sample rather than mixing
+SDK and raw-request patterns. [9]
+
+Frontend responsibilities
+      Call Pulse `POST /api/v1/payments/create-order`.
+      Receive order ID and checkout token from Pulse.
+      Open Paytm JS Checkout according to the official JS Checkout instructions.
+      Show “payment processing” until the backend confirms final status.
+      Do not mark an order as paid merely because the browser callback says success.
+
+
+
+
+                                           TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 8
+                                                                                    PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+JS Checkout integration shape
+Load the Paytm checkout script using the environment host and MID. The script URL pattern is shown below; use
+the exact configuration from the current official JS Checkout guide and your MID. [3]
+Frontend JS Checkout pattern
+
+ <!-- Add to the checkout page/head. HOST and MID come from Pulse backend config. -->
+ <script src="{HOST}/merchantpgpui/checkoutjs/merchants/{MID}.js" crossorigin="anonymous"></script>
+
+ // After FastAPI returns { orderId, txnToken, amount }:
+ const config = {
+   root: "",
+   flow: "DEFAULT",
+   data: {
+     orderId,
+     token: txnToken,
+     tokenType: "TXN_TOKEN",
+     amount
+   },
+   handler: {
+     notifyMerchant: (eventName, data) => {
+       // UI feedback only. Do not mark the order paid here.
+     }
+   }
+ };
+
+ window.Paytm.CheckoutJS.onLoad(() => {
+  window.Paytm.CheckoutJS.init(config)
+    .then(() => window.Paytm.CheckoutJS.invoke())
+    .catch(handleCheckoutError);
+ });
+
+
+
+
+ TOKEN LIFETIME
+ Paytm documents txnToken as valid for 15 minutes. If it expires before checkout is completed, create a fresh payment
+ attempt from the backend. The browser handler is not the source of truth for payment success.
+
+
+
+
+                                          TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 9
+                                                                              PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+THE LIVE FEED ENTRY POINT
+
+
+8. Configure Paytm Payment Status webhooks
+Paytm describes a webhook as an automated server-to-server notification to a URL configured at Paytm. Its
+documentation says the webhook URL must be publicly reachable and currently allows port 443 only. Payment
+Status can be configured in the merchant dashboard for most use cases. The standard Payment Status webhook
+reports the final success/failure status; checkout callbacks can be intermediate or final. [4][5]
+
+Webhook URLs to deploy
+    Event                  Pulse endpoint proposal                                     Purpose
+
+    Payment Status         POST /api/v1/webhooks/paytm/payment-status                  Receive final payment success/failure status.
+
+                                                                                       Receive refund-related status when
+    Refund notification    POST /api/v1/webhooks/paytm/refund-status
+                                                                                       enabled/configured.
+
+                                                                                       Handle the checkout callback as a secondary
+    Merchant callback      POST /api/v1/payments/paytm/callback
+                                                                                       signal; it may be intermediate or final.
+
+
+
+
+Configuration checklist
+      Deploy the FastAPI backend at a public HTTPS domain on port 443.
+      Make sure the route is accessible from outside the team laptop/local network.
+      In the Paytm merchant dashboard, configure the Payment Status webhook URL. Configure refund notifications
+       separately if available for the account.
+      For notification types that Paytm says require support configuration, raise a request with Paytm rather than
+       assuming the dashboard setting is available.
+      Use staging credentials and the staging merchant account while testing.
+      Keep separate webhook routes or a signed event-type router for payment and refund messages.
+
+    CALLBACK VS WEBHOOK
+    The browser/checkout callback can be intermediate or final. The Payment Status webhook is documented for final
+    success/failure status. Use the webhook plus server-to-server status verification as the source for the Pulse transaction
+    record.
+
+
+
+
+                                    TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 10
+                                                                                    PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+DO NOT TRUST INCOMING REQUESTS
+
+
+9. FastAPI webhook receiver: verify, store, acknowledge
+Webhook fields shown in Paytm documentation
+Paytm field                        Pulse use
+
+MID / ORDERID                      Find the correct merchant connection and the internal order.
+
+TXNID / BANKTXNID                  Store Paytm/bank references; use for reconciliation and duplicate detection.
+
+TXNAMOUNT / CURRENCY               Compare against the stored order amount and expected currency.
+
+STATUS / RESPCODE /
+                                   Initial status and provider result details.
+RESPMSG
+
+PAYMENTMODE /
+GATEWAYNAME /                      Payment method/channel metadata when supplied.
+BANKNAME
+
+TXNDATE                            Provider transaction timestamp.
+
+CHECKSUMHASH                       Validate the notification signature with the merchant key.
+
+
+
+Python example - Payment Status webhook
+
+ from fastapi import Request, HTTPException
+ from fastapi.responses import JSONResponse
+ import PaytmChecksum
+
+ @app.post("/api/v1/webhooks/paytm/payment-status")
+ async def paytm_payment_status(request: Request):
+   form = await request.form()
+   params = {k: str(v) for k, v in form.items()}
+   checksum = params.pop("CHECKSUMHASH", None)
+
+   if not checksum:
+      raise HTTPException(400, "Missing checksum")
+
+   # Resolve candidate merchant config using MID, then verify.
+   mid = params.get("MID")
+   connection = await load_paytm_connection_for_mid(mid)
+   if not connection:
+      raise HTTPException(404, "Unknown merchant MID")
+
+   valid = PaytmChecksum.verifySignature(
+      params, connection.merchant_key, checksum
+   )
+   if not valid:
+      raise HTTPException(401, "Invalid Paytm signature")
+
+   # Persist an immutable event once, keyed by provider + MID + TXNID/event.
+   await persist_webhook_event_once(params, connection.merchant_id)
+
+   # Queue status verification; do not do slow work before acknowledging.
+   await enqueue_transaction_status_check(
+     merchant_id=connection.merchant_id,
+     mid=mid,
+     order_id=params.get("ORDERID")
+   )
+   return JSONResponse({"received": True}, status_code=200)
+
+
+
+
+ ACKNOWLEDGEMENT RULE
+ Persist the verified event before acknowledging it. Then process status verification asynchronously. Confirm the
+ precise response/timeout expectations with Paytm for the merchant account and current webhook configuration; do
+ not silently discard an event.
+
+
+
+
+                                      TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 11
+                                                                                      PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+WEBHOOK IS NOT THE ONLY CHECK
+
+
+10. Confirm the final payment status server-to-server
+After a verified webhook arrives, Pulse should call Paytm's Transaction Status API for the same MID and ORDERID.
+Sign the complete request body with the same merchant key, then verify the response signature before trusting the
+result. Paytm documents the v3 route and response statuses. [6][8]
+Transaction Status API request shape
+
+    # Transaction Status API - request shape (staging)
+    POST https://securestage.paytmpayments.com/v3/order/status
+    Content-Type: application/json
+
+    {
+        "body": {
+          "mid": "<STAGING_MID>",
+          "orderId": "<PULSE_ORDER_ID>"
+        },
+        "head": {
+          "signature": "<CHECKSUM_OF_BODY>"
+        }
+    }
+
+    # Production host: https://secure.paytmpayments.com/v3/order/status
+
+
+
+    Status from Paytm                   Pulse handling
+
+    TXN_SUCCESS                         Mark payment successful only after signature, MID, order ID and amount checks pass.
+
+    TXN_FAILURE                         Mark failed; do not count it as a purchase.
+
+    PENDING                             Keep pending; schedule another status check.
+
+    NO_RECORD_FOUND                     Keep unresolved / investigate; do not mark success.
+
+
+
+Verify these values before updating Pulse
+         Response signature is valid using the merchant key.
+         MID matches the merchant connection and stored internal order.
+         ORDERID matches the internal order.
+         Transaction amount and currency match what Pulse expected.
+         Transaction status is terminal (success or failure); pending is not success.
+         The event has not already been applied to the same payment record.
+
+Delayed payments
+Paytm documents that bank responses can be delayed. Its delayed-notification guide recommends status queries at
+15 minutes, 30 minutes, 1 hour, 6 hours, 12 hours, 24 hours, 48 hours and 72 hours for its described delayed-
+response flow. Implement a bounded retry schedule only for unresolved transactions and stop when a terminal
+status is confirmed. [7]
+
+
+
+
+                                         TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 12
+                                                                                   PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+MINIMUM DATABASE DESIGN
+
+
+11. Data Pulse must save
+Keep the raw provider event separate from the normalised payment record. A webhook can arrive more than once,
+arrive late, or be followed by a refund notification. The data model must preserve event history and avoid double-
+counting.
+
+    Table                         Important fields
+
+
+    merchant_paytm_connection     merchant_id, provider, MID, environment, secret_reference, webhook_enabled, status
+
+                                  order_id, merchant_id, customer_key, campaign_id, experiment_id, assignment_arm, amount_paise,
+    payment_order
+                                  currency, created_at
+
+                                  provider_txn_id, order_id, MID, amount_paise, payment_mode, provider_status, verified_status, txn_at,
+    payment_transaction
+                                  bank_txn_id
+
+                                  event_id, provider, event_type, order_id, txn_id, received_at, signature_valid, payload_hash,
+    payment_event
+                                  processing_state
+
+    refund_event                  refund_id, txn_id, order_id, refund_amount_paise, refund_status, refund_at
+
+                                  merchant_id, customer_key, successful_payment_count, first_paid_at, last_paid_at, gross_paid_paise,
+    customer_payment_summary
+                                  refunded_paise, net_paid_paise
+
+
+
+
+Rules for storing money and IDs
+      Store money as integer paise; convert to rupees only for display.
+      Keep Paytm ORDERID and TXNID exactly as received; also create your own internal IDs.
+      Unique constraints should prevent the same provider transaction/event from being counted twice.
+      Store timestamps in UTC internally and retain the source timestamp/timezone context.
+      Do not store PAN, CVV or payment credentials. Avoid storing payer VPA/mobile unless there is a documented
+       need and lawful basis.
+      Store a payload hash and only the minimum event fields needed; protect any retained raw payload.
+
+
+
+
+                                 TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 13
+                                                                                 PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+THE MOST IMPORTANT PULSE-SPECIFIC LOGIC
+
+
+12. Link payments to customers, campaigns and segments
+How customer matching works
+1. Before starting a payment, Pulse already knows the internal order_id and (if available) customer_key.
+2. If the payment is part of a campaign, Pulse also stores campaign_id, experiment_id, assignment_arm and
+      exposure reference on that order.
+3. The Paytm webhook identifies the payment with MID, ORDERID and TXNID. Pulse joins ORDERID to the order it
+    saved earlier.
+4. The payment is then linked to the customer and campaign stored on that order. Do not assume the webhook gives
+    a stable customer identity by itself.
+5. If the customer is not known, keep the payment as an unattributed / guest transaction until the merchant obtains
+      a valid, permissioned customer link.
+
+  CUSTOMER IDENTITY LIMIT
+  Paytm's standard Payment Status sample includes order, transaction, amount, mode, date and status fields. It does not
+  show a stable customer ID in that standard payload example. The order-to-customer map must therefore be created
+  inside Pulse before payment begins, or supplied by an authorised POS/CRM integration.
+
+
+
+Suggested customer labels (configurable)
+ Label                     Simple rule for the first version
+
+ New                       First successful, non-refunded purchase ever observed for this merchant/customer key.
+
+ Occasional                2-3 successful purchases (suggested configurable band).
+
+ Regular                   4 or more successful purchases (your proposed “more than 3” threshold).
+
+ At risk                   No successful purchase for a merchant-defined period; period depends on shop frequency.
+
+ Inactive / lapsed         No successful purchase for a longer, merchant-defined period.
+
+ Reactivated               A previously inactive/lapsed customer makes a new successful purchase.
+
+
+Do not call a customer “new” because they have more than three payments. Their first successful purchase is the new-customer
+event; 4+ payments can be used as a regular-customer rule. A customer is not literally “lost” just because they have not paid
+recently; label them at-risk or inactive under a defined time window.
+
+Campaign impact: observed vs caused
+Pulse can report the number of first-time buyers and returning buyers observed during the campaign. To estimate
+how many were actually caused by the campaign, compare the assigned treatment group with a valid holdout group
+over the same defined window. “38 new customers paid after launch” is an observed count; it is not automatically
+“38 customers acquired because of the campaign.”
+
+
+
+
+                                   TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 14
+                                                                                 PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+BACKEND TO BROWSER
+
+
+13. Show the feed live inside the Pulse website
+Paytm sends the notification to FastAPI, not directly to the browser. After Pulse has verified and stored the
+transaction, the backend notifies the signed-in merchant UI.
+
+Recommended browser update pattern
+    Option                          Use
+
+                                    Recommended for a one-way live transaction feed: backend pushes new verified payment
+    Server-Sent Events (SSE)
+                                    updates to the page.
+
+    WebSocket                       Use if the interface later needs two-way real-time interaction.
+
+                                    A simple fallback: frontend asks for updated transactions every few seconds, scoped to the
+    Polling
+                                    merchant.
+
+
+
+Suggested Pulse API routes
+    Route                                           What it does
+
+                                                    Create internal order, save customer/campaign association, call Paytm initiate
+    POST /api/v1/payments/create-order
+                                                    transaction and return checkout token.
+
+    POST /api/v1/webhooks/paytm/payment-status      Receive and verify Payment Status webhook.
+
+    POST /api/v1/webhooks/paytm/refund-status       Receive refund status event if configured.
+
+    GET /api/v1/payments                            Merchant-filtered payment history and filters.
+
+    GET /api/v1/payments/stream                     Merchant-authenticated SSE feed of verified transaction updates.
+
+    GET
+                                                    Show the customer's payment history and summary.
+    /api/v1/customers/{customer_key}/payments
+
+    GET
+    /api/v1/campaigns/{campaign_id}/customer-       Return observed and holdout-adjusted campaign metrics.
+    impact
+
+
+
+
+UI behaviour
+      Show “Payment received” only after verified status is saved.
+      Display Pending, Success, Failed, Refunded and Unknown as different states.
+      Update payment count, first/last payment and customer segment only from qualifying successful payments.
+      Show “Linked customer” only where Pulse has a valid customer-key mapping; otherwise show “Unmatched
+       payment”.
+      Keep every page filtered by the signed-in merchant.
+
+
+
+
+                                    TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 15
+                                                                                 PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+DO NOT COUNT MONEY TWICE
+
+
+14. Refunds, reversals and daily reconciliation
+    Event                     How Pulse should treat it
+
+    Successful payment        Add one payment transaction and update the linked customer summary.
+
+    Failed payment            Keep in transaction history for diagnostics; do not count as a purchase.
+
+    Pending payment           Show pending; do not count as a successful purchase until final status is confirmed.
+
+                              Add a refund event; reduce net paid amount. Decide whether this payment qualifies as a completed
+    Full refund
+                              purchase under the merchant’s agreed rule.
+
+    Partial refund            Keep the original payment and add a partial refund amount; update net paid amount.
+
+    Reversal / chargeback     Record a separate financial event and adjust net transaction value and campaign economics.
+
+    Duplicate webhook         Store/recognise duplicate event but do not create a second purchase or increase totals.
+
+
+
+
+Reconciliation
+Webhooks provide the near-real-time update path. A scheduled reconciliation job should also query unresolved
+orders and compare recent transaction records against Paytm reports/status APIs available to the merchant.
+Reconciliation catches missed notifications, late statuses and operational mismatches. It does not turn the PG feed
+into a feed for unrelated static QR transactions.
+
+Delayed status handling
+      Keep unresolved records in PENDING / UNKNOWN; do not label them successful.
+      Use Paytm Transaction Status API for the stored order ID.
+      Apply a bounded retry schedule for delayed responses; stop when a terminal status is confirmed.
+      Record every status query attempt and its result.
+      If the status remains unresolved after the provider’s documented period, route to manual reconciliation and
+       keep it out of customer purchase counts until resolved.
+
+
+
+
+                                  TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 16
+                                                                             PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+REQUIRED EVEN FOR A PROTOTYPE
+
+
+15. Security and privacy requirements
+Control                   Build requirement
+
+Credential safety         Merchant Key stays on FastAPI/server side; separate test and production secrets; never return to frontend.
+
+Webhook authenticity      Verify CHECKSUMHASH using the correct merchant key before accepting the event.
+
+Server-side status        Confirm order status with Paytm Transaction Status API and verify the signed response.
+
+Order consistency         Match MID, ORDERID, amount and currency against the internal order.
+
+Replay / duplicates       Idempotent event handling and unique provider transaction references.
+
+                          Resolve the merchant from authenticated server-side mapping; filter DB queries and live streams by
+Tenant isolation
+                          merchant.
+
+Transport                 Public webhook endpoint over HTTPS; Paytm documents webhook URL port 443.
+
+                          Use a pseudonymous customer key; do not store PAN/CVV; avoid payer identifiers unless required and
+Data minimisation
+                          permitted.
+
+                          Log transaction IDs, state, timestamps and correlation IDs; redact Merchant Key, signatures and
+Logging
+                          unnecessary personal data.
+
+                          Set a documented retention/deletion period and protect backups before any real merchant/BFSI
+Retention
+                          deployment.
+
+
+
+ BFSI / PRODUCTION DISCLOSURE
+ A working webhook and a few access checks do not make Pulse “BFSI compliant” or production-secure. Before live
+ merchant data, complete Paytm approval, legal/privacy review, multi-tenant security design, encryption/key
+ management, retention/deletion, monitoring, incident response, backup/DR and independent security testing as
+ applicable.
+
+
+
+
+                               TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 17
+                                                                                 PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+DO NOT SKIP THIS DECISION
+
+
+16. Multi-merchant and physical-shop limitations
+One merchant test vs many merchants
+    Stage                        Recommended setup
+
+    Hackathon / engineering      One Paytm staging MID/key for a controlled test merchant. All records clearly marked TEST /
+    proof                        SIMULATED.
+
+                                 That merchant has an activated Paytm PG account and written permission for Pulse to receive and
+    Single real merchant pilot
+                                 process the allowed payment events.
+
+                                 Obtain Paytm confirmation for a platform/sub-merchant model, onboarding, per-merchant MID/keys or
+    Many merchants / SaaS
+                                 approved credential exchange, settlement ownership, merchant consent and webhook routing. Do not
+    rollout
+                                 improvise a shared MID for everyone.
+
+
+
+
+If Sunita wants customers to scan a counter QR
+This guide’s Paytm PG flow captures payments made through the Pulse-integrated checkout. If Sunita keeps using a
+separate printed static QR, Pulse will not receive those payments through this PG webhook merely because the QR
+belongs to Paytm.
+      Ask Paytm Business / integration support whether an approved transaction feed or merchant data API is
+       available for the exact static QR merchant account and use case.
+      If Paytm approves a POS-linked solution, evaluate Dynamic QR API: each bill/order gets a unique reference and
+       QR, allowing Pulse to join the payment to the bill/customer record.
+      If neither feed nor Dynamic QR access is approved, the honest fallback is a merchant transaction report import
+       or an approved POS integration—not a fake live feed.
+
+    NON-NEGOTIABLE LIMIT
+    A static QR image and UPI ID are payment instructions, not a transaction event subscription. A live feed requires the
+    payment provider or approved POS system to send transaction events or provide an authorised query/report interface.
+
+
+
+
+                                    TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 18
+                                                                                     PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+KEEP THE EXISTING PULSE TEAM OWNERSHIP
+
+
+17. Team implementation split and hand-offs
+Owner                         Payment-feed tasks                                               Must hand over
+
+
+                              Create payment/order/event tables; normalize Paytm fields;       Validated event schema, DB migrations,
+Person 1 - Data Engineering
+                              deduplicate; handle refunds; maintain customer-to-order          customer matching service, test fixtures and
+& Customer Analytics
+                              map; update customer summaries and transaction history.          data-quality report.
+
+                              Define customer segments; use successful-payment history
+                                                                                               Customer segment rules, campaign attribution
+Person 2 - ML & Campaign      for RFM/recency/frequency; attach campaign and assignment
+                                                                                               inputs, measurement definitions and acceptance
+Intelligence                  IDs to orders; distinguish observed acquisition/retention from
+                                                                                               checks.
+                              holdout-adjusted incremental impact.
+
+                              Own Paytm merchant sandbox setup, checkout initiation,           Working staging integration, secure endpoints,
+Person 3 - Full Stack &
+                              webhook URL, signature verification, status API, FastAPI         verified event stream, integration test report
+Campaign Assurance
+                              routes, UI checkout, live transaction feed and deployment.       and demo walkthrough.
+
+
+
+
+Required hand-off sequence
+1. P3 confirms Paytm staging access and shares the agreed event field contract (no secret key) with P1 and P2.
+2. P1 creates the order/transaction schema and customer mapping contract. P3 uses the same order IDs and schema
+     in the webhook handler.
+3. P2 defines customer category and campaign fields. P1 stores them on the internal order before payment begins.
+4. P3 wires Paytm checkout and webhooks into P1’s persistence layer. P1 validates dedupe/refund behaviour.
+5. P2 validates that campaign assignment/exposure is linked to the right payment and computes observed vs
+     incremental customer metrics.
+6. All three run the end-to-end scenario: order -> Paytm test payment -> webhook -> verified transaction -> customer
+     update -> campaign outcome.
+
+
+
+
+                                   TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 19
+                                                                                        PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+BUILD IN THIS ORDER
+
+
+18. Implementation order and acceptance gates
+Phase                    Work                                                              Done when
+
+
+                         Obtain staging MID/key, confirm product/account scope and         Can initiate a staging transaction; the integration
+0. Paytm access
+                         webhook setup.                                                    route is confirmed by Paytm.
+
+                         Create merchant connection, order, payment, event and             A test order can be stored with customer/campaign
+1. Data contract
+                         customer mapping tables.                                          metadata before payment.
+
+                         FastAPI creates signed initiation request and returns txnToken
+2. Initiate checkout                                                                       A staging customer can complete a test checkout.
+                         to Next.js.
+
+                         Public HTTPS endpoint on 443; parse form data; verify             Valid test webhook is persisted; invalid checksum is
+3. Webhook receiver
+                         checksum; store event once.                                       rejected.
+
+                         Call v3 Transaction Status API and verify response signature      Only final, verified status updates payment to
+4. Status confirmation
+                         and values.                                                       SUCCESS or FAILURE.
+
+                         Send verified payment update to merchant-scoped
+5. Live UI update                                                                          Open Pulse page updates after webhook processing.
+                         SSE/WebSocket/polling UI.
+
+6. Customer              Update payment count, last visit, customer segment and            One successful payment updates one linked customer
+intelligence             campaign links.                                                   exactly once.
+
+                         Handle refund events, pending payments, duplicate webhooks        No duplicate purchase count; refunds reduce net paid
+7. Refund + late paths
+                         and reconciliation.                                               value correctly.
+
+                         Run security, multi-tenant, mobile and recovery tests; separate   All release gates pass; no production secret in repo or
+8. Release
+                         staging/production.                                               browser.
+
+
+
+
+                                     TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 20
+                                                                                     PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+STAGING TEST MATRIX
+
+
+19. Test plan: prove the feed is real and safe
+    Test                                 Expected Pulse result
+
+
+    Successful UPI / test payment        One verified SUCCESS transaction; customer payment count increases once.
+
+    Failed payment                       FAILED status visible; no purchase count increase.
+
+    PENDING / delayed bank response      Remain pending; query status later; never show success early.
+
+    Webhook replay / same TXNID          Event may be logged again, but payment/customer totals do not increase again.
+
+    Invalid CHECKSUMHASH                 Reject event, log security event, do not mutate payment data.
+
+    Wrong MID / unknown ORDERID          Quarantine or reject; never attach to another merchant/order.
+
+    Amount mismatch                      Do not update as paid; mark mismatch and investigate.
+
+    Refund / partial refund              Add refund event; recompute net amount; do not erase original event.
+
+    Customer not linked                  Show Unmatched / Guest payment; do not invent an identity.
+
+    Cross-merchant stream request        User from merchant A cannot see merchant B's payment records.
+
+    Webhook endpoint unavailable         Unresolved order remains pending; status reconciliation catches up later.
+
+    Campaign and holdout                 Payments join to stored assignment; report observed counts separately from holdout-adjusted lift.
+
+
+
+
+Definition of done
+      A test payment appears in Pulse without manual CSV upload.
+      The payment appears only after server-side verification.
+      The transaction is linked to the correct merchant and internal order.
+      If the order has a valid customer_key, the correct customer profile updates exactly once.
+      Refund and duplicate events are handled without corrupting totals.
+      The UI clearly distinguishes TEST/STAGING from LIVE/PRODUCTION.
+      The integration does not claim to receive transactions from unrelated static QR payments.
+
+
+
+
+                                      TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 21
+                                                                                PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+COMMON INTEGRATION FAILURES
+
+
+20. Troubleshooting checklist
+Symptom                               Check
+
+Initiate API returns checksum         Use the exact request body in signature creation; include every parameter used in the API
+error                                 request; verify MID/key environment match.
+
+                                      Query parameters and body must carry the same MID and ORDERID; check order IDs are
+MID / ORDERID mismatch
+                                      unique.
+
+txnToken missing / expired            Check initiate API response result, handle token expiry and create a fresh checkout attempt.
+
+                                      Confirm public HTTPS endpoint, port 443, dashboard webhook configuration and endpoint logs;
+No webhook received
+                                      confirm this webhook type is enabled for the account.
+
+                                      Use correct merchant key for the MID; remove CHECKSUMHASH before verification; parse the
+Webhook checksum fails
+                                      exact form fields and use Paytm utility.
+
+Callback says success but status
+                                      Do not mark success from callback alone; keep unresolved until server-to-server status confirms.
+API does not
+
+                                      Use Paytm status API and documented delayed-notification handling; keep PENDING/UNKNOWN
+Payment stays pending
+                                      until terminal status.
+
+                                      Check saved order_id -> customer_key mapping; confirm it was saved before payment; payment
+Customer profile does not update
+                                      payload may not include customer identity.
+
+                                      Add unique event/transaction constraints; process refunds and repeated notifications
+Duplicate customer counts
+                                      idempotently.
+
+Production works differently from     Verify production MID, Merchant Key, websiteName, callback URL, webhook config and Paytm
+staging                               activation.
+
+
+
+
+                                   TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 22
+                                                                                   PULSE / PAYTM PAYMENT FEED IMPLEMENTATION
+
+
+DO NOT SWITCH TO LIVE UNTIL THESE ARE TRUE
+
+
+21. Production go-live checklist
+     Paytm has activated the merchant account and supplied production credentials.
+     Paytm has confirmed that the intended Pulse integration and multi-merchant model are permitted.
+     All staging success/failure/pending/refund/duplicate/security tests pass.
+     Webhook endpoints are public HTTPS on port 443 and configured on the production merchant account.
+     Merchant Key is in a protected secret store; no keys or personal data are in Git or browser bundles.
+     Only verified transaction statuses update customer and campaign metrics.
+     Customer identity and campaign assignment linkage are explicit and permissioned.
+     Monitoring, alerting, reconciliation and incident escalation are configured.
+     Production data retention, privacy notice, merchant terms, security assessment and any partner approvals are
+      complete.
+     The product UI clearly identifies which feed source is connected and what transaction universe it covers.
+
+    SAFE PRODUCT CLAIM
+    “Pulse receives payment-status events for transactions processed through an approved, connected Paytm Payment
+    Gateway account. It verifies those events, links them to permissioned customer/order records and updates merchant
+    intelligence. Existing static QR / POS payments require a separate approved integration.”
+
+
+
+Official Paytm documentation used
+[1] Start Building with Paytm - account setup, staging/production credentials, MID and Merchant Key | Open official page
+[2] Initiate Transaction API - required fields, signature, staging/production endpoints | Open official page
+[3] JS Checkout - initiate payment and checkout token flow | Open official page
+[11] JS Checkout - load and invoke the Paytm checkout iframe | Open official page
+[4] Callback and Webhook URL - webhook purpose, configuration and port 443 | Open official page
+[5] Payment Status - webhook fields and CHECKSUMHASH | Open official page
+[6] Transaction Status API v3 - signed server-to-server status query | Open official page
+[7] Delayed Notification - status polling schedule and late status handling | Open official page
+[8] Checksum Implementation - Python utility, checksum generation and verification | Open official page
+[9] Python SDK Integration - paytm-pg, createTxnToken and getPaymentStatus | Open official page
+[10] Paytm Dynamic QR - in-store Dynamic QR product overview | Open official page
+Accessed 28 November 2026. Paytm may change API contracts, account eligibility, SDK versions, webhooks and onboarding requirements.
+Recheck the linked official documentation and merchant-specific instructions before coding or deploying.
+
+
+
+
+                                     TEAM TWOPOINTERS • INTERNAL IMPLEMENTATION GUIDE • 23
+
