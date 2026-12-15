@@ -1,0 +1,104 @@
+# PULSE P1 — merchant scenario configuration
+#
+# "masterplan" blocks quote what Version 6 (§14, §22.2, Appendix G) specifies.
+# "assumption" values are SYNTHETIC CHOICES made by P1 because the masterplan
+# does not specify them. They are configurable and need team approval.
+#
+# Behaviour model (assumption): each customer has an archetype with a base
+# purchase rate (purchases per 30 days), a monthly churn hazard, and a basket
+# size. Daily purchases are Poisson draws scaled by a day-of-week profile.
+# A "lapse shock" lowers the purchase rate of a share of established customers
+# from a given day onwards — this is how the masterplan's "repeat-transaction
+# decline" for Merchants A and B is produced in the raw data.
+
+common:
+  # Day-of-week multipliers, Monday=0 .. Sunday=6 (assumption)
+  dow_profile: [0.90, 0.88, 0.92, 0.95, 1.05, 1.18, 1.12]
+  # Hour-of-day weights, 08:00..21:00 merchant-local (assumption)
+  hour_weights: [3, 4, 5, 6, 6, 5, 4, 4, 5, 7, 9, 9, 7, 4]
+  hour_start: 8
+  # Optional seasonal events: list of {start_day, end_day, multiplier}.
+  # Default empty: no festival uplift is modelled (see docs/limitations.md).
+  seasonal_events: []
+
+merchants:
+  A:
+    merchant_id: MERCHANT_001
+    merchant_alias: "Sweet Shop A (synthetic)"
+    merchant_category: SWEETS_AND_SNACKS        # assumption (masterplan persona: sweet shop)
+    masterplan:
+      definition: "Injected positive offer effect (e.g. +15 pp return rate) so estimate can be compared with known truth."
+      lapse_signal: true
+      appendix_g_case: "A — Clean positive / KEEP"
+    archetype_mix: {regular: 0.30, occasional: 0.36, rare: 0.24, one_time: 0.10}
+    archetypes:
+      regular:    {rate_per_30d: 1.45, churn_monthly: 0.015}
+      occasional: {rate_per_30d: 0.85, churn_monthly: 0.04}
+      rare:       {rate_per_30d: 0.35, churn_monthly: 0.06}
+      one_time:   {rate_per_30d: 0.0, churn_monthly: 1.0}
+    basket_mean_rupees: 340
+    basket_sigma: 0.45             # lognormal sigma within a customer
+    customer_basket_sigma: 0.35    # lognormal sigma between customers
+    acquisition_trend: 0.0         # relative change in new-customer arrivals over history
+    lapse_shock:
+      enabled: true
+      start_day: 152               # current four-week window = days 152..179
+      affected_share: 0.42         # of regular/occasional customers active at start_day
+      rate_multiplier: 0.20
+    downstream_truth:              # NOT used by P1 analytics; for P3 measurement checks
+      injected_offer_effect_pp: 15.0
+      appendix_g_fixture: {treatment_n: 700, control_n: 700, treatment_return_rate: 0.34, control_return_rate: 0.25}
+
+  B:
+    merchant_id: MERCHANT_002
+    merchant_alias: "Bakery B (synthetic)"
+    merchant_category: BAKERY_AND_CAFE          # assumption
+    masterplan:
+      definition: "Similar lapse signal but true offer effect near zero; cost exceeds incremental contribution, triggering stop / did-not-pay-back."
+      lapse_signal: true
+      appendix_g_case: "B — Positive response, bad economics / STOP"
+    archetype_mix: {regular: 0.32, occasional: 0.34, rare: 0.24, one_time: 0.10}
+    archetypes:
+      regular:    {rate_per_30d: 1.6, churn_monthly: 0.02}
+      occasional: {rate_per_30d: 0.9, churn_monthly: 0.05}
+      rare:       {rate_per_30d: 0.35, churn_monthly: 0.07}
+      one_time:   {rate_per_30d: 0.0, churn_monthly: 1.0}
+    basket_mean_rupees: 210
+    basket_sigma: 0.40
+    customer_basket_sigma: 0.30
+    acquisition_trend: -0.2
+    lapse_shock:
+      enabled: true
+      start_day: 152
+      affected_share: 0.30
+      rate_multiplier: 0.25
+    downstream_truth:
+      injected_offer_effect_pp: 0.0   # masterplan: "near zero"
+      appendix_g_fixture: {treatment_n: 700, control_n: 700, treatment_return_rate: 0.30, control_return_rate: 0.25}
+
+  C:
+    merchant_id: MERCHANT_003
+    merchant_alias: "Kirana Store C (synthetic)"
+    merchant_category: GROCERY_KIRANA           # assumption
+    masterplan:
+      definition: "Normal weekly variation with no meaningful decline; alert should be suppressed. (Appendix G: repeat rate ~34% vs ~33%.)"
+      lapse_signal: false
+      appendix_g_case: "C — Normal merchant / NO ALERT"
+    archetype_mix: {regular: 0.28, occasional: 0.38, rare: 0.24, one_time: 0.10}
+    archetypes:
+      regular:    {rate_per_30d: 1.35, churn_monthly: 0.015}
+      occasional: {rate_per_30d: 0.85, churn_monthly: 0.035}
+      rare:       {rate_per_30d: 0.35, churn_monthly: 0.05}
+      one_time:   {rate_per_30d: 0.0, churn_monthly: 1.0}
+    basket_mean_rupees: 620
+    basket_sigma: 0.50
+    customer_basket_sigma: 0.40
+    acquisition_trend: 0.1
+    lapse_shock:
+      enabled: false
+      start_day: 152
+      affected_share: 0.0
+      rate_multiplier: 1.0
+    downstream_truth:
+      injected_offer_effect_pp: null  # no campaign expected
+      appendix_g_fixture: {repeat_rate_current: 0.34, repeat_rate_previous: 0.33}
