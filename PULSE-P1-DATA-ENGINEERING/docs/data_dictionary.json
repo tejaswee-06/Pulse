@@ -1,0 +1,952 @@
+{
+  "schema_version": "p1.schema.1.0.0",
+  "feature_version": "p1.features.1.0.0",
+  "entities": [
+    {
+      "entity": "merchant",
+      "description": "One synthetic merchant tenant. Every other record is scoped by merchant_id.",
+      "storage": "data/raw/merchants.csv",
+      "fields": [
+        {
+          "name": "merchant_id",
+          "entity": "merchant",
+          "type": "string",
+          "description": "Synthetic merchant tenant key.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": "^MERCHANT_\\d{3}$",
+          "key": "PK",
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "merchant_name_or_alias",
+          "entity": "merchant",
+          "type": "string",
+          "description": "Synthetic display alias. Never a real business name.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "merchant_category",
+          "entity": "merchant",
+          "type": "string",
+          "description": "Synthetic business category.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "SWEETS_AND_SNACKS",
+            "BAKERY_AND_CAFE",
+            "GROCERY_KIRANA"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "currency",
+          "entity": "merchant",
+          "type": "string",
+          "description": "Settlement currency.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "INR"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "timezone",
+          "entity": "merchant",
+          "type": "string",
+          "description": "IANA timezone for merchant-local dates.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": "valid IANA tz, e.g. Asia/Kolkata",
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "scenario_id",
+          "entity": "merchant",
+          "type": "string",
+          "description": "Masterplan scenario label (A/B/C). Identifies the fixture, not its expected outcome.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "SYSTEM_METADATA"
+        },
+        {
+          "name": "created_at",
+          "entity": "merchant",
+          "type": "timestamp_tz",
+          "description": "Merchant onboarding timestamp.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": "ISO-8601 with offset",
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "is_synthetic",
+          "entity": "merchant",
+          "type": "boolean",
+          "description": "Always true (masterplan provenance rule).",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "true"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "SYSTEM_METADATA"
+        }
+      ]
+    },
+    {
+      "entity": "customer",
+      "description": "Pseudonymous customer key registered with exactly one merchant. No names, phones or emails.",
+      "storage": "data/raw/customers.csv",
+      "fields": [
+        {
+          "name": "customer_id",
+          "entity": "customer",
+          "type": "string",
+          "description": "Pseudonymous synthetic customer key.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": "^CUSTOMER_\\d{6}$",
+          "key": "PK",
+          "privacy": "PSEUDONYMOUS_ID"
+        },
+        {
+          "name": "merchant_id",
+          "entity": "customer",
+          "type": "string",
+          "description": "Owning merchant tenant.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": null,
+          "key": "FK -> merchant.merchant_id",
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "customer_created_at",
+          "entity": "customer",
+          "type": "timestamp_tz",
+          "description": "When the key was first registered with the merchant (may predate history).",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "first_purchase_at",
+          "entity": "customer",
+          "type": "timestamp_tz",
+          "description": "Source-reported first purchase time. May predate the history window. Analytics use transaction-derived dates, not this field.",
+          "required": false,
+          "nullable": true,
+          "allowed_values": null,
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "SYSTEM_METADATA"
+        },
+        {
+          "name": "consent_status",
+          "entity": "customer",
+          "type": "string",
+          "description": "Marketing-contact consent as of snapshot. Raw NULL => UNKNOWN (not eligible).",
+          "required": true,
+          "nullable": true,
+          "allowed_values": [
+            "GRANTED",
+            "DENIED",
+            "UNKNOWN"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "CONSENT"
+        },
+        {
+          "name": "opt_out_status",
+          "entity": "customer",
+          "type": "string",
+          "description": "Whether the customer has opted out.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "NOT_OPTED_OUT",
+            "OPTED_OUT"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "CONSENT"
+        },
+        {
+          "name": "customer_status",
+          "entity": "customer",
+          "type": "string",
+          "description": "Account state with the merchant.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "ACTIVE",
+            "DEACTIVATED"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "acquisition_channel",
+          "entity": "customer",
+          "type": "string",
+          "description": "Synthetic metadata: how the key was registered.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "QR_PAYMENT",
+            "QR_OPT_IN",
+            "IMPORTED_HISTORY"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "is_synthetic",
+          "entity": "customer",
+          "type": "boolean",
+          "description": "Always true.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "true"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "SYSTEM_METADATA"
+        }
+      ]
+    },
+    {
+      "entity": "transaction",
+      "description": "One raw money-movement record: purchase attempt, refund or reversal.",
+      "storage": "data/raw/transactions.csv",
+      "fields": [
+        {
+          "name": "transaction_id",
+          "entity": "transaction",
+          "type": "string",
+          "description": "Unique idempotent transaction reference. Duplicates are de-duplicated or quarantined.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": "^TXN_\\d{8}$",
+          "key": "PK (after de-duplication)",
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "merchant_id",
+          "entity": "transaction",
+          "type": "string",
+          "description": "Merchant tenant.",
+          "required": true,
+          "nullable": true,
+          "allowed_values": null,
+          "units": null,
+          "constraints": null,
+          "key": "FK -> merchant.merchant_id",
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "customer_id",
+          "entity": "transaction",
+          "type": "string",
+          "description": "Pseudonymous customer key.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": null,
+          "key": "FK -> customer.customer_id (same merchant)",
+          "privacy": "PSEUDONYMOUS_ID"
+        },
+        {
+          "name": "transaction_timestamp",
+          "entity": "transaction",
+          "type": "timestamp_tz",
+          "description": "When the money movement happened. Normalised to merchant-local timezone.",
+          "required": true,
+          "nullable": true,
+          "allowed_values": null,
+          "units": null,
+          "constraints": "ISO-8601; must not be after dataset as-of time",
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "ingestion_timestamp",
+          "entity": "transaction",
+          "type": "timestamp_tz",
+          "description": "When PULSE received the record. Used for late-arrival and freshness checks.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": "ISO-8601; expected >= transaction_timestamp",
+          "key": null,
+          "privacy": "SYSTEM_METADATA"
+        },
+        {
+          "name": "amount_paise",
+          "entity": "transaction",
+          "type": "integer",
+          "description": "Absolute amount of this record in paise. Refund/reversal rows carry a positive amount; direction comes from transaction_type.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": "paise (1 INR = 100 paise)",
+          "constraints": "integer > 0",
+          "key": null,
+          "privacy": "BEHAVIOURAL"
+        },
+        {
+          "name": "currency",
+          "entity": "transaction",
+          "type": "string",
+          "description": "ISO currency code.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "INR"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "transaction_status",
+          "entity": "transaction",
+          "type": "string",
+          "description": "Masterplan status field.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "SUCCESS",
+            "FAILED",
+            "REFUNDED",
+            "REVERSED"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "payment_status",
+          "entity": "transaction",
+          "type": "string",
+          "description": "Payment-rail outcome.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "SUCCESS",
+            "FAILED"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "transaction_type",
+          "entity": "transaction",
+          "type": "string",
+          "description": "Kind of money movement.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "PURCHASE",
+            "REFUND",
+            "REVERSAL"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "payment_method",
+          "entity": "transaction",
+          "type": "string",
+          "description": "Payment instrument family (masterplan \u00a717).",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "UPI",
+            "CARD",
+            "WALLET"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "refund_reference",
+          "entity": "transaction",
+          "type": "string",
+          "description": "For REFUND rows: transaction_id of the original PURCHASE.",
+          "required": false,
+          "nullable": true,
+          "allowed_values": null,
+          "units": null,
+          "constraints": null,
+          "key": "FK -> transaction.transaction_id",
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "reversal_reference",
+          "entity": "transaction",
+          "type": "string",
+          "description": "For REVERSAL rows: transaction_id of the original PURCHASE.",
+          "required": false,
+          "nullable": true,
+          "allowed_values": null,
+          "units": null,
+          "constraints": null,
+          "key": "FK -> transaction.transaction_id",
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "source_event_id",
+          "entity": "transaction",
+          "type": "string",
+          "description": "Upstream source event identifier for traceability/idempotency.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": null,
+          "key": "UNIQUE",
+          "privacy": "SYSTEM_METADATA"
+        },
+        {
+          "name": "is_synthetic",
+          "entity": "transaction",
+          "type": "boolean",
+          "description": "Always true.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "true"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "SYSTEM_METADATA"
+        }
+      ]
+    },
+    {
+      "entity": "consent_event",
+      "description": "Append-only history of consent capture and opt-out changes for a customer key.",
+      "storage": "data/raw/consent_events.csv",
+      "fields": [
+        {
+          "name": "event_id",
+          "entity": "consent_event",
+          "type": "string",
+          "description": "Unique event id.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": "^EVT_\\d{8}$",
+          "key": "PK",
+          "privacy": "SYSTEM_METADATA"
+        },
+        {
+          "name": "merchant_id",
+          "entity": "consent_event",
+          "type": "string",
+          "description": "Merchant tenant.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": null,
+          "key": "FK -> merchant.merchant_id",
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "customer_id",
+          "entity": "consent_event",
+          "type": "string",
+          "description": "Customer key.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": null,
+          "key": "FK -> customer.customer_id",
+          "privacy": "PSEUDONYMOUS_ID"
+        },
+        {
+          "name": "event_type",
+          "entity": "consent_event",
+          "type": "string",
+          "description": "Consent change type.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "CONSENT_GRANTED",
+            "CONSENT_DENIED",
+            "OPT_OUT"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "CONSENT"
+        },
+        {
+          "name": "event_timestamp",
+          "entity": "consent_event",
+          "type": "timestamp_tz",
+          "description": "When the change took effect.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "INTERNAL"
+        },
+        {
+          "name": "ingestion_timestamp",
+          "entity": "consent_event",
+          "type": "timestamp_tz",
+          "description": "When PULSE received it.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": null,
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "SYSTEM_METADATA"
+        },
+        {
+          "name": "source",
+          "entity": "consent_event",
+          "type": "string",
+          "description": "Synthetic capture surface.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "QR_FLOW",
+            "MERCHANT_APP",
+            "IMPORT"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "SYSTEM_METADATA"
+        },
+        {
+          "name": "is_synthetic",
+          "entity": "consent_event",
+          "type": "boolean",
+          "description": "Always true.",
+          "required": true,
+          "nullable": false,
+          "allowed_values": [
+            "true"
+          ],
+          "units": null,
+          "constraints": null,
+          "key": null,
+          "privacy": "SYSTEM_METADATA"
+        }
+      ]
+    }
+  ],
+  "event_families": {
+    "PURCHASE": "transaction row: transaction_type=PURCHASE, status SUCCESS",
+    "PAYMENT_FAILURE": "transaction row: transaction_type=PURCHASE, status FAILED",
+    "REFUND": "transaction row: transaction_type=REFUND",
+    "REVERSAL": "transaction row: transaction_type=REVERSAL",
+    "CONSENT_CHANGE": "consent_events row (this entity)",
+    "CAMPAIGN_EXPOSURE": "NOT in P1 contract \u2014 owned by P3 (assignment/exposure ledger)"
+  },
+  "customer_features": [
+    {
+      "name": "first_purchase_date",
+      "type": "date",
+      "formula": "min(date of qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation))",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "merchant-local date",
+      "null_handling": "null if no qualifying purchase",
+      "source_fields": "purchase_ledger.purchase_date",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "last_purchase_date",
+      "type": "date",
+      "formula": "max(date of qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation))",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "merchant-local date",
+      "null_handling": "null if no qualifying purchase",
+      "source_fields": "purchase_ledger.purchase_date",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "recency_days",
+      "type": "integer",
+      "formula": "analysis_date - last_purchase_date",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "days",
+      "null_handling": "null if no qualifying purchase (never 0 or a sentinel)",
+      "source_fields": "last_purchase_date, analysis_date",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "tenure_days",
+      "type": "integer",
+      "formula": "analysis_date - first_purchase_date",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "days",
+      "null_handling": "null if no qualifying purchase",
+      "source_fields": "first_purchase_date",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "account_age_days",
+      "type": "integer",
+      "formula": "analysis_date - date(customer_created_at)",
+      "window": "as of analysis_date",
+      "units": "days",
+      "null_handling": "null if customer_created_at invalid",
+      "source_fields": "customers.customer_created_at",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "total_successful_txn_count",
+      "type": "integer",
+      "formula": "count(valid PURCHASE rows with status SUCCESS), including ones later refunded/reversed",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "transactions_clean",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "qualifying_purchase_count",
+      "type": "integer",
+      "formula": "count(qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation))",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger.is_qualifying",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "repeat_purchase_count",
+      "type": "integer",
+      "formula": "max(qualifying_purchase_count - 1, 0)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "qualifying_purchase_count",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "repeat_status",
+      "type": "string",
+      "formula": "REPEAT if qualifying_purchase_count>=2; ONE_TIME if ==1; else NO_PURCHASE",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "category",
+      "null_handling": "never null",
+      "source_fields": "qualifying_purchase_count",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "failed_payment_count",
+      "type": "integer",
+      "formula": "count(valid PURCHASE rows with status FAILED)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "transactions_clean",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "total_gross_paise",
+      "type": "integer",
+      "formula": "sum(amount_paise of successful PURCHASE rows)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "paise",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger.gross_paise",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "refund_paise",
+      "type": "integer",
+      "formula": "sum(valid REFUND amounts attributed to the customer's purchases)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "paise",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger.refunded_paise",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "reversal_paise",
+      "type": "integer",
+      "formula": "sum(valid REVERSAL amounts attributed to the customer's purchases)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "paise",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger.reversed_paise",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "net_purchase_paise",
+      "type": "integer",
+      "formula": "total_gross_paise - refund_paise - reversal_paise",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "paise",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "avg_transaction_value_paise",
+      "type": "integer",
+      "formula": "round_half_up(total_gross_paise / total_successful_txn_count)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "paise",
+      "null_handling": "null if total_successful_txn_count = 0",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "frequency_90d",
+      "type": "integer",
+      "formula": "count(qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation)) with purchase_date in (analysis_date-90, analysis_date]",
+      "window": "rolling 90 days",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "monetary_gross_90d_paise",
+      "type": "integer",
+      "formula": "sum(gross_paise) of successful purchases in the 90-day window",
+      "window": "rolling 90 days",
+      "units": "paise",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "monetary_net_90d_paise",
+      "type": "integer",
+      "formula": "sum(net_paise) of purchases in the 90-day window",
+      "window": "rolling 90 days",
+      "units": "paise",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "purchases_last_30d",
+      "type": "integer",
+      "formula": "count(qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation)) in (analysis_date-30, analysis_date]",
+      "window": "rolling 30 days",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "purchases_last_60d",
+      "type": "integer",
+      "formula": "count(qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation)) in (analysis_date-60, analysis_date]",
+      "window": "rolling 60 days",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "purchases_current_28d",
+      "type": "integer",
+      "formula": "count(qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation)) in (analysis_date-28, analysis_date]",
+      "window": "current four-week window",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "purchases_previous_28d",
+      "type": "integer",
+      "formula": "count(qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation)) in (analysis_date-56, analysis_date-28]",
+      "window": "previous four-week window",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "purchase_frequency_per_30d",
+      "type": "float",
+      "formula": "frequency_90d / 3",
+      "window": "rolling 90 days",
+      "units": "purchases per 30 days",
+      "null_handling": "0.0 if none",
+      "source_fields": "frequency_90d",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "activity_trend",
+      "type": "string",
+      "formula": "Compare purchases_current_28d (c) vs purchases_previous_28d (p): INACTIVE if c=p=0; INSUFFICIENT_DATA if c+p < min_purchases_for_trend; NEW_ACTIVITY if p=0<c; DECLINING / INCREASING if (c-p)/p beyond +-threshold; else STABLE",
+      "window": "two adjacent 28-day windows",
+      "units": "category",
+      "null_handling": "never null",
+      "source_fields": "purchases_current_28d, purchases_previous_28d",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "r_score",
+      "type": "integer",
+      "formula": "quintile (1..5) of -recency_days among customers with >=1 qualifying purchase; 5 = most recent",
+      "window": "within merchant, as of analysis_date",
+      "units": "score",
+      "null_handling": "null if no qualifying purchase",
+      "source_fields": "recency_days",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "f_score",
+      "type": "integer",
+      "formula": "quintile (1..5) of frequency_90d among the same customers; 5 = most frequent",
+      "window": "within merchant, 90 days",
+      "units": "score",
+      "null_handling": "null if no qualifying purchase",
+      "source_fields": "frequency_90d",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "m_score",
+      "type": "integer",
+      "formula": "quintile (1..5) of monetary_net_90d_paise among the same customers",
+      "window": "within merchant, 90 days",
+      "units": "score",
+      "null_handling": "null if no qualifying purchase",
+      "source_fields": "monetary_net_90d_paise",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "rfm_code",
+      "type": "string",
+      "formula": "concat(r_score, f_score, m_score), e.g. '545'",
+      "window": "as above",
+      "units": "code",
+      "null_handling": "null if no qualifying purchase",
+      "source_fields": "r_score, f_score, m_score",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "segment_id",
+      "type": "string",
+      "formula": "see segment rules (docs/metric_definitions.md)",
+      "window": "segment lookback",
+      "units": "category",
+      "null_handling": "never null",
+      "source_fields": "recency_days, frequency_90d",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "eligibility_status",
+      "type": "string",
+      "formula": "ELIGIBLE only if every eligibility rule passes",
+      "window": "as of analysis_date",
+      "units": "category",
+      "null_handling": "never null",
+      "source_fields": "customers, validation",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "eligibility_reason_codes",
+      "type": "string",
+      "formula": "';'-joined reason codes (ELIG_OK or EXCL_*)",
+      "window": "as of analysis_date",
+      "units": "codes",
+      "null_handling": "never empty",
+      "source_fields": "eligibility module",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "dq_warning_txn_count",
+      "type": "integer",
+      "formula": "count(customer's valid transactions carrying >=1 WARNING)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "dq_issues",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "dq_excluded_txn_count",
+      "type": "integer",
+      "formula": "count(customer's transactions excluded by ERROR rules)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "dq_issues",
+      "version": "p1.features.1.0.0"
+    }
+  ]
+}
