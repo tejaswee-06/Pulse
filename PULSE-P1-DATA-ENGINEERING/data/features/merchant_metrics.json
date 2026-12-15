@@ -1,0 +1,189 @@
+{
+  "analysis_date": "2026-11-27",
+  "metric_version": "p1.metrics.1.0.0",
+  "merchants": {
+    "MERCHANT_001": {
+      "customer_counts": {
+        "total_registered_customers": 1400,
+        "customers_with_successful_purchase": 1198,
+        "customers_with_qualifying_purchase": 1194,
+        "active_customers_last_30d": 542,
+        "repeat_customers_history": 918,
+        "one_time_customers_history": 276,
+        "customers_without_purchase_history": 206,
+        "eligible_customers": 1131,
+        "ineligible_customers": 269
+      },
+      "eligibility_exclusions": {
+        "EXCL_CONSENT_DENIED": 54,
+        "EXCL_CONSENT_UNKNOWN": 118,
+        "EXCL_CUSTOMER_DEACTIVATED": 18,
+        "EXCL_DQ_CUSTOMER_RECORD": 5,
+        "EXCL_OPTED_OUT": 82
+      },
+      "transaction_metrics": {
+        "total_transaction_records": 5543,
+        "payment_attempts": 5420,
+        "successful_purchases": 5234,
+        "qualifying_purchases": 5164,
+        "failed_payments": 186,
+        "refund_records": 102,
+        "reversal_records": 21,
+        "gross_transaction_value_paise": 179670600,
+        "refund_value_paise": 2560350,
+        "reversal_value_paise": 549300,
+        "net_transaction_value_paise": 176560950,
+        "average_transaction_value_paise": 34328,
+        "average_net_value_per_qualifying_purchase_paise": 34191,
+        "average_purchases_per_customer": 4.325,
+        "payment_failure_rate": 0.0343,
+        "refund_value_share_of_gross": 0.0143,
+        "lifetime_repeat_customer_share": 0.7688,
+        "late_arriving_records": 55
+      },
+      "retention_indicators": {
+        "segment_mix": {
+          "LAPSED": 509,
+          "NO_PURCHASE_HISTORY": 206,
+          "OCCASIONAL": 472,
+          "REGULAR": 213
+        },
+        "lapsed_share_of_purchasers": 0.4263,
+        "customer_activity_trend_mix": {
+          "DECLINING": 164,
+          "INACTIVE": 607,
+          "INCREASING": 67,
+          "INSUFFICIENT_DATA": 376,
+          "NEW_ACTIVITY": 66,
+          "STABLE": 120
+        },
+        "declining_vs_increasing_customers": {
+          "DECLINING": 164,
+          "INCREASING": 67
+        }
+      }
+    },
+    "MERCHANT_002": {
+      "customer_counts": {
+        "total_registered_customers": 1400,
+        "customers_with_successful_purchase": 1186,
+        "customers_with_qualifying_purchase": 1185,
+        "active_customers_last_30d": 534,
+        "repeat_customers_history": 937,
+        "one_time_customers_history": 248,
+        "customers_without_purchase_history": 215,
+        "eligible_customers": 1175,
+        "ineligible_customers": 225
+      },
+      "eligibility_exclusions": {
+        "EXCL_CONSENT_DENIED": 59,
+        "EXCL_CONSENT_UNKNOWN": 90,
+        "EXCL_CUSTOMER_DEACTIVATED": 17,
+        "EXCL_DQ_CUSTOMER_RECORD": 5,
+        "EXCL_OPTED_OUT": 57
+      },
+      "transaction_metrics": {
+        "total_transaction_records": 5808,
+        "payment_attempts": 5670,
+        "successful_purchases": 5463,
+        "qualifying_purchases": 5368,
+        "failed_payments": 207,
+        "refund_records": 108,
+        "reversal_records": 30,
+        "gross_transaction_value_paise": 116916050,
+        "refund_value_paise": 1703600,
+        "reversal_value_paise": 539250,
+        "net_transaction_value_paise": 114673200,
+        "average_transaction_value_paise": 21401,
+        "average_net_value_per_qualifying_purchase_paise": 21362,
+        "average_purchases_per_customer": 4.53,
+        "payment_failure_rate": 0.0365,
+        "refund_value_share_of_gross": 0.0146,
+        "lifetime_repeat_customer_share": 0.7907,
+        "late_arriving_records": 85
+      },
+      "retention_indicators": {
+        "segment_mix": {
+          "LAPSED": 484,
+          "NO_PURCHASE_HISTORY": 215,
+          "OCCASIONAL": 460,
+          "REGULAR": 241
+        },
+        "lapsed_share_of_purchasers": 0.4084,
+        "customer_activity_trend_mix": {
+          "DECLINING": 181,
+          "INACTIVE": 609,
+          "INCREASING": 71,
+          "INSUFFICIENT_DATA": 321,
+          "NEW_ACTIVITY": 71,
+          "STABLE": 147
+        },
+        "declining_vs_increasing_customers": {
+          "DECLINING": 181,
+          "INCREASING": 71
+        }
+      }
+    },
+    "MERCHANT_003": {
+      "customer_counts": {
+        "total_registered_customers": 1400,
+        "customers_with_successful_purchase": 1195,
+        "customers_with_qualifying_purchase": 1192,
+        "active_customers_last_30d": 612,
+        "repeat_customers_history": 913,
+        "one_time_customers_history": 279,
+        "customers_without_purchase_history": 208,
+        "eligible_customers": 1181,
+        "ineligible_customers": 219
+      },
+      "eligibility_exclusions": {
+        "EXCL_CONSENT_DENIED": 46,
+        "EXCL_CONSENT_UNKNOWN": 111,
+        "EXCL_CUSTOMER_DEACTIVATED": 6,
+        "EXCL_DQ_CUSTOMER_RECORD": 5,
+        "EXCL_OPTED_OUT": 56
+      },
+      "transaction_metrics": {
+        "total_transaction_records": 5548,
+        "payment_attempts": 5418,
+        "successful_purchases": 5213,
+        "qualifying_purchases": 5124,
+        "failed_payments": 205,
+        "refund_records": 100,
+        "reversal_records": 30,
+        "gross_transaction_value_paise": 332258400,
+        "refund_value_paise": 4955000,
+        "reversal_value_paise": 2470050,
+        "net_transaction_value_paise": 324833350,
+        "average_transaction_value_paise": 63737,
+        "average_net_value_per_qualifying_purchase_paise": 63394,
+        "average_purchases_per_customer": 4.299,
+        "payment_failure_rate": 0.0378,
+        "refund_value_share_of_gross": 0.0149,
+        "lifetime_repeat_customer_share": 0.7659,
+        "late_arriving_records": 73
+      },
+      "retention_indicators": {
+        "segment_mix": {
+          "LAPSED": 443,
+          "NO_PURCHASE_HISTORY": 208,
+          "OCCASIONAL": 500,
+          "REGULAR": 249
+        },
+        "lapsed_share_of_purchasers": 0.3716,
+        "customer_activity_trend_mix": {
+          "DECLINING": 154,
+          "INACTIVE": 565,
+          "INCREASING": 74,
+          "INSUFFICIENT_DATA": 365,
+          "NEW_ACTIVITY": 66,
+          "STABLE": 176
+        },
+        "declining_vs_increasing_customers": {
+          "DECLINING": 154,
+          "INCREASING": 74
+        }
+      }
+    }
+  }
+}
