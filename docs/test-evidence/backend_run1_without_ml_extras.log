@@ -1,0 +1,97 @@
+........................................................................ [ 39%]
+........F...F.F......................................................... [ 79%]
+......................................                                   [100%]
+=================================== FAILURES ===================================
+____ test_expanded_synthetic_dataset_is_merchant_scoped_and_aggregate_only _____
+
+env = Env(client=<starlette.testclient.TestClient object at 0x7fc8922c1470>, ctx=AppContext(settings=Settings(paytm_env='sta...jJskxj_7rn0DFq5s3U8Hv3foqW65-XF9e4Dw', 'MERCHANT_002': 'pk_REDACTED'}, published=[])
+
+    def test_expanded_synthetic_dataset_is_merchant_scoped_and_aggregate_only(env):
+        res = env.client.post("/api/v1/copilot/chat", headers=env.h("MERCHANT_001"),
+                              json={"message": "Which products are selling best and how is inventory?", "language": "en"})
+        assert res.status_code == 200, res.text
+        data = res.json()
+        evidence = data["evidence"].get("dataset_evidence")
+>       assert evidence and evidence["synthetic"] is True
+E       assert (None)
+
+tests/test_copilot.py:152: AssertionError
+________ test_llm_copilot_response_gets_server_enforced_synthetic_label ________
+
+env = Env(client=<starlette.testclient.TestClient object at 0x7fc8925a4e50>, ctx=AppContext(settings=Settings(paytm_env='sta...L7JigJGycSSMJHJZ3KIis44AoePKqEMAriX0', 'MERCHANT_002': 'pk_REDACTED'}, published=[])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc8914270e0>
+
+    def test_llm_copilot_response_gets_server_enforced_synthetic_label(env, monkeypatch):
+        import app.api.copilot as route
+        monkeypatch.setattr(route, "llm_answer", lambda *args, **kwargs: "The top products are performing well.")
+        res = env.client.post("/api/v1/copilot/chat", headers=env.h("MERCHANT_001"),
+                              json={"message": "Which products are selling best?", "language": "en"})
+        assert res.status_code == 200, res.text
+        out = res.json()
+        assert out["source"] == "LLM_GROUNDED"
+>       assert out["message"].startswith("Note: these are synthetic demo data, not live merchant records.")
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x7fc8926ed530>('Note: these are synthetic demo data, not live merchant records.')
+E        +    where <built-in method startswith of str object at 0x7fc8926ed530> = 'The top products are performing well. (Demo shop: synthetic data.)'.startswith
+
+tests/test_copilot.py:208: AssertionError
+_ test_expanded_dataset_returns_daily_sales_category_customer_and_language_matched_kb _
+
+    def test_expanded_dataset_returns_daily_sales_category_customer_and_language_matched_kb():
+        from pathlib import Path
+        from app.intelligence.dataset_tools import build_dataset_evidence
+        root = Path(__file__).resolve().parents[1].parent
+>       data = build_dataset_evidence(root, "MERCHANT_001",
+            ["sales_performance", "customer_health", "product_performance", "support_summary", "merchant_profile", "knowledge_base"],
+            language="hinglish")
+
+tests/test_copilot.py:244: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/intelligence/dataset_tools.py:257: in build_dataset_evidence
+    forecast = forecast_merchant_sku_demand(project_root, merchant_id, horizon_days=7)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/intelligence/dataset_tools.py:56: in forecast_merchant_sku_demand
+    artifact = _load_sku_forecast_artifact(str(artifact_path))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/intelligence/dataset_tools.py:40: in _load_sku_forecast_artifact
+    return joblib.load(path)
+           ^^^^^^^^^^^^^^^^^
+../../../venv/lib/python3.13/site-packages/joblib/numpy_pickle.py:755: in load
+    obj = _unpickle(
+../../../venv/lib/python3.13/site-packages/joblib/numpy_pickle.py:632: in _unpickle
+    obj = unpickler.load()
+          ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/pickle.py:1250: in load
+    dispatch[key[0]](self)
+/usr/local/lib/python3.13/pickle.py:1575: in load_stack_global
+    self.append(self.find_class(module, name))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <joblib.numpy_pickle.NumpyUnpickler object at 0x7fc893f275c0>
+module = 'lightgbm.sklearn', name = 'LGBMRegressor'
+
+    def find_class(self, module, name):
+        # Subclasses may override this.
+        sys.audit('pickle.find_class', module, name)
+        if self.proto < 3 and self.fix_imports:
+            if (module, name) in _compat_pickle.NAME_MAPPING:
+                module, name = _compat_pickle.NAME_MAPPING[(module, name)]
+            elif module in _compat_pickle.IMPORT_MAPPING:
+                module = _compat_pickle.IMPORT_MAPPING[module]
+>       __import__(module, level=0)
+E       ModuleNotFoundError: No module named 'lightgbm'
+
+/usr/local/lib/python3.13/pickle.py:1616: ModuleNotFoundError
+=============================== warnings summary ===============================
+../../../venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  <venv>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_copilot.py::test_expanded_synthetic_dataset_is_merchant_scoped_and_aggregate_only
+FAILED tests/test_copilot.py::test_llm_copilot_response_gets_server_enforced_synthetic_label
+FAILED tests/test_copilot.py::test_expanded_dataset_returns_daily_sales_category_customer_and_language_matched_kb
+3 failed, 179 passed, 1 warning in 142.65s (0:02:22)
+EXIT=1
