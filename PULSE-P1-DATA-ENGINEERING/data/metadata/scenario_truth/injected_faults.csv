@@ -1,0 +1,289 @@
+merchant_id,entity,fault_type,record_id,detail
+MERCHANT_001,transaction,missing_timestamp,TXN_10002931,transaction_timestamp blanked
+MERCHANT_001,transaction,missing_timestamp,TXN_10001221,transaction_timestamp blanked
+MERCHANT_001,transaction,missing_timestamp,TXN_10005412,transaction_timestamp blanked
+MERCHANT_001,transaction,missing_timestamp,TXN_10002425,transaction_timestamp blanked
+MERCHANT_001,transaction,missing_timestamp,TXN_10005176,transaction_timestamp blanked
+MERCHANT_001,transaction,missing_timestamp,TXN_10002592,transaction_timestamp blanked
+MERCHANT_001,transaction,invalid_timestamp,TXN_10000704,2026-13-41T25:61:00+05:30
+MERCHANT_001,transaction,invalid_timestamp,TXN_10003941,not-a-date
+MERCHANT_001,transaction,invalid_timestamp,TXN_10004919,31/02/2026 10:00
+MERCHANT_001,transaction,invalid_timestamp,TXN_10001619,2026-07-00T10:00:00+05:30
+MERCHANT_001,transaction,future_timestamp,TXN_10002671,2026-12-08T02:00:00+05:30
+MERCHANT_001,transaction,future_timestamp,TXN_10005338,2026-12-08T02:00:00+05:30
+MERCHANT_001,transaction,future_timestamp,TXN_10002677,2026-12-01T02:00:00+05:30
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10003765,same instant written in UTC (Z)
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10004652,same instant written in UTC (Z)
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10001252,same instant written in UTC (Z)
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10003970,same instant written in UTC (Z)
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10004428,same instant written in UTC (Z)
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10003362,same instant written in UTC (Z)
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10003450,same instant written in UTC (Z)
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10002061,same instant written in UTC (Z)
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10000534,same instant written in UTC (Z)
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10005579,same instant written in UTC (Z)
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10003400,same instant written in UTC (Z)
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10001494,same instant written in UTC (Z)
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10002896,same instant written in UTC (Z)
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10000804,same instant written in UTC (Z)
+MERCHANT_001,transaction,utc_offset_timestamp,TXN_10000714,same instant written in UTC (Z)
+MERCHANT_001,transaction,naive_timestamp,TXN_10002855,timezone offset removed
+MERCHANT_001,transaction,naive_timestamp,TXN_10002538,timezone offset removed
+MERCHANT_001,transaction,naive_timestamp,TXN_10001017,timezone offset removed
+MERCHANT_001,transaction,naive_timestamp,TXN_10004705,timezone offset removed
+MERCHANT_001,transaction,naive_timestamp,TXN_10000561,timezone offset removed
+MERCHANT_001,transaction,naive_timestamp,TXN_10003112,timezone offset removed
+MERCHANT_001,transaction,naive_timestamp,TXN_10000547,timezone offset removed
+MERCHANT_001,transaction,naive_timestamp,TXN_10002738,timezone offset removed
+MERCHANT_001,transaction,ingestion_before_transaction,TXN_10002484,ingestion 2h before transaction
+MERCHANT_001,transaction,ingestion_before_transaction,TXN_10000016,ingestion 2h before transaction
+MERCHANT_001,transaction,ingestion_before_transaction,TXN_10000796,ingestion 2h before transaction
+MERCHANT_001,transaction,negative_amount,TXN_10001171,amount negated
+MERCHANT_001,transaction,negative_amount,TXN_10004893,amount negated
+MERCHANT_001,transaction,negative_amount,TXN_10000162,amount negated
+MERCHANT_001,transaction,negative_amount,TXN_10003001,amount negated
+MERCHANT_001,transaction,zero_amount,TXN_10000924,amount set to 0
+MERCHANT_001,transaction,zero_amount,TXN_10004461,amount set to 0
+MERCHANT_001,transaction,zero_amount,TXN_10001114,amount set to 0
+MERCHANT_001,transaction,non_integer_amount,TXN_10001121,amount written in rupees with decimals
+MERCHANT_001,transaction,non_integer_amount,TXN_10002905,amount written in rupees with decimals
+MERCHANT_001,transaction,non_integer_amount,TXN_10004050,amount written in rupees with decimals
+MERCHANT_001,transaction,unsupported_currency,TXN_10003009,currency USD
+MERCHANT_001,transaction,unsupported_currency,TXN_10004649,currency USD
+MERCHANT_001,transaction,unsupported_currency,TXN_10004438,currency USD
+MERCHANT_001,transaction,invalid_status,TXN_10004692,PENDING_REVIEW
+MERCHANT_001,transaction,invalid_status,TXN_10003277,PENDING_REVIEW
+MERCHANT_001,transaction,invalid_status,TXN_10003976,PENDING_REVIEW
+MERCHANT_001,transaction,invalid_status,TXN_10002705,PENDING_REVIEW
+MERCHANT_001,transaction,status_conflict,TXN_10000209,transaction SUCCESS / payment FAILED
+MERCHANT_001,transaction,status_conflict,TXN_10003815,transaction SUCCESS / payment FAILED
+MERCHANT_001,transaction,status_conflict,TXN_10004650,transaction SUCCESS / payment FAILED
+MERCHANT_001,transaction,missing_merchant_id,TXN_10005068,merchant_id blanked
+MERCHANT_001,transaction,missing_merchant_id,TXN_10002115,merchant_id blanked
+MERCHANT_001,transaction,unknown_merchant_id,TXN_10003789,MERCHANT_999
+MERCHANT_001,transaction,unknown_merchant_id,TXN_10002220,MERCHANT_999
+MERCHANT_001,transaction,unknown_customer_id,TXN_10005529,CUSTOMER_199000
+MERCHANT_001,transaction,unknown_customer_id,TXN_10000872,CUSTOMER_199001
+MERCHANT_001,transaction,unknown_customer_id,TXN_10005280,CUSTOMER_199002
+MERCHANT_001,transaction,cross_merchant_customer,TXN_10003857,merchant_id changed to MERCHANT_002
+MERCHANT_001,transaction,cross_merchant_customer,TXN_10001996,merchant_id changed to MERCHANT_003
+MERCHANT_001,transaction,cross_merchant_customer,TXN_10003143,merchant_id changed to MERCHANT_002
+MERCHANT_001,transaction,duplicate_exact,TXN_10004128,identical replay
+MERCHANT_001,transaction,duplicate_exact,TXN_10004924,identical replay
+MERCHANT_001,transaction,duplicate_exact,TXN_10005389,identical replay
+MERCHANT_001,transaction,duplicate_exact,TXN_10003580,identical replay
+MERCHANT_001,transaction,duplicate_exact,TXN_10004231,identical replay
+MERCHANT_001,transaction,duplicate_exact,TXN_10001232,identical replay
+MERCHANT_001,transaction,duplicate_exact,TXN_10000225,identical replay
+MERCHANT_001,transaction,duplicate_exact,TXN_10004775,identical replay
+MERCHANT_001,transaction,duplicate_exact,TXN_10000455,identical replay
+MERCHANT_001,transaction,duplicate_exact,TXN_10000763,identical replay
+MERCHANT_001,transaction,duplicate_exact,TXN_10002235,identical replay
+MERCHANT_001,transaction,duplicate_exact,TXN_10005140,identical replay
+MERCHANT_001,transaction,duplicate_conflict,TXN_10005511,"same id, amount +10000 paise"
+MERCHANT_001,transaction,duplicate_conflict,TXN_10005183,"same id, amount +10000 paise"
+MERCHANT_001,transaction,duplicate_conflict,TXN_10004485,"same id, amount +10000 paise"
+MERCHANT_001,transaction,duplicate_conflict,TXN_10002062,"same id, amount +10000 paise"
+MERCHANT_001,transaction,orphan_refund,TXN_19000000,reference does not exist
+MERCHANT_001,transaction,orphan_refund,TXN_19000001,reference does not exist
+MERCHANT_001,transaction,refund_exceeds_original,TXN_19000002,refund 48300 > original 32200
+MERCHANT_001,transaction,refund_exceeds_original,TXN_19000003,refund 106950 > original 71300
+MERCHANT_001,transaction,refund_before_original,TXN_19000004,refund timestamp 1 day before original
+MERCHANT_001,transaction,refund_before_original,TXN_19000005,refund timestamp 1 day before original
+MERCHANT_001,customer,customer_duplicate_conflict,CUSTOMER_100815,duplicate customer row with different consent
+MERCHANT_001,customer,customer_duplicate_conflict,CUSTOMER_100072,duplicate customer row with different consent
+MERCHANT_001,customer,customer_invalid_consent,CUSTOMER_100229,consent_status=MAYBE
+MERCHANT_001,customer,customer_invalid_consent,CUSTOMER_101276,consent_status=MAYBE
+MERCHANT_001,customer,customer_invalid_opt_out,CUSTOMER_101143,opt_out_status=SOMETIMES
+MERCHANT_002,transaction,missing_timestamp,TXN_20004638,transaction_timestamp blanked
+MERCHANT_002,transaction,missing_timestamp,TXN_20002620,transaction_timestamp blanked
+MERCHANT_002,transaction,missing_timestamp,TXN_20002947,transaction_timestamp blanked
+MERCHANT_002,transaction,missing_timestamp,TXN_20000868,transaction_timestamp blanked
+MERCHANT_002,transaction,missing_timestamp,TXN_20001856,transaction_timestamp blanked
+MERCHANT_002,transaction,missing_timestamp,TXN_20005473,transaction_timestamp blanked
+MERCHANT_002,transaction,invalid_timestamp,TXN_20001958,2026-13-41T25:61:00+05:30
+MERCHANT_002,transaction,invalid_timestamp,TXN_20003175,not-a-date
+MERCHANT_002,transaction,invalid_timestamp,TXN_20003082,31/02/2026 10:00
+MERCHANT_002,transaction,invalid_timestamp,TXN_20002100,2026-07-00T10:00:00+05:30
+MERCHANT_002,transaction,future_timestamp,TXN_20005854,2026-12-17T02:00:00+05:30
+MERCHANT_002,transaction,future_timestamp,TXN_20003195,2026-12-13T02:00:00+05:30
+MERCHANT_002,transaction,future_timestamp,TXN_20003824,2026-12-04T02:00:00+05:30
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20000725,same instant written in UTC (Z)
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20001390,same instant written in UTC (Z)
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20000589,same instant written in UTC (Z)
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20001487,same instant written in UTC (Z)
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20003268,same instant written in UTC (Z)
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20000582,same instant written in UTC (Z)
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20001111,same instant written in UTC (Z)
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20000114,same instant written in UTC (Z)
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20000236,same instant written in UTC (Z)
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20000852,same instant written in UTC (Z)
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20004784,same instant written in UTC (Z)
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20003242,same instant written in UTC (Z)
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20005113,same instant written in UTC (Z)
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20001644,same instant written in UTC (Z)
+MERCHANT_002,transaction,utc_offset_timestamp,TXN_20004129,same instant written in UTC (Z)
+MERCHANT_002,transaction,naive_timestamp,TXN_20001744,timezone offset removed
+MERCHANT_002,transaction,naive_timestamp,TXN_20005262,timezone offset removed
+MERCHANT_002,transaction,naive_timestamp,TXN_20003630,timezone offset removed
+MERCHANT_002,transaction,naive_timestamp,TXN_20000860,timezone offset removed
+MERCHANT_002,transaction,naive_timestamp,TXN_20000643,timezone offset removed
+MERCHANT_002,transaction,naive_timestamp,TXN_20002520,timezone offset removed
+MERCHANT_002,transaction,naive_timestamp,TXN_20003286,timezone offset removed
+MERCHANT_002,transaction,naive_timestamp,TXN_20004611,timezone offset removed
+MERCHANT_002,transaction,ingestion_before_transaction,TXN_20000977,ingestion 2h before transaction
+MERCHANT_002,transaction,ingestion_before_transaction,TXN_20002083,ingestion 2h before transaction
+MERCHANT_002,transaction,ingestion_before_transaction,TXN_20003233,ingestion 2h before transaction
+MERCHANT_002,transaction,negative_amount,TXN_20004621,amount negated
+MERCHANT_002,transaction,negative_amount,TXN_20001550,amount negated
+MERCHANT_002,transaction,negative_amount,TXN_20001309,amount negated
+MERCHANT_002,transaction,negative_amount,TXN_20004300,amount negated
+MERCHANT_002,transaction,zero_amount,TXN_20004358,amount set to 0
+MERCHANT_002,transaction,zero_amount,TXN_20004276,amount set to 0
+MERCHANT_002,transaction,zero_amount,TXN_20005207,amount set to 0
+MERCHANT_002,transaction,non_integer_amount,TXN_20000161,amount written in rupees with decimals
+MERCHANT_002,transaction,non_integer_amount,TXN_20005449,amount written in rupees with decimals
+MERCHANT_002,transaction,non_integer_amount,TXN_20002475,amount written in rupees with decimals
+MERCHANT_002,transaction,unsupported_currency,TXN_20000050,currency USD
+MERCHANT_002,transaction,unsupported_currency,TXN_20002109,currency USD
+MERCHANT_002,transaction,unsupported_currency,TXN_20003277,currency USD
+MERCHANT_002,transaction,invalid_status,TXN_20002273,PENDING_REVIEW
+MERCHANT_002,transaction,invalid_status,TXN_20003251,PENDING_REVIEW
+MERCHANT_002,transaction,invalid_status,TXN_20000327,PENDING_REVIEW
+MERCHANT_002,transaction,invalid_status,TXN_20004513,PENDING_REVIEW
+MERCHANT_002,transaction,status_conflict,TXN_20004547,transaction SUCCESS / payment FAILED
+MERCHANT_002,transaction,status_conflict,TXN_20005766,transaction SUCCESS / payment FAILED
+MERCHANT_002,transaction,status_conflict,TXN_20002146,transaction SUCCESS / payment FAILED
+MERCHANT_002,transaction,missing_merchant_id,TXN_20000257,merchant_id blanked
+MERCHANT_002,transaction,missing_merchant_id,TXN_20003555,merchant_id blanked
+MERCHANT_002,transaction,unknown_merchant_id,TXN_20000878,MERCHANT_999
+MERCHANT_002,transaction,unknown_merchant_id,TXN_20003411,MERCHANT_999
+MERCHANT_002,transaction,unknown_customer_id,TXN_20003836,CUSTOMER_299000
+MERCHANT_002,transaction,unknown_customer_id,TXN_20002164,CUSTOMER_299001
+MERCHANT_002,transaction,unknown_customer_id,TXN_20003674,CUSTOMER_299002
+MERCHANT_002,transaction,cross_merchant_customer,TXN_20001690,merchant_id changed to MERCHANT_001
+MERCHANT_002,transaction,cross_merchant_customer,TXN_20001325,merchant_id changed to MERCHANT_003
+MERCHANT_002,transaction,cross_merchant_customer,TXN_20000003,merchant_id changed to MERCHANT_001
+MERCHANT_002,transaction,duplicate_exact,TXN_20003609,identical replay
+MERCHANT_002,transaction,duplicate_exact,TXN_20004920,identical replay
+MERCHANT_002,transaction,duplicate_exact,TXN_20004493,identical replay
+MERCHANT_002,transaction,duplicate_exact,TXN_20001708,identical replay
+MERCHANT_002,transaction,duplicate_exact,TXN_20004070,identical replay
+MERCHANT_002,transaction,duplicate_exact,TXN_20002330,identical replay
+MERCHANT_002,transaction,duplicate_exact,TXN_20005800,identical replay
+MERCHANT_002,transaction,duplicate_exact,TXN_20002704,identical replay
+MERCHANT_002,transaction,duplicate_exact,TXN_20005660,identical replay
+MERCHANT_002,transaction,duplicate_exact,TXN_20001450,identical replay
+MERCHANT_002,transaction,duplicate_exact,TXN_20001104,identical replay
+MERCHANT_002,transaction,duplicate_exact,TXN_20001005,identical replay
+MERCHANT_002,transaction,duplicate_conflict,TXN_20003312,"same id, amount +10000 paise"
+MERCHANT_002,transaction,duplicate_conflict,TXN_20004589,"same id, amount +10000 paise"
+MERCHANT_002,transaction,duplicate_conflict,TXN_20001239,"same id, amount +10000 paise"
+MERCHANT_002,transaction,duplicate_conflict,TXN_20004302,"same id, amount +10000 paise"
+MERCHANT_002,transaction,orphan_refund,TXN_29000000,reference does not exist
+MERCHANT_002,transaction,orphan_refund,TXN_29000001,reference does not exist
+MERCHANT_002,transaction,refund_exceeds_original,TXN_29000002,refund 21150 > original 14100
+MERCHANT_002,transaction,refund_exceeds_original,TXN_29000003,refund 30600 > original 20400
+MERCHANT_002,transaction,refund_before_original,TXN_29000004,refund timestamp 1 day before original
+MERCHANT_002,transaction,refund_before_original,TXN_29000005,refund timestamp 1 day before original
+MERCHANT_002,customer,customer_duplicate_conflict,CUSTOMER_200993,duplicate customer row with different consent
+MERCHANT_002,customer,customer_duplicate_conflict,CUSTOMER_200421,duplicate customer row with different consent
+MERCHANT_002,customer,customer_invalid_consent,CUSTOMER_201069,consent_status=MAYBE
+MERCHANT_002,customer,customer_invalid_consent,CUSTOMER_200595,consent_status=MAYBE
+MERCHANT_002,customer,customer_invalid_opt_out,CUSTOMER_200927,opt_out_status=SOMETIMES
+MERCHANT_003,transaction,missing_timestamp,TXN_30002701,transaction_timestamp blanked
+MERCHANT_003,transaction,missing_timestamp,TXN_30003025,transaction_timestamp blanked
+MERCHANT_003,transaction,missing_timestamp,TXN_30000741,transaction_timestamp blanked
+MERCHANT_003,transaction,missing_timestamp,TXN_30001457,transaction_timestamp blanked
+MERCHANT_003,transaction,missing_timestamp,TXN_30001954,transaction_timestamp blanked
+MERCHANT_003,transaction,missing_timestamp,TXN_30001806,transaction_timestamp blanked
+MERCHANT_003,transaction,invalid_timestamp,TXN_30004969,2026-13-41T25:61:00+05:30
+MERCHANT_003,transaction,invalid_timestamp,TXN_30000956,not-a-date
+MERCHANT_003,transaction,invalid_timestamp,TXN_30003965,31/02/2026 10:00
+MERCHANT_003,transaction,invalid_timestamp,TXN_30002304,2026-07-00T10:00:00+05:30
+MERCHANT_003,transaction,future_timestamp,TXN_30003013,2026-12-11T02:00:00+05:30
+MERCHANT_003,transaction,future_timestamp,TXN_30001151,2026-12-03T02:00:00+05:30
+MERCHANT_003,transaction,future_timestamp,TXN_30005180,2026-12-16T02:00:00+05:30
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30003122,same instant written in UTC (Z)
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30000159,same instant written in UTC (Z)
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30004317,same instant written in UTC (Z)
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30004111,same instant written in UTC (Z)
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30002033,same instant written in UTC (Z)
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30005409,same instant written in UTC (Z)
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30004325,same instant written in UTC (Z)
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30004495,same instant written in UTC (Z)
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30003638,same instant written in UTC (Z)
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30001015,same instant written in UTC (Z)
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30001368,same instant written in UTC (Z)
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30002025,same instant written in UTC (Z)
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30001726,same instant written in UTC (Z)
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30000983,same instant written in UTC (Z)
+MERCHANT_003,transaction,utc_offset_timestamp,TXN_30004924,same instant written in UTC (Z)
+MERCHANT_003,transaction,naive_timestamp,TXN_30000851,timezone offset removed
+MERCHANT_003,transaction,naive_timestamp,TXN_30001534,timezone offset removed
+MERCHANT_003,transaction,naive_timestamp,TXN_30002406,timezone offset removed
+MERCHANT_003,transaction,naive_timestamp,TXN_30000749,timezone offset removed
+MERCHANT_003,transaction,naive_timestamp,TXN_30001245,timezone offset removed
+MERCHANT_003,transaction,naive_timestamp,TXN_30000495,timezone offset removed
+MERCHANT_003,transaction,naive_timestamp,TXN_30003576,timezone offset removed
+MERCHANT_003,transaction,naive_timestamp,TXN_30004894,timezone offset removed
+MERCHANT_003,transaction,ingestion_before_transaction,TXN_30003446,ingestion 2h before transaction
+MERCHANT_003,transaction,ingestion_before_transaction,TXN_30001110,ingestion 2h before transaction
+MERCHANT_003,transaction,ingestion_before_transaction,TXN_30004032,ingestion 2h before transaction
+MERCHANT_003,transaction,negative_amount,TXN_30003088,amount negated
+MERCHANT_003,transaction,negative_amount,TXN_30001295,amount negated
+MERCHANT_003,transaction,negative_amount,TXN_30004546,amount negated
+MERCHANT_003,transaction,negative_amount,TXN_30005083,amount negated
+MERCHANT_003,transaction,zero_amount,TXN_30000150,amount set to 0
+MERCHANT_003,transaction,zero_amount,TXN_30005224,amount set to 0
+MERCHANT_003,transaction,zero_amount,TXN_30003862,amount set to 0
+MERCHANT_003,transaction,non_integer_amount,TXN_30004259,amount written in rupees with decimals
+MERCHANT_003,transaction,non_integer_amount,TXN_30000796,amount written in rupees with decimals
+MERCHANT_003,transaction,non_integer_amount,TXN_30004230,amount written in rupees with decimals
+MERCHANT_003,transaction,unsupported_currency,TXN_30001193,currency USD
+MERCHANT_003,transaction,unsupported_currency,TXN_30003989,currency USD
+MERCHANT_003,transaction,unsupported_currency,TXN_30002032,currency USD
+MERCHANT_003,transaction,invalid_status,TXN_30001299,PENDING_REVIEW
+MERCHANT_003,transaction,invalid_status,TXN_30001776,PENDING_REVIEW
+MERCHANT_003,transaction,invalid_status,TXN_30005347,PENDING_REVIEW
+MERCHANT_003,transaction,invalid_status,TXN_30002806,PENDING_REVIEW
+MERCHANT_003,transaction,status_conflict,TXN_30001701,transaction SUCCESS / payment FAILED
+MERCHANT_003,transaction,status_conflict,TXN_30003347,transaction SUCCESS / payment FAILED
+MERCHANT_003,transaction,status_conflict,TXN_30004265,transaction SUCCESS / payment FAILED
+MERCHANT_003,transaction,missing_merchant_id,TXN_30003551,merchant_id blanked
+MERCHANT_003,transaction,missing_merchant_id,TXN_30002398,merchant_id blanked
+MERCHANT_003,transaction,unknown_merchant_id,TXN_30002846,MERCHANT_999
+MERCHANT_003,transaction,unknown_merchant_id,TXN_30004950,MERCHANT_999
+MERCHANT_003,transaction,unknown_customer_id,TXN_30002576,CUSTOMER_399000
+MERCHANT_003,transaction,unknown_customer_id,TXN_30003696,CUSTOMER_399001
+MERCHANT_003,transaction,unknown_customer_id,TXN_30000901,CUSTOMER_399002
+MERCHANT_003,transaction,cross_merchant_customer,TXN_30003756,merchant_id changed to MERCHANT_001
+MERCHANT_003,transaction,cross_merchant_customer,TXN_30005313,merchant_id changed to MERCHANT_002
+MERCHANT_003,transaction,cross_merchant_customer,TXN_30002981,merchant_id changed to MERCHANT_001
+MERCHANT_003,transaction,duplicate_exact,TXN_30005419,identical replay
+MERCHANT_003,transaction,duplicate_exact,TXN_30004443,identical replay
+MERCHANT_003,transaction,duplicate_exact,TXN_30001662,identical replay
+MERCHANT_003,transaction,duplicate_exact,TXN_30004435,identical replay
+MERCHANT_003,transaction,duplicate_exact,TXN_30000344,identical replay
+MERCHANT_003,transaction,duplicate_exact,TXN_30005025,identical replay
+MERCHANT_003,transaction,duplicate_exact,TXN_30004118,identical replay
+MERCHANT_003,transaction,duplicate_exact,TXN_30003853,identical replay
+MERCHANT_003,transaction,duplicate_exact,TXN_30000816,identical replay
+MERCHANT_003,transaction,duplicate_exact,TXN_30004055,identical replay
+MERCHANT_003,transaction,duplicate_exact,TXN_30005325,identical replay
+MERCHANT_003,transaction,duplicate_exact,TXN_30005063,identical replay
+MERCHANT_003,transaction,duplicate_conflict,TXN_30000737,"same id, amount +10000 paise"
+MERCHANT_003,transaction,duplicate_conflict,TXN_30001165,"same id, amount +10000 paise"
+MERCHANT_003,transaction,duplicate_conflict,TXN_30003985,"same id, amount +10000 paise"
+MERCHANT_003,transaction,duplicate_conflict,TXN_30004487,"same id, amount +10000 paise"
+MERCHANT_003,transaction,orphan_refund,TXN_39000000,reference does not exist
+MERCHANT_003,transaction,orphan_refund,TXN_39000001,reference does not exist
+MERCHANT_003,transaction,refund_exceeds_original,TXN_39000002,refund 118200 > original 78800
+MERCHANT_003,transaction,refund_exceeds_original,TXN_39000003,refund 152250 > original 101500
+MERCHANT_003,transaction,refund_before_original,TXN_39000004,refund timestamp 1 day before original
+MERCHANT_003,transaction,refund_before_original,TXN_39000005,refund timestamp 1 day before original
+MERCHANT_003,customer,customer_duplicate_conflict,CUSTOMER_300207,duplicate customer row with different consent
+MERCHANT_003,customer,customer_duplicate_conflict,CUSTOMER_300205,duplicate customer row with different consent
+MERCHANT_003,customer,customer_invalid_consent,CUSTOMER_300058,consent_status=MAYBE
+MERCHANT_003,customer,customer_invalid_consent,CUSTOMER_300721,consent_status=MAYBE
+MERCHANT_003,customer,customer_invalid_opt_out,CUSTOMER_300712,opt_out_status=SOMETIMES
