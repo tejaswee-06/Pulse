@@ -1,0 +1,416 @@
+{
+  "pack_type": "CustomerFeaturePack",
+  "schema_version": "p1.schema.1.0.0",
+  "export_version": "p1.exports.1.0.0",
+  "feature_version": "p1.features.1.0.0",
+  "segment_rule_version": "p1.segments.1.0.0",
+  "eligibility_rule_version": "p1.eligibility.1.0.0",
+  "dataset_id": "PULSE-P1-20261128-a2de11bc9d2c",
+  "is_synthetic": true,
+  "analysis_date": "2026-11-27",
+  "analysis_windows": {
+    "history": "history_start..analysis_date",
+    "rfm_lookback_days": 90,
+    "activity_trend_window_days": 28,
+    "segment_lookback_days": 90
+  },
+  "calculation_timestamp": "2026-11-28T01:31:29+05:30",
+  "merchants": [
+    {
+      "merchant_id": "MERCHANT_001",
+      "customer_rows": 1400,
+      "eligible": 1131,
+      "dq_status": "PASS_WITH_WARNINGS"
+    },
+    {
+      "merchant_id": "MERCHANT_002",
+      "customer_rows": 1400,
+      "eligible": 1175,
+      "dq_status": "PASS_WITH_WARNINGS"
+    },
+    {
+      "merchant_id": "MERCHANT_003",
+      "customer_rows": 1400,
+      "eligible": 1181,
+      "dq_status": "PASS_WITH_WARNINGS"
+    }
+  ],
+  "record_count": 4200,
+  "files": {
+    "customer_features": "customer_features.parquet (also .csv)",
+    "segment_summaries": "segment_summaries.json",
+    "sample_records": "sample_records.json"
+  },
+  "fields": [
+    {
+      "name": "first_purchase_date",
+      "type": "date",
+      "formula": "min(date of qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation))",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "merchant-local date",
+      "null_handling": "null if no qualifying purchase",
+      "source_fields": "purchase_ledger.purchase_date",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "last_purchase_date",
+      "type": "date",
+      "formula": "max(date of qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation))",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "merchant-local date",
+      "null_handling": "null if no qualifying purchase",
+      "source_fields": "purchase_ledger.purchase_date",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "recency_days",
+      "type": "integer",
+      "formula": "analysis_date - last_purchase_date",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "days",
+      "null_handling": "null if no qualifying purchase (never 0 or a sentinel)",
+      "source_fields": "last_purchase_date, analysis_date",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "tenure_days",
+      "type": "integer",
+      "formula": "analysis_date - first_purchase_date",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "days",
+      "null_handling": "null if no qualifying purchase",
+      "source_fields": "first_purchase_date",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "account_age_days",
+      "type": "integer",
+      "formula": "analysis_date - date(customer_created_at)",
+      "window": "as of analysis_date",
+      "units": "days",
+      "null_handling": "null if customer_created_at invalid",
+      "source_fields": "customers.customer_created_at",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "total_successful_txn_count",
+      "type": "integer",
+      "formula": "count(valid PURCHASE rows with status SUCCESS), including ones later refunded/reversed",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "transactions_clean",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "qualifying_purchase_count",
+      "type": "integer",
+      "formula": "count(qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation))",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger.is_qualifying",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "repeat_purchase_count",
+      "type": "integer",
+      "formula": "max(qualifying_purchase_count - 1, 0)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "qualifying_purchase_count",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "repeat_status",
+      "type": "string",
+      "formula": "REPEAT if qualifying_purchase_count>=2; ONE_TIME if ==1; else NO_PURCHASE",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "category",
+      "null_handling": "never null",
+      "source_fields": "qualifying_purchase_count",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "failed_payment_count",
+      "type": "integer",
+      "formula": "count(valid PURCHASE rows with status FAILED)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "transactions_clean",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "total_gross_paise",
+      "type": "integer",
+      "formula": "sum(amount_paise of successful PURCHASE rows)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "paise",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger.gross_paise",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "refund_paise",
+      "type": "integer",
+      "formula": "sum(valid REFUND amounts attributed to the customer's purchases)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "paise",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger.refunded_paise",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "reversal_paise",
+      "type": "integer",
+      "formula": "sum(valid REVERSAL amounts attributed to the customer's purchases)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "paise",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger.reversed_paise",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "net_purchase_paise",
+      "type": "integer",
+      "formula": "total_gross_paise - refund_paise - reversal_paise",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "paise",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "avg_transaction_value_paise",
+      "type": "integer",
+      "formula": "round_half_up(total_gross_paise / total_successful_txn_count)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "paise",
+      "null_handling": "null if total_successful_txn_count = 0",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "frequency_90d",
+      "type": "integer",
+      "formula": "count(qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation)) with purchase_date in (analysis_date-90, analysis_date]",
+      "window": "rolling 90 days",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "monetary_gross_90d_paise",
+      "type": "integer",
+      "formula": "sum(gross_paise) of successful purchases in the 90-day window",
+      "window": "rolling 90 days",
+      "units": "paise",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "monetary_net_90d_paise",
+      "type": "integer",
+      "formula": "sum(net_paise) of purchases in the 90-day window",
+      "window": "rolling 90 days",
+      "units": "paise",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "purchases_last_30d",
+      "type": "integer",
+      "formula": "count(qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation)) in (analysis_date-30, analysis_date]",
+      "window": "rolling 30 days",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "purchases_last_60d",
+      "type": "integer",
+      "formula": "count(qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation)) in (analysis_date-60, analysis_date]",
+      "window": "rolling 60 days",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "purchases_current_28d",
+      "type": "integer",
+      "formula": "count(qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation)) in (analysis_date-28, analysis_date]",
+      "window": "current four-week window",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "purchases_previous_28d",
+      "type": "integer",
+      "formula": "count(qualifying purchase (successful PURCHASE, not reversed, not fully refunded, passed validation)) in (analysis_date-56, analysis_date-28]",
+      "window": "previous four-week window",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "purchase_ledger",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "purchase_frequency_per_30d",
+      "type": "float",
+      "formula": "frequency_90d / 3",
+      "window": "rolling 90 days",
+      "units": "purchases per 30 days",
+      "null_handling": "0.0 if none",
+      "source_fields": "frequency_90d",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "activity_trend",
+      "type": "string",
+      "formula": "Compare purchases_current_28d (c) vs purchases_previous_28d (p): INACTIVE if c=p=0; INSUFFICIENT_DATA if c+p < min_purchases_for_trend; NEW_ACTIVITY if p=0<c; DECLINING / INCREASING if (c-p)/p beyond +-threshold; else STABLE",
+      "window": "two adjacent 28-day windows",
+      "units": "category",
+      "null_handling": "never null",
+      "source_fields": "purchases_current_28d, purchases_previous_28d",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "r_score",
+      "type": "integer",
+      "formula": "quintile (1..5) of -recency_days among customers with >=1 qualifying purchase; 5 = most recent",
+      "window": "within merchant, as of analysis_date",
+      "units": "score",
+      "null_handling": "null if no qualifying purchase",
+      "source_fields": "recency_days",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "f_score",
+      "type": "integer",
+      "formula": "quintile (1..5) of frequency_90d among the same customers; 5 = most frequent",
+      "window": "within merchant, 90 days",
+      "units": "score",
+      "null_handling": "null if no qualifying purchase",
+      "source_fields": "frequency_90d",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "m_score",
+      "type": "integer",
+      "formula": "quintile (1..5) of monetary_net_90d_paise among the same customers",
+      "window": "within merchant, 90 days",
+      "units": "score",
+      "null_handling": "null if no qualifying purchase",
+      "source_fields": "monetary_net_90d_paise",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "rfm_code",
+      "type": "string",
+      "formula": "concat(r_score, f_score, m_score), e.g. '545'",
+      "window": "as above",
+      "units": "code",
+      "null_handling": "null if no qualifying purchase",
+      "source_fields": "r_score, f_score, m_score",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "segment_id",
+      "type": "string",
+      "formula": "see segment rules (docs/metric_definitions.md)",
+      "window": "segment lookback",
+      "units": "category",
+      "null_handling": "never null",
+      "source_fields": "recency_days, frequency_90d",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "eligibility_status",
+      "type": "string",
+      "formula": "ELIGIBLE only if every eligibility rule passes",
+      "window": "as of analysis_date",
+      "units": "category",
+      "null_handling": "never null",
+      "source_fields": "customers, validation",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "eligibility_reason_codes",
+      "type": "string",
+      "formula": "';'-joined reason codes (ELIG_OK or EXCL_*)",
+      "window": "as of analysis_date",
+      "units": "codes",
+      "null_handling": "never empty",
+      "source_fields": "eligibility module",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "dq_warning_txn_count",
+      "type": "integer",
+      "formula": "count(customer's valid transactions carrying >=1 WARNING)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "dq_issues",
+      "version": "p1.features.1.0.0"
+    },
+    {
+      "name": "dq_excluded_txn_count",
+      "type": "integer",
+      "formula": "count(customer's transactions excluded by ERROR rules)",
+      "window": "full history (history_start .. analysis_date)",
+      "units": "count",
+      "null_handling": "0 if none",
+      "source_fields": "dq_issues",
+      "version": "p1.features.1.0.0"
+    }
+  ],
+  "eligibility_semantics": {
+    "EXCL_DQ_CUSTOMER_RECORD": "Customer record failed data-quality validation.",
+    "EXCL_OPTED_OUT": "Customer opted out of marketing contact.",
+    "EXCL_CONSENT_DENIED": "Customer denied marketing consent.",
+    "EXCL_CONSENT_UNKNOWN": "Consent state unknown/missing — not treated as consent.",
+    "EXCL_CUSTOMER_DEACTIVATED": "Customer account not active.",
+    "ELIG_OK": "All eligibility checks passed.",
+    "_rule": "ELIGIBLE only when no EXCL_* code applies. Eligibility is contact permission supplied by P1; it is not campaign approval."
+  },
+  "data_quality_indicators": {
+    "per_row": [
+      "customer_dq_flag",
+      "dq_warning_txn_count",
+      "dq_excluded_txn_count"
+    ],
+    "dataset": {
+      "records_processed": 25398,
+      "valid_records": 25170,
+      "invalid_records": 192,
+      "excluded_records": 228,
+      "issue_count": 1932,
+      "error_issue_count": 192,
+      "warning_issue_count": 427,
+      "info_issue_count": 1313,
+      "failed_validation_count": 192,
+      "rules_evaluated": 42,
+      "rules_triggered": 28
+    }
+  },
+  "excluded_from_pack": [
+    "archetype",
+    "base_rate_per_30d",
+    "churn_day",
+    "churned_within_history",
+    "created_day",
+    "lapse_shock_affected",
+    "pre_existing",
+    "scenario_id",
+    "any scenario-truth / injected-fault metadata"
+  ]
+}
