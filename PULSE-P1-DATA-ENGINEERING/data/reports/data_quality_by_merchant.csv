@@ -1,0 +1,4 @@
+merchant_id,dq_status,error_record_share,issues_ERROR,issues_WARNING,issues_INFO,late_arriving_records,excluded_successful_purchase_rows
+MERCHANT_001,PASS_WITH_WARNINGS,0.00963,61,154,394,55,56
+MERCHANT_002,PASS_WITH_WARNINGS,0.00902,60,126,467,86,55
+MERCHANT_003,PASS_WITH_WARNINGS,0.00927,59,147,450,73,54
