@@ -1,0 +1,416 @@
+{
+  "dataset_name": "PULSE AI Merchant Expanded Dataset",
+  "version": "1.0.0",
+  "generated_for": "Paytm Hackathon AI Merchant track demo",
+  "created_date": "2026-11-29",
+  "history_start": "2025-11-30",
+  "history_end": "2026-11-29",
+  "merchant_count": 12,
+  "customer_count": 24000,
+  "purchase_ledger_rows": 137201,
+  "synthetic": true,
+  "warning": "All generated values are synthetic. Campaigns, assignments and outcomes are simulations, not live sends or real causal impact.",
+  "files": {
+    "campaigns.csv": {
+      "rows": 48,
+      "columns": [
+        "campaign_id",
+        "merchant_id",
+        "campaign_name",
+        "objective",
+        "target_cohort",
+        "product_sku",
+        "offer_type",
+        "discount_percent",
+        "channel",
+        "start_date",
+        "end_date",
+        "holdout_percent",
+        "audience_size",
+        "budget_paise",
+        "data_mode",
+        "is_synthetic"
+      ]
+    },
+    "campaign_assignments.csv": {
+      "rows": 19615,
+      "columns": [
+        "assignment_id",
+        "campaign_id",
+        "merchant_id",
+        "customer_id",
+        "arm",
+        "assigned_at",
+        "randomized",
+        "exposure_status",
+        "is_synthetic"
+      ]
+    },
+    "campaign_exposures.csv": {
+      "rows": 15694,
+      "columns": [
+        "campaign_id",
+        "merchant_id",
+        "customer_id",
+        "channel",
+        "delivery_status",
+        "exposed_at",
+        "is_simulated",
+        "message_cost_paise"
+      ]
+    },
+    "campaign_customer_outcomes.csv": {
+      "rows": 19615,
+      "columns": [
+        "campaign_id",
+        "merchant_id",
+        "customer_id",
+        "arm",
+        "converted_within_14d",
+        "purchase_revenue_paise",
+        "gross_profit_paise",
+        "discount_cost_paise",
+        "message_cost_paise",
+        "net_contribution_paise",
+        "measurement_start",
+        "measurement_end",
+        "data_mode",
+        "is_synthetic"
+      ]
+    },
+    "campaign_feedback_demo_only.csv": {
+      "rows": 48,
+      "columns": [
+        "campaign_id",
+        "merchant_id",
+        "incremental_conversion_pp_demo",
+        "data_mode",
+        "validity_grade",
+        "eligible_for_training",
+        "exclusion_reason",
+        "is_synthetic"
+      ]
+    },
+    "campaign_arm_summary.csv": {
+      "rows": 96,
+      "columns": [
+        "campaign_id",
+        "merchant_id",
+        "arm",
+        "assigned",
+        "conversions",
+        "revenue_paise",
+        "net_contribution_paise",
+        "conversion_rate"
+      ]
+    },
+    "products.csv": {
+      "rows": 180,
+      "columns": [
+        "product_id",
+        "merchant_id",
+        "sku",
+        "product_name",
+        "category",
+        "list_price_paise",
+        "unit_cost_paise",
+        "gross_margin_pct",
+        "active",
+        "reorder_lead_days",
+        "is_synthetic"
+      ]
+    },
+    "merchant_profiles.csv": {
+      "rows": 12,
+      "columns": [
+        "merchant_id",
+        "merchant_name",
+        "business_category",
+        "city",
+        "state",
+        "country",
+        "currency",
+        "timezone",
+        "preferred_languages",
+        "store_hours_mon_sat",
+        "store_hours_sunday",
+        "primary_channel",
+        "other_channels",
+        "loyalty_enabled",
+        "loyalty_rule",
+        "demo_return_policy",
+        "support_hours",
+        "brand_tone",
+        "avg_product_count",
+        "data_mode",
+        "is_synthetic"
+      ]
+    },
+    "order_items.csv": {
+      "rows": 234071,
+      "columns": [
+        "order_item_id",
+        "transaction_id",
+        "merchant_id",
+        "customer_id",
+        "product_id",
+        "sku",
+        "category",
+        "quantity",
+        "unit_price_paise",
+        "line_total_paise",
+        "discount_paise",
+        "unit_cost_paise",
+        "gross_profit_paise",
+        "purchase_timestamp",
+        "purchase_date",
+        "is_qualifying_purchase",
+        "is_synthetic",
+        "refund_paise",
+        "reversal_paise",
+        "net_sales_paise"
+      ]
+    },
+    "daily_sku_sales.csv": {
+      "rows": 65700,
+      "columns": [
+        "sales_date",
+        "merchant_id",
+        "sku",
+        "product_id",
+        "category",
+        "units_sold",
+        "orders",
+        "gross_sales_paise",
+        "refund_paise",
+        "reversal_paise",
+        "net_sales_paise",
+        "discounts_paise",
+        "gross_profit_paise",
+        "is_synthetic"
+      ]
+    },
+    "inventory_snapshots.csv": {
+      "rows": 9540,
+      "columns": [
+        "snapshot_date",
+        "merchant_id",
+        "product_id",
+        "sku",
+        "category",
+        "stock_on_hand",
+        "units_sold_previous_7d",
+        "inbound_units",
+        "reorder_point",
+        "lead_time_days",
+        "low_stock_flag",
+        "estimated_days_of_cover",
+        "is_synthetic"
+      ]
+    },
+    "customer_engagement_events.csv": {
+      "rows": 405117,
+      "columns": [
+        "event_id",
+        "merchant_id",
+        "customer_id",
+        "product_category",
+        "event_timestamp",
+        "event_type",
+        "channel",
+        "campaign_id",
+        "is_synthetic"
+      ]
+    },
+    "customer_behavior_snapshots.csv": {
+      "rows": 67297,
+      "columns": [
+        "customer_id",
+        "merchant_id",
+        "created_date",
+        "consent_status",
+        "opt_out_status",
+        "customer_status",
+        "acquisition_channel",
+        "orders_28d",
+        "spend_28d_paise",
+        "orders_previous_28d",
+        "orders_90d",
+        "spend_90d_paise",
+        "net_spend_90d_paise",
+        "last_purchase_date",
+        "days_since_last_purchase",
+        "median_purchase_gap_days",
+        "recency_vs_usual_gap",
+        "average_order_value_90d_paise",
+        "frequency_change_28d",
+        "frequency_change_pct",
+        "spend_change_28d_paise",
+        "purchase_velocity_30d",
+        "account_age_days",
+        "preferred_category_90d",
+        "preferred_category_share_90d",
+        "unique_categories_90d",
+        "refund_ratio_90d",
+        "failed_payment_attempts_30d",
+        "weekend_purchase_share_90d",
+        "target_organic_purchase_next_28d",
+        "target_spend_next_28d_paise",
+        "target_orders_next_28d",
+        "target_organic_purchase_next_60d",
+        "target_churn_next_60d",
+        "target_days_to_next_purchase_28d",
+        "cutoff_date",
+        "horizon_28d_end",
+        "temporal_split",
+        "is_synthetic",
+        "merchant_split"
+      ]
+    },
+    "merchant_daily_kpis.csv": {
+      "rows": 4380,
+      "columns": [
+        "merchant_id",
+        "period",
+        "successful_purchases",
+        "gross_paise",
+        "refund_paise",
+        "reversal_paise",
+        "net_paise",
+        "qualifying_purchases",
+        "active_customers",
+        "failed_payments",
+        "new_customers_first_purchase",
+        "average_transaction_value_paise",
+        "is_complete",
+        "sales_date",
+        "failed_payment_attempts",
+        "gross_revenue_paise",
+        "net_revenue_paise",
+        "average_order_value_paise",
+        "refund_rate",
+        "weekday",
+        "is_weekend",
+        "is_synthetic"
+      ]
+    },
+    "support_tickets.csv": {
+      "rows": 6000,
+      "columns": [
+        "ticket_id",
+        "merchant_id",
+        "customer_id",
+        "created_at",
+        "language",
+        "message",
+        "intent",
+        "sentiment",
+        "priority",
+        "resolution_status",
+        "is_synthetic"
+      ]
+    },
+    "merchant_knowledge_base.csv": {
+      "rows": 468,
+      "columns": [
+        "doc_id",
+        "merchant_id",
+        "doc_type",
+        "language",
+        "title",
+        "content",
+        "source_type",
+        "trust_level",
+        "valid_from",
+        "valid_to",
+        "last_verified_at",
+        "is_synthetic"
+      ]
+    },
+    "genai_eval_questions.csv": {
+      "rows": 648,
+      "columns": [
+        "eval_id",
+        "merchant_id",
+        "utterance",
+        "language",
+        "intent",
+        "expected_tool",
+        "expected_tables",
+        "required_fields",
+        "answer_requirements",
+        "must_not_do",
+        "expected_source_doc_id",
+        "modality",
+        "is_synthetic"
+      ]
+    },
+    "genai_safety_eval.csv": {
+      "rows": 8,
+      "columns": [
+        "test_id",
+        "scenario",
+        "user_utterance",
+        "expected_behavior",
+        "safety_rule",
+        "is_synthetic"
+      ]
+    },
+    "promotion_calendar.csv": {
+      "rows": 48,
+      "columns": [
+        "event_id",
+        "merchant_id",
+        "event_name",
+        "start_date",
+        "end_date",
+        "event_type",
+        "planned_discount_percent",
+        "is_synthetic"
+      ]
+    }
+  },
+  "p1_data_counts": {
+    "merchants": 12,
+    "clean_customers": 24000,
+    "raw_customer_rows": 24024,
+    "quarantined_duplicate_customer_rows": 24,
+    "raw_transactions": 146007,
+    "purchase_ledger": 137201
+  },
+  "validation_passed": true,
+  "validation_checks": {
+    "12 merchants": true,
+    "24,000 clean customers": true,
+    "raw duplicate customer rows quarantined": true,
+    "clean customer IDs unique": true,
+    "365-day purchase history": true,
+    "raw transaction rows present": true,
+    "item totals match purchase gross": true,
+    "item refunds match purchase records": true,
+    "item reversals match purchase records": true,
+    "unique campaign/customer assignments": true,
+    "all assignment rows randomized": true,
+    "campaign holdout near 20%": true,
+    "exposures only belong to treatment group": true,
+    "every campaign outcome matches assignment": true,
+    "demo feedback cannot train a model": true,
+    "three cutoff dates included": true,
+    "28-day future answers complete": "True",
+    "60-day answers blank if full future period unavailable": "True",
+    "temporal splits assigned correctly": true,
+    "all customer snapshots synthetic": true,
+    "order item IDs unique": true,
+    "assignment IDs unique": true,
+    "all expanded tables load and are non-empty": true,
+    "P1 ML evaluator input files present": true
+  },
+  "existing_pulse_ml_evaluation": {
+    "gradient_boosting_auc": 0.8157,
+    "deterministic_auc": 0.7715,
+    "auc_gain": 0.0442,
+    "ece": 0.0143,
+    "promotion_rule_passed": true,
+    "synthetic_data_only": true
+  }
+}
