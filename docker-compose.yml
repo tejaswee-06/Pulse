@@ -1,0 +1,76 @@
+# Full local integration: PostgreSQL + backend + reconcile worker + web app.
+#   docker compose up -d --build
+#   docker compose run --rm migrate        (first time; then: docker compose run --rm seed / demo)
+# Open http://localhost:8080
+x-backend-env: &backend-env
+  DATABASE_URL: postgresql+psycopg://pulse:${POSTGRES_PASSWORD:-pulse}@db:5432/pulse
+  FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
+  PULSE_ADMIN_TOKEN: ${PULSE_ADMIN_TOKEN:-}
+  PULSE_DEMO_MODE: ${PULSE_DEMO_MODE:-1}
+  PAYTM_ENV: ${PAYTM_ENV:-staging}
+  PAYTM_MID: ${PAYTM_MID:-}
+  PAYTM_MERCHANT_KEY: ${PAYTM_MERCHANT_KEY:-}
+  PAYTM_WEBSITE_NAME: ${PAYTM_WEBSITE_NAME:-WEBSTAGING}
+  PAYTM_CALLBACK_URL: ${PAYTM_CALLBACK_URL:-}
+  PAYTM_PAYMENT_WEBHOOK_URL: ${PAYTM_PAYMENT_WEBHOOK_URL:-}
+  PAYTM_REFUND_WEBHOOK_URL: ${PAYTM_REFUND_WEBHOOK_URL:-}
+  PAYTM_PULSE_MERCHANT_ID: ${PAYTM_PULSE_MERCHANT_ID:-MERCHANT_001}
+  # Assistant + voice (server-side only; leave empty to use PULSE's own wording and the browser voice)
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  PULSE_GEMINI_MODEL: ${PULSE_GEMINI_MODEL:-gemini-2.5-flash}
+  ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+  ELEVENLABS_VOICE_ID_EN: ${ELEVENLABS_VOICE_ID_EN:-}
+  ELEVENLABS_VOICE_ID_HI: ${ELEVENLABS_VOICE_ID_HI:-}
+  PULSE_INTERNAL_TOKEN: ${PULSE_INTERNAL_TOKEN:-}
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: pulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pulse}
+      POSTGRES_DB: pulse
+    volumes: [pulse_pg:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U pulse"], interval: 3s, retries: 30}
+
+  backend:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    environment: *backend-env
+    depends_on: {db: {condition: service_healthy}}
+    restart: unless-stopped
+
+  # Delayed-status reconciliation for pending payments (Paytm schedule 15 min ... 72 h).
+  worker:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    environment: *backend-env
+    depends_on: {db: {condition: service_healthy}}
+    command: ["sh", "-c", "while true; do python -m app.cli reconcile; sleep 600; done"]
+    restart: unless-stopped
+
+  migrate:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    environment: *backend-env
+    depends_on: {db: {condition: service_healthy}}
+    command: ["alembic", "upgrade", "head"]
+    profiles: [tools]
+  seed:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    environment: *backend-env
+    depends_on: {db: {condition: service_healthy}}
+    command: ["python", "-m", "app.cli", "seed"]
+    profiles: [tools]
+  demo:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    environment: *backend-env
+    depends_on: {db: {condition: service_healthy}}
+    command: ["python", "-m", "app.cli", "demo-reset"]
+    profiles: [tools]
+
+  web:
+    build: {context: frontend}
+    ports: ["8080:8080"]
+    depends_on: [backend]
+    restart: unless-stopped
+
+volumes:
+  pulse_pg:
