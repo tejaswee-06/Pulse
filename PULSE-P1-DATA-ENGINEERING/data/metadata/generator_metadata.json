@@ -1,0 +1,70 @@
+{
+  "dataset_id": "PULSE-P1-20261128-a2de11bc9d2c",
+  "generator_version": "1.0.0",
+  "seed": 20261128,
+  "seed_label": "PULSE_V6_DEMO_20261128",
+  "config_sha256": "a2de11bc9d2cecda4489f485bc346d33c7a59b4e7f89100e46bb0a324b29014a",
+  "generated_at": "2026-11-28T01:31:18+05:30",
+  "history_start_date": "2026-06-01",
+  "history_end_date": "2026-11-27",
+  "history_days": 180,
+  "as_of_timestamp": "2026-11-28T02:00:00+05:30",
+  "timezone": "Asia/Kolkata",
+  "currency": "INR",
+  "scenarios": [
+    {
+      "scenario_id": "A",
+      "merchant_id": "MERCHANT_001",
+      "merchant_alias": "Sweet Shop A (synthetic)"
+    },
+    {
+      "scenario_id": "B",
+      "merchant_id": "MERCHANT_002",
+      "merchant_alias": "Bakery B (synthetic)"
+    },
+    {
+      "scenario_id": "C",
+      "merchant_id": "MERCHANT_003",
+      "merchant_alias": "Kirana Store C (synthetic)"
+    }
+  ],
+  "population": {
+    "customers_per_merchant": 1400,
+    "pre_existing_share": 0.62,
+    "pre_existing_max_age_days": 540,
+    "never_purchased_share": 0.03,
+    "deactivated_share": 0.01,
+    "consent": {
+      "initial_granted": 0.88,
+      "initial_denied": 0.04,
+      "initial_unknown": 0.08,
+      "opt_out_during_history": 0.05
+    }
+  },
+  "faults_enabled": true,
+  "record_counts": {
+    "merchants": 3,
+    "customers": 4206,
+    "transactions": 17106,
+    "consent_events": 4083
+  },
+  "raw_files": {
+    "merchants": {
+      "path": "raw/merchants.csv",
+      "sha256": "bf33ddcd0cd2ea55048298fefef80e7ea7e871a1141fdce7049e9c931876ab3e"
+    },
+    "customers": {
+      "path": "raw/customers.csv",
+      "sha256": "d8635a4a504758af5934f8c990a5c5a204379c86929c0524ceac7581593c3e05"
+    },
+    "transactions": {
+      "path": "raw/transactions.csv",
+      "sha256": "9603f7590d7b848f36e96db5e1ab3fd2229bd77dd83a57f23583cd1c089a3a95"
+    },
+    "consent_events": {
+      "path": "raw/consent_events.csv",
+      "sha256": "87e5ecb186095283b28788c709208556eab313fd5061d207ac8e922bee303906"
+    }
+  },
+  "is_synthetic": true
+}
