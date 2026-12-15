@@ -1,0 +1,90 @@
+{
+  "analysis_date": "2026-11-27",
+  "lookback_days": 90,
+  "merchants": {
+    "MERCHANT_001": {
+      "customers_scored": 1194,
+      "customers_without_purchase_history": 206,
+      "median_recency_days": 34.0,
+      "mean_frequency_90d": 2.223,
+      "mean_monetary_net_90d_paise": 77552,
+      "r_score_distribution": {
+        "1": 240,
+        "2": 240,
+        "3": 238,
+        "4": 235,
+        "5": 241
+      },
+      "f_score_distribution": {
+        "1": 222,
+        "2": 318,
+        "3": 249,
+        "4": 148,
+        "5": 257
+      },
+      "m_score_distribution": {
+        "1": 238,
+        "2": 239,
+        "3": 239,
+        "4": 239,
+        "5": 239
+      }
+    },
+    "MERCHANT_002": {
+      "customers_scored": 1185,
+      "customers_without_purchase_history": 215,
+      "median_recency_days": 34.0,
+      "mean_frequency_90d": 2.377,
+      "mean_monetary_net_90d_paise": 51081,
+      "r_score_distribution": {
+        "1": 237,
+        "2": 239,
+        "3": 241,
+        "4": 237,
+        "5": 231
+      },
+      "f_score_distribution": {
+        "1": 228,
+        "2": 281,
+        "3": 215,
+        "4": 273,
+        "5": 188
+      },
+      "m_score_distribution": {
+        "1": 237,
+        "2": 237,
+        "3": 237,
+        "4": 236,
+        "5": 238
+      }
+    },
+    "MERCHANT_003": {
+      "customers_scored": 1192,
+      "customers_without_purchase_history": 208,
+      "median_recency_days": 28.0,
+      "mean_frequency_90d": 2.301,
+      "mean_monetary_net_90d_paise": 145039,
+      "r_score_distribution": {
+        "1": 236,
+        "2": 243,
+        "3": 239,
+        "4": 229,
+        "5": 245
+      },
+      "f_score_distribution": {
+        "1": 215,
+        "2": 303,
+        "3": 238,
+        "4": 153,
+        "5": 283
+      },
+      "m_score_distribution": {
+        "1": 238,
+        "2": 238,
+        "3": 239,
+        "4": 238,
+        "5": 239
+      }
+    }
+  }
+}
