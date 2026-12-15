@@ -1,0 +1,26 @@
+:root {
+  /* PULSE fixed palette */
+  --olive-deep: #343b25;
+  --olive: #68734a;
+  --sage: #a8ad82;
+  --beige: #e9dfc8;
+  --cream: #f5f0e4;
+  --espresso: #25251e;
+  --terracotta: #b96f4b;
+  --gold: #c6a15b;
+
+  /* type */
+  --sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+  --fs-display: clamp(3rem, 6.1vw, 7.6rem);
+  --fs-scene: clamp(2.1rem, 4.1vw, 4.9rem);
+  --fs-body: clamp(1rem, 0.55vw + 0.82rem, 1.24rem);
+
+  /* layout */
+  --pad: clamp(20px, 5.2vw, 96px);
+  --nav-h: 76px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
+}
