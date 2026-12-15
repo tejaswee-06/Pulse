@@ -1,0 +1,55 @@
+PASS demo shops reset
+PASS home: business health score ring shown
+PASS home: today's summary has facts
+PASS home: what-to-do-today list
+PASS home: early warnings card (S2 campaign did not pay off)
+PASS dock unchanged: 8 pages + More (no new navigation items)
+PASS home: Ask PULSE button present
+PASS customers: RFM groups in plain words
+PASS customers: four customer-value groups
+PASS customers: loyalty tiles with reward liability
+PASS customers: no technical jargon in the main view
+PASS payments: payment success insight card
+PASS campaigns: marketing advisor facts
+PASS campaigns: what-if shows low / likely / high
+PASS campaigns: what-if labelled as estimate
+PASS campaigns: budget planner with reserve
+PASS campaigns: measured 'would buy anyway' from the holdout
+PASS campaigns: English + Hindi drafts with opt-out line
+PASS insights: profit leak card
+PASS insights: S2 campaign loss detected as a leak
+PASS products: demand table rows
+PASS settings lists 'Your plan'
+PASS settings lists 'Loyalty & rewards'
+PASS settings lists 'Refer a merchant'
+PASS settings lists 'Partner shops'
+PASS settings lists 'Expenses & profit'
+PASS settings lists 'Payments & integrations'
+PASS plan: three plans + demo billing label
+PASS loyalty: suggestion → draft → owner approval → active
+PASS referrals: unique code shown
+PASS network: joint offer proposed (demo partner, simulated acceptance)
+PASS expenses: operating profit appears after costs are entered
+PASS integrations: no live Paytm claim
+PASS internal: map of areas
+PASS internal: synthetic data label visible
+PASS internal: field sales visit list
+PASS assistant: page-aware answer on Payments
+PASS assistant: Hindi question answered in Hindi (same conversation)
+PASS assistant: 'create a loyalty offer' → draft reward → opens Loyalty for approval
+PASS assistant: shared history kept across pages
+PASS voice: transcript → same chat → spoken reply (en-IN)
+PASS voice: Hindi recognition and Hindi speech (hi-IN)
+PASS voice: speaking is interrupted when the merchant talks / a new answer starts
+PASS voice: mute stops spoken replies
+PASS mobile /app: no horizontal overflow
+PASS mobile /app/customers: no horizontal overflow
+PASS mobile /app/campaigns: no horizontal overflow
+PASS mobile /app/payments: no horizontal overflow
+PASS mobile /app/insights: no horizontal overflow
+PASS mobile /app/settings/plan: no horizontal overflow
+PASS mobile /app/settings/loyalty: no horizontal overflow
+PASS mobile: assistant panel fits the screen
+PASS no console errors ([])
+
+RESULT: ALL PASSED
