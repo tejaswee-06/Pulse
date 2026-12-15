@@ -1,0 +1,3 @@
+# Optional gradient-boosting engines for offline model comparison
+xgboost>=2.0
+lightgbm>=4.0
