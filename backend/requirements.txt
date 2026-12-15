@@ -1,0 +1,24 @@
+# PULSE backend
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9      # form-encoded Paytm webhooks
+requests>=2.31
+cryptography>=42             # Paytm checksum (AES-CBC); own implementation, see integrations/paytm/checksum.py
+sqlalchemy>=2.0
+alembic>=1.13
+psycopg[binary]>=3.1         # PostgreSQL driver (DATABASE_URL=postgresql+psycopg://...)
+PyYAML>=6.0
+
+# P1 package dependencies (reused for segmentation/eligibility)
+pandas>=2.1
+numpy>=1.26
+pyarrow>=14
+pydantic>=2.5
+
+# tests
+pytest>=7.4
+httpx>=0.27
+
+# Offline model evaluation and optional propensity model training
+scikit-learn>=1.4
+joblib>=1.3
