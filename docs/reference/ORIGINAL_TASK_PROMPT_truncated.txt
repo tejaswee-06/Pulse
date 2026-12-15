@@ -1,0 +1,212 @@
+# PULSE — COMPLETE PAYTM PAYMENT GATEWAY + REAL-TIME BACKEND INTEGRATION
+
+## ROLE
+
+Act as a senior full-stack engineer, payment gateway integration specialist, Python backend engineer, database architect and data engineer.
+
+You are working on **PULSE — Campaign Assurance for Merchant Growth**, built by Team TwoPointers for the Paytm Build for India AI Hackathon.
+
+Your task is to implement a complete Paytm Payment Gateway integration that connects to the existing PULSE data foundation and website.
+
+This is an implementation task, NOT a planning-only task.
+
+I am providing three files:
+
+1. `PULSE-P1-DATA-ENGINEERING.zip` — existing Person 1 data engineering project.
+2. `DESIGN WEBPAGE BLUEPRINT.pdf` — approved Pulse website design reference.
+3. `Pulse_Paytm_Live_Payment_Feed_Implementation_Guide.pdf` — detailed Paytm integration instructions, API contracts, database design, webhook handling and implementation sequence.
+
+Read all three before making architectural decisions.
+
+---
+
+# 1. THE EXACT PRODUCT WE ARE BUILDING
+
+We want PULSE to receive actual payment-status updates from Paytm and automatically update its merchant transaction records and customer purchase histories.
+
+Imagine Sunita owns a sweet shop.
+
+A customer makes a payment using the Paytm checkout connected to Pulse.
+
+The expected flow:
+
+1. Customer makes a purchase.
+2. Pulse creates a unique order.
+3. Paytm processes the payment.
+4. Paytm sends a payment notification to our backend.
+5. Pulse verifies that the payment is genuine.
+6. Pulse saves the payment.
+7. Pulse identifies the customer using the order-to-customer mapping.
+8. Customer's payment count and purchase history update.
+9. Customer category updates where appropriate.
+10. The Payments page displays the new transaction automatically.
+11. Campaign and customer analytics receive the updated data.
+
+The entire process should work without manual CSV uploads.
+
+**The main goal: ONE CONNECTED SYSTEM.**
+
+Do not create a separate payment application with a separate customer database.
+
+---
+
+# 2. INSPECT THE EXISTING P1 ZIP FIRST
+
+The supplied P1 project already contains:
+
+- `src/pulse_p1/schemas/`
+- `src/pulse_p1/ingestion/`
+- `src/pulse_p1/preprocessing/`
+- `src/pulse_p1/validation/`
+- `src/pulse_p1/analytics/`
+- `src/pulse_p1/segmentation/`
+- `src/pulse_p1/evidence/`
+- `src/pulse_p1/exports/`
+- `src/pulse_p1/pipeline/`
+- `src/pulse_p1/generator/`
+
+It also contains:
+
+- Merchant, customer and transaction schemas.
+- Synthetic customer and transaction data.
+- Customer feature generation.
+- RFM analytics.
+- Repeat-purchase analysis.
+- Regular, occasional and lapsed customer segmentation.
+- Eligibility checks.
+- Refund and reversal processing.
+- Data-quality validation.
+- Customer feature packs.
+- Merchant evidence packs.
+- Existing pytest test suite.
+
+The project uses Python, Pandas, NumPy, PyArrow and Pydantic.
+
+Its README explicitly states that Person 1 owns the data foundation, while the FastAPI backend, database persistence and frontend are outside the current P1 package.
+
+### Your first task
+
+Extract the ZIP and inspect every relevant module.
+
+Run the existing pipeline and test suite.
+
+Understand the existing transaction structure and customer identifiers before implementing anything.
+
+Do not:
+- Delete the existing P1 functionality.
+- Rewrite the data generator unnecessarily.
+- Replace existing customer IDs with unrelated IDs.
+- Break existing transaction schemas.
+- Remove existing data-quality checks.
+- Replace the purchase ledger with a new unrelated table.
+- Recreate existing analytics that already work.
+
+Extend the current project.
+
+Keep the existing P1 pipeline compatible with the new payment integration.
+
+The ZIP contains approximately 1,400 pseudonymous customers per merchant and 180 days of synthetic history across merchant scenarios A, B and C. Preserve this data and its reproducibility.
+
+---
+
+# 3. BACKEND ARCHITECTURE
+
+Build the missing backend integration using FastAPI and Python.
+
+If there is no existing backend application, create a clearly separated backend package within the project.
+
+Use the existing P1 modules as reusable Python services.
+
+Recommended architecture:
+
+```text
+PULSE/
+│
+├── PULSE-P1-DATA-ENGINEERING/
+│   └── src/pulse_p1/
+│       ├── schemas/
+│       ├── ingestion/
+│       ├── preprocessing/
+│       ├── analytics/
+│       ├── segmentation/
+│       ├── evidence/
+│       └── pipeline/
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── config/
+│   │   ├── database/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── api/
+│   │   ├── services/
+│   │   ├── integrations/
+│   │   │   └── paytm/
+│   │   ├── webhooks/
+│   │   ├── customer/
+│   │   ├── payments/
+│   │   └── campaigns/
+│   ├── migrations/
+│   ├── tests/
+│   ├── requirements.txt
+│   └── .env.example
+│
+├── frontend/  (reuse the existing website if supplied)
+│
+└── README.md
+```
+
+This is a proposed structure. Adapt it if the current workspace already has a better structure.
+
+### Database
+
+Use PostgreSQL for the intended backend architecture.
+
+Use SQLAlchemy and Alembic if no database ORM or migration tooling already exists.
+
+For local development, provide a convenient database setup and clear startup instructions.
+
+The existing CSV and Parquet files must remain available for analytics and synthetic data generation. Do not use CSV files as the live payment database.
+
+---
+
+# 4. PAYTM PAYMENT GATEWAY INTEGRATION
+
+Implement the real Paytm Payment Gateway flow, using staging credentials first.
+
+Refer to the supplied Paytm guide and verify every API detail against the current official Paytm developer documentation before implementing.
+
+### A. Environment configuration
+
+Create `.env.example` with:
+
+```env
+PAYTM_ENV=staging
+PAYTM_MID=
+PAYTM_MERCHANT_KEY=
+PAYTM_WEBSITE_NAME=WEBSTAGING
+PAYTM_CLIENT_ID=
+
+PAYTM_CALLBACK_URL=
+PAYTM_PAYMENT_WEBHOOK_URL=
+PAYTM_REFUND_WEBHOOK_URL=
+
+DATABASE_URL=
+FRONTEND_URL=
+```
+
+Never put real credentials in Git, the browser or source code.
+
+### B. Payment creation
+
+Implement:
+
+`POST /api/v1/payments/create-order`
+
+The backend should:
+
+1. Receive a payment/order request.
+2. Authenticate and identify the merchant.
+3. Validate the requested amount.
+4. Identify the customer
