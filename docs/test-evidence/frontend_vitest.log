@@ -1,0 +1,16 @@
+
+> pulse@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <PULSE>/frontend
+
+
+ Test Files  3 passed (3)
+      Tests  21 passed (21)
+   Start at  15:52:08
+   Duration  3.14s (environment 53%, import 25%, transform 10%, tests 10%)
+
+    Isolate  3 workers spawned · ~597ms startup each (spawn + environment, per file)
+             at least ~1.19s faster with isolate: false — reuses workers across files instead of one per file
+
